@@ -25,17 +25,25 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-750x1334.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-640x1136.png">
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})</script>
-<meta name="description" content="Piercing Party LOUBICHKA® · tous les mercredis de 14h à 20h à Casablanca. Places limitées, réserve ton créneau.">
+<meta name="description" content="Piercing d’oreille et ear styling au showroom LOUBICHKA® à Casablanca. Bijoux plaqué or 18 carats, sans nickel. Tous les mercredis, 14h – 20h. Réserve ton créneau.">
+<link rel="canonical" href="https://loubichka.com/piercing-party/">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://loubichka.com/piercing-party/">
-<meta property="og:title" content="LOUBICHKA® · Piercing Party">
+<meta property="og:title" content="Piercing Party · LOUBICHKA® Casablanca">
+<meta property="og:site_name" content="LOUBICHKA®">
+<meta property="og:locale" content="fr_FR">
 <meta property="og:description" content="Tous les mercredis · 14h – 20h · Casablanca. Places limitées, réserve ton créneau.">
-<meta property="og:image" content="https://loubichka.com/og-studio.jpg">
+<meta property="og:image" content="https://loubichka.com/a/pp/og-piercing-party.jpg">
+<meta property="og:image:alt" content="Piercing Party LOUBICHKA® : piercings plaqué or 18 carats sur fond bordeaux">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<title>LOUBICHKA® · Piercing Party</title>
+<title>Piercing oreille Casablanca · Piercing Party | LOUBICHKA®</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="/a/pp/affiche-bordeaux.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap">
 <style>
 /* Layout : l'affiche en entier, puis la réservation en dessous, sur le même chocolat que l'affiche */
@@ -104,17 +112,31 @@ input:focus{border-color:var(--gold);outline:none}
 </style>
 <script src="/lb-pixel.js"></script>
 <style>html.rouge{--tabac-1:#4a0d13;--tabac-2:#3c070c;--tabac-3:#2e0306;--choco:#2e0306}html.rouge .days{grid-template-columns:1fr!important}</style>
+<style>
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.faq{margin-top:10px;padding-top:18px;border-top:1px solid var(--line);text-align:left}
+html[lang="fr"] .faq [data-l="en"],html[lang="en"] .faq [data-l="fr"]{display:none}
+.faq h2{margin:0 0 10px;font:400 24px/1.2 var(--serif);color:var(--ivory);text-align:center}
+.faq>div>p{margin:0 0 14px;font:400 13.5px/1.65 var(--sans);color:var(--ivory-mute)}
+.faq details{border-top:1px solid var(--line);padding:13px 2px}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;font:400 17px var(--serif);color:var(--ivory)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--gold);font:300 20px/1 var(--sans)}
+.faq details[open] summary::after{content:'–'}
+.faq details p{margin:8px 0 0;font:400 13px/1.65 var(--sans);color:var(--ivory-mute)}
+</style>
 </head>
 <body>
 
 <div class="wrap">
   <div class="lang" role="group" aria-label="Language"><button type="button" id="lgEn" aria-pressed="true">EN</button><button type="button" id="lgFr" aria-pressed="false">FR</button></div>
-    <img class="poster" id="poster" alt="Piercing Party, mercredi 2 décembre, LOUBICHKA®, loubichka.com" src="/a/pp/affiche-bordeaux.jpg?v=4">
+    <picture><source srcset="/a/pp/affiche-bordeaux.webp?v=4" type="image/webp"><img class="poster" id="poster" alt="Affiche de la Piercing Party LOUBICHKA® à Casablanca" src="/a/pp/affiche-bordeaux.jpg?v=4" width="941" height="1672" fetchpriority="high" decoding="async"></picture>
     <section class="book" aria-labelledby="ttl">
     <span class="eyebrow">Loubichka<sup class="r">®</sup> · The Art of Ear Styling</span>
-    <h1 id="ttl">Piercing Party</h1>
-    <p class="date" id="date"></p>
-    <p class="intro" id="intro"></p>
+    <h1 id="ttl">Piercing Party<span class="sr"> à Casablanca</span></h1>
+    <p class="date" id="date">Tous les mercredis · 14h – 20h</p>
+    <p class="intro" id="intro">Viens percer et composer ton oreille avec Loubichka au showroom. Places limitées, uniquement sur rendez-vous.</p>
     <span class="eyebrow" id="pick"></span>
     <div class="days" id="days" role="group"></div>
     <div class="slots" id="slots" role="group"></div>
@@ -123,9 +145,28 @@ input:focus{border-color:var(--gold);outline:none}
     <p class="err" id="err" aria-live="polite"></p>
     <a class="go" id="go" href="https://wa.me/212661435742" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3Z"/></svg><span id="goT"></span></a>
     <a class="dm" id="dm" href="https://ig.me/m/loubichka" target="_blank" rel="noopener"></a>
+  <section class="faq" aria-labelledby="faqT">
+      <div data-l="fr">
+        <h2 id="faqT">Piercing d’oreille à Casablanca</h2>
+        <p>Chaque mercredi, LOUBICHKA® t’accueille dans son showroom privé de Casablanca pour un piercing d’oreille et un ear styling sur mesure : lobe, hélix, conch, tragus… Ensemble, on compose ton oreille pièce par pièce, avec des bijoux créés dans nos ateliers.</p>
+        <details><summary>Est-ce que ça fait mal ?</summary><p>Un léger pincement, quelques secondes à peine. Tu es reçue au calme, à ton rythme, sur un créneau d’une demi-heure rien que pour toi.</p></details>
+        <details><summary>En quelle matière sont les bijoux ?</summary><p>Tous nos piercings sont en argent 925 plaqué or 18 carats, sans nickel, sertis de zircons 5A.</p></details>
+        <details><summary>Comment réserver ?</summary><p>Choisis ton mercredi et ton heure ci-dessus, puis envoie ta demande sur WhatsApp ou en DM Instagram. Nous te confirmons ta place et t’envoyons l’adresse du showroom la veille.</p></details>
+        <details><summary>Comment prendre soin de mon piercing ?</summary><p>Nettoie-le matin et soir au sérum physiologique, évite d’y toucher et de dormir dessus les premières semaines. Nous t’expliquons tout sur place.</p></details>
+      </div>
+      <div data-l="en">
+        <h2>Ear piercing in Casablanca</h2>
+        <p>Every Wednesday, LOUBICHKA® welcomes you to its private showroom in Casablanca for an ear piercing and a bespoke ear styling: lobe, helix, conch, tragus… Together, we compose your ear piece by piece, with jewellery made in our own workshops.</p>
+        <details><summary>Does it hurt?</summary><p>A light pinch, just a few seconds. You are welcomed in a calm setting, on a half-hour slot that is yours alone.</p></details>
+        <details><summary>What are the pieces made of?</summary><p>All our piercings are 925 silver plated with 18-carat gold, nickel free, set with 5A zircons.</p></details>
+        <details><summary>How do I book?</summary><p>Choose your Wednesday and time above, then send your request on WhatsApp or by Instagram DM. We confirm your spot and send you the showroom address the day before.</p></details>
+        <details><summary>How do I care for my piercing?</summary><p>Clean it morning and night with saline solution, avoid touching it or sleeping on it for the first weeks. We explain everything on site.</p></details>
+      </div>
+    </section>
     <p class="info" id="info"></p>
     <span class="sig">Loubichka<sup class="r">®</sup></span>
   </section>
+
 </div>
 <script>
 const WA_NUM='212661435742'; /* numéro WhatsApp de la maison : à changer ici uniquement */
@@ -144,7 +185,7 @@ const SEULE='2026-12-02';{const x=new Date(SEULE+'T12:00:00');if(x>=new Date(new
 if(DAYS[0]&&DAYS[0].moved)DAYS.splice(1);
 /* Bordeaux : la dernière créa, désormais la couleur de la page */
 document.documentElement.classList.add('rouge');try{document.querySelector('meta[name=theme-color]')?.setAttribute('content','#4a0d13')}catch(_){}
-let FULLD={};DAYS.forEach(x=>FULLD[x.d]=[]);
+window.__PP_DAYS=DAYS.map(x=>x.d);let FULLD={};DAYS.forEach(x=>FULLD[x.d]=[]);
 const past=(d,t)=>{try{return new Date(d+'T'+t+':00')<=new Date()}catch(_){return false}};
 const free=d=>SL.filter(s=>!FULLD[d.d].includes(s)&&!past(d.d,s));
 let day=(DAYS.find(d=>free(d).length)||DAYS[DAYS.length-1]);
@@ -177,11 +218,19 @@ function render(){const t=T[lang];document.documentElement.lang=lang;
 const setLang=l=>{lang=l;try{localStorage.setItem('pp_lang',l)}catch(_){}render()};
 $('lgEn').onclick=()=>setLang('en');$('lgFr').onclick=()=>setLang('fr');
 $('name').addEventListener('input',link);
-$('go').addEventListener('click',e=>{if(!slot){e.preventDefault();$('err').textContent=T[lang].err;const f=$('slots').querySelector('button:not(:disabled)');if(f)f.focus()}});
+$('go').addEventListener('click',e=>{if(!slot){e.preventDefault();$('err').textContent=T[lang].err;const f=$('slots').querySelector('button:not(:disabled)');if(f)f.focus();return}try{window.lbTrack&&lbTrack('Schedule',{content_name:'Piercing Party '+day.d+' '+slot,content_category:'Piercing Party'})}catch(_){}});
 render();
 fetch('https://loubichka.com/creneaux.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.jours&&typeof d.jours==='object'){DAYS.forEach(x=>{if(Array.isArray(d.jours[x.d]))FULLD[x.d]=d.jours[x.d]})}if(slot&&FULLD[day.d].includes(slot))slot=null;if(!free(day).length){const n=DAYS.find(x=>free(x).length);if(n){day=n;slot=null}}render()}).catch(()=>{});
 })();
 </script>
 
+<script>
+(function(){try{
+  var org={"@type":"Organization","@id":"https://loubichka.com/#org","name":"LOUBICHKA®","alternateName":"Loubichka","slogan":"The Art of Ear Styling","url":"https://loubichka.com/","logo":"https://loubichka.com/icon-512.png","sameAs":["https://www.instagram.com/loubichka/"]};
+  var g=[org];
+  (window.__PP_DAYS||[]).forEach(function(d){g.push({"@type":"Event","name":"Piercing Party LOUBICHKA®","description":"Piercing d’oreille et ear styling sur rendez-vous au showroom LOUBICHKA® à Casablanca. Bijoux plaqué or 18 carats, sans nickel.","startDate":d+"T14:00:00+01:00","endDate":d+"T20:00:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Showroom LOUBICHKA®","address":{"@type":"PostalAddress","addressLocality":"Casablanca","addressCountry":"MA"}},"image":["https://loubichka.com/a/pp/og-piercing-party.jpg"],"organizer":{"@id":"https://loubichka.com/#org"},"url":"https://loubichka.com/piercing-party/"})});
+  var sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify({"@context":"https://schema.org","@graph":g});document.head.appendChild(sc);
+}catch(_){}})();
+</script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 /* Pixel Meta LOUBICHKA® — relie loubichka.com au Gestionnaire de publicités.
    Pixel principal : 1649812453841707 « LOUBICHKA site », compte pub Loubna El Amri (23829772), actif seulement sur /piercing-party/.
-   Ancien pixel conservé : 2216300182651479 (compte Loubna El Amei, 1836690311076229).
    Événements suivis :
    - PageView : chaque page vue
    - Contact : « Réserver sur WhatsApp » ou « DM Instagram » (Piercing Party, aide, questions)
+   - Schedule : réservation Piercing Party envoyée sur WhatsApp, avec le jour et l'heure
    - CustomizeProduct : un bijou posé sur l'oreille dans l'Ear Studio
    - AddToCart : un look ajouté au panier
    - InitiateCheckout : « Commander sur WhatsApp » */
@@ -15,10 +15,10 @@ t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 /* Le pixel LOUBICHKA site ne s'active que sur la page de réservation de la Piercing Party (choix du 12 nov 2026) */
-if(/^\/(piercing-party|party)(\/|$)/.test(location.pathname))fbq('init','1649812453841707');
-fbq('init','2216300182651479');
-fbq('track','PageView');
-window.lbTrack=function(ev,p){try{fbq('track',ev,p||{})}catch(_){}};
+var LB_ON=/^\/(piercing-party|party)(\/|$)/.test(location.pathname);
+/* 3 déc 2026 : ancien pixel 2216300182651479 (mauvais compte) retiré ; seul « LOUBICHKA site » reste. */
+if(LB_ON){fbq('init','1649812453841707');fbq('track','PageView')}
+window.lbTrack=function(ev,p){if(!LB_ON)return;try{fbq('track',ev,p||{})}catch(_){}};
 document.addEventListener('click',function(e){
   var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;
   if(a.getAttribute('aria-disabled')==='true')return;
