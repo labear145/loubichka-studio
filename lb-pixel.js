@@ -15,7 +15,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 /* Le pixel LOUBICHKA site ne s'active que sur la page de réservation de la Piercing Party (choix du 12 nov 2026) */
-var LB_ON=/^\/(piercing-party|party)(\/|$)/.test(location.pathname);
+var LB_ON=!/^\/(agenda|accueil-)/.test(location.pathname); /* à l'ouverture : actif sur tout le site sauf l'agenda privé */
 /* 3 déc 2026 : ancien pixel 2216300182651479 (mauvais compte) retiré ; seul « LOUBICHKA site » reste. */
 if(LB_ON){fbq('init','1649812453841707');fbq('track','PageView')}
 window.lbTrack=function(ev,p){if(!LB_ON)return;try{fbq('track',ev,p||{})}catch(_){}};
