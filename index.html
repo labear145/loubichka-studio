@@ -1356,8 +1356,8 @@ async function demo(){if(demoOn)return;demoOn=true;demoStop=false;window.__demo=
     s9:['08','Terminé ?','Touche « Terminé » : ton Ear ID apparaît, avec ta commande sur WhatsApp. Payée à la livraison.'],
     e:['À toi de jouer.','Compose ton combo du jour.']};
   const steps=[
-   async()=>{await wait(400);await show('','','',{big:true,wel:true,hold:3800});await wait(200);const LK=['cr','fl','c1','c2','s1','s2','t3'].map(k=>{const [id,x,y,sc,r]=POS[k];const c=J[id].on.jaune?'jaune':Object.keys(J[id].on)[0];return[id,x,y,sc,k==='t3'?45:r,c]});try{await ready(LK.flatMap(o=>[srcOf(o[0],o[5],'on'),srcOf(o[0],o[5],'bk')]).filter(Boolean),1500)}catch(_){}putItems(LK);try{frame()}catch(_){}await wait(2000);await show('',T.w[0],T.w[1],{hold:2700,bot:true});P=[];sel=null;target=null;render();await wait(500)},
-   async()=>{await show(...T.s1,{hold:2300});await goEl($('.sshow'));await tap($('.sshow'));await wait(800);
+   async()=>{const _va=window.VOX&&VOX.on?VOX.play('acc'):null;await wait(400);await show('','','',{big:true,wel:true,hold:3800});if(_va)await _va;await wait(200);const LK=['cr','fl','c1','c2','s1','s2','t3'].map(k=>{const [id,x,y,sc,r]=POS[k];const c=J[id].on.jaune?'jaune':Object.keys(J[id].on)[0];return[id,x,y,sc,k==='t3'?45:r,c]});try{await ready(LK.flatMap(o=>[srcOf(o[0],o[5],'on'),srcOf(o[0],o[5],'bk')]).filter(Boolean),1500)}catch(_){}putItems(LK);try{frame()}catch(_){}await wait(2000);await show('',T.w[0],T.w[1],{hold:2700,bot:true});P=[];sel=null;target=null;render();await wait(500)},
+   async()=>{if(window.VOX&&VOX.on)VOX.play('barre');await show(...T.s1,{hold:2300});await goEl($('.sshow'));await tap($('.sshow'));await wait(800);
      const parts=[$('#ctabs [data-g="b"]'),$('#ctabs [data-g="p"]'),$('#metals'),$('#prods'),$('.sdone')];
      for(let i=0;i<parts.length&&!demoStop;i++){const el=parts[i];if(!el)continue;el.classList.add('dhl');await goEl(el);await show('',T.c1[i][0],T.c1[i][1],{hold:1050});el.classList.remove('dhl')}
      await show('',T.k1[0],'',{hold:700});await drag('top');await wait(450);await show('',T.k1[1],'',{hold:700,bot:true});await drag('bottom');await wait(450);
@@ -1376,7 +1376,7 @@ async function demo(){if(demoOn)return;demoOn=true;demoStop=false;window.__demo=
   fg.classList.remove('on');ch.classList.remove('on');await new Promise(r=>setTimeout(r,500));ch.classList.remove('big','bot','wel');B.classList.remove('demo','dzoom','shid');try{window.__bar.set(0)}catch(_){}await new Promise(r=>setTimeout(r,450));
   metal=keepMetal;ctab='b';buildMetals();buildProds();try{setTab('b')}catch(_){}
   if(keep.length)putItems(keep,keepSide);else{P=[];sel=null;render()}
-  window.__demo=false;demoOn=false;window.__demoFS=false;try{const m=$('#dmus');if(m&&!/fond/.test(m.src)){const t0=m.currentTime||0,was=!m.paused;m.src='a/music-house-fond.mp3';m.load();const go=()=>{try{m.currentTime=t0}catch(_){}if(was){const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{})}};if(m.readyState>=1)go();else m.addEventListener('loadedmetadata',go,{once:true})}}catch(_){}requestAnimationFrame(()=>{frame();render()});toast(en?'Your turn':'À toi de composer')}
+  try{window.VOX&&VOX.stop()}catch(_){}window.__demo=false;demoOn=false;window.__demoFS=false;try{const m=$('#dmus');if(m&&!/fond/.test(m.src)){const t0=m.currentTime||0,was=!m.paused;m.src='a/music-house-fond.mp3';m.load();const go=()=>{try{m.currentTime=t0}catch(_){}if(was){const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{})}};if(m.readyState>=1)go();else m.addEventListener('loadedmetadata',go,{once:true})}}catch(_){}requestAnimationFrame(()=>{frame();render()});toast(en?'Your turn':'À toi de composer')}
 let stT=0;const stOpen=e=>{e.stopPropagation();if(e.type==='touchend'){e.preventDefault();stT=Date.now()}else if(Date.now()-stT<600)return;openStudio()};$('#stb').addEventListener('click',stOpen);$('#stb').addEventListener('touchend',stOpen,{passive:false});
 {const lb=$('#stlab');let shown=false;const hint=()=>{if(shown)return;shown=true;lb.classList.add('on');setTimeout(()=>lb.classList.remove('on'),3200)};const iv=setInterval(()=>{if(!document.body.classList.contains('pre')){clearInterval(iv);setTimeout(hint,1600)}},400)}
 setTimeout(()=>{const wb=$('#wab');const upd=()=>{wb.href=waLink(HELPMSG('studio'));wb.querySelector('span').textContent=E()?'Help':'Aide'};upd();setInterval(upd,1500)},0);
@@ -1630,7 +1630,16 @@ window.SND=(()=>{const mu=$('#dmus');const G={on:.85,low:.35,off:0};let lvl='off
   $('#sndb').addEventListener('click',e=>{e.stopPropagation();set(lvl==='on'?'low':lvl==='low'?'off':'on')});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){try{mu.pause()}catch(_){}}else if(started&&lvl!=='off'&&!ducked){try{const pr=mu.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(_){}}});
   $('#enter').addEventListener('click',play);ui();
-  return{play,set,duck,demo,get level(){return lvl}}})();
+  function under(on){if(lvl==='off'||!started)return;gain(on?Math.min(.12,G[lvl]):G[lvl],on?400:900)}
+  return{play,set,duck,demo,under,get level(){return lvl}}})();
+/* Essai voix off de Loubna : actif seulement avec ?voix=essai (désactiver : ?voix=off) */
+window.VOX=(()=>{let on=false;try{const q=location.search;if(/[?&]voix=essai/.test(q))localStorage.setItem('lbx_voix','1');if(/[?&]voix=off/.test(q))localStorage.removeItem('lbx_voix');on=localStorage.getItem('lbx_voix')==='1'}catch(_){}
+  const F={acc:'voix/01-accueil.m4a',barre:'voix/02-barre.m4a'},A={};let cur=null;
+  if(on)for(const k in F){const a=new Audio(F[k]);a.preload='auto';A[k]=a}
+  function play(k){if(!on||!A[k])return Promise.resolve();stop();const a=A[k];cur=a;try{a.currentTime=0}catch(_){}try{window.SND&&SND.under(true)}catch(_){}
+    return new Promise(r=>{const f=()=>{a.onended=null;if(cur===a){cur=null;try{window.SND&&SND.under(false)}catch(_){}}r()};a.onended=f;a.onerror=f;let pr;try{pr=a.play()}catch(_){f()}if(pr&&pr.catch)pr.catch(f)})}
+  function stop(){if(cur){try{cur.pause()}catch(_){}cur=null;try{window.SND&&SND.under(false)}catch(_){}}}
+  return{get on(){return on},play,stop}})();
 window.VO=(()=>{const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtterance)return{say:()=>null,stop(){}};let V=null;
   const FEM=/audrey|am[ée]lie|aur[ée]lie|marie|virginie|julie|denise|hortense|c[ée]line|eloise|[ée]lo[iï]se|vivienne|samantha|karen|serena|moira|tessa|ava|allison|susan|zira|jenny|aria|google fran|google us|google uk english female/i,MAL=/thomas|daniel|nicolas|paul|henri|jacques|claude|antoine|alex|fred|male|homme|rocko|eddy|grandpa|reed|jean/i;
   const pick=()=>{const L=E()?'en':'fr';const vs=(S.getVoices()||[]).filter(v=>(v.lang||'').toLowerCase().startsWith(L));if(!vs.length)return null;
@@ -1639,7 +1648,7 @@ window.VO=(()=>{const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtt
   try{S.addEventListener&&S.addEventListener('voiceschanged',()=>{V=pick()})}catch(_){}
   let ok=false;const unlock=()=>{if(ok)return;ok=true;['touchend','click','pointerup'].forEach(ev=>removeEventListener(ev,unlock,true));try{S.cancel();const u=new SpeechSynthesisUtterance('');S.speak(u);S.resume&&S.resume()}catch(_){}V=V||pick()};['touchend','click','pointerup'].forEach(ev=>addEventListener(ev,unlock,true));
   function stop(){try{S.cancel()}catch(_){}}
-  function say(t){try{if(!t||!window.__demo||(window.SND&&SND.level==='off'))return null;t=t.replace(/[«»“”]/g,'');if(!E())t=t.replace(/Ear ID/g,'Ir aïe di').replace(/WhatsApp/g,'Whatsape').replace(/\s*:\s*/g,', ').replace(/\.\s*\./g,'.').replace(/\?\./g,'?').replace(/\s+/g,' ');
+  function say(t){try{if(!t||!window.__demo||(window.VOX&&VOX.on)||(window.SND&&SND.level==='off'))return null;t=t.replace(/[«»“”]/g,'');if(!E())t=t.replace(/Ear ID/g,'Ir aïe di').replace(/WhatsApp/g,'Whatsape').replace(/\s*:\s*/g,', ').replace(/\.\s*\./g,'.').replace(/\?\./g,'?').replace(/\s+/g,' ');
     if(S.speaking||S.pending)stop();V=V&&V.lang&&V.lang.toLowerCase().startsWith(E()?'en':'fr')?V:pick();const u=new SpeechSynthesisUtterance(t);if(V){u.voice=V;u.lang=V.lang}else u.lang=E()?'en-GB':'fr-FR';
     u.rate=.9;u.pitch=1.04;u.volume=.95;
     return new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;r()}};u.onend=f;u.onerror=f;setTimeout(f,Math.min(9000,1200+t.length*85));S.speak(u)})}catch(_){return null}}
