@@ -713,7 +713,7 @@ body.fs.shid .sshow{display:flex;position:absolute;z-index:31;left:50%;bottom:ca
 #dch i{display:block;font:500 12px var(--sans);font-style:normal;letter-spacing:.34em;color:var(--champ)}
 #dch i:empty{display:none}
 #dch b{display:block;margin-top:6px;font:italic 400 30px/1.12 var(--serif);color:var(--iv)}
-#dch p{margin:9px 0 0;font:300 16px/1.45 var(--sans);color:var(--iv2)}
+#dch p{margin:9px 0 0;font:300 16px/1.45 var(--sans);color:var(--iv2)}#dch p.lg{font-size:14px;line-height:1.4}#dch.mid{top:36%}
 #dch b span{display:inline-block}
 #dch.on b span{animation:dchw .55s cubic-bezier(.2,.7,.2,1) both}
 @keyframes dchw{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -1332,51 +1332,82 @@ async function demo(){if(demoOn)return;demoOn=true;demoStop=false;window.__demo=
     if(demoStop)return null;await ready([srcOf(id,c,'on'),srcOf(id,c,'bk')].filter(Boolean),600);
     const p={u:++uid,id,c,s:sc,r,x,y};P.push(p);edited();render(new Map([[p.u,0]]));await wait(450);return p};
   const turn=async(p,to)=>{if(!p||demoStop)return;sel=p.u;render();await wait(400);const r=Z.getBoundingClientRect();await goXY(r.left+p.x/100*r.width,r.top+p.y/100*r.height);const n=14;const from=p.r;for(let k=1;k<=n&&!demoStop;k++){p.r=from+(to-from)*k/n;place(p);await wait(60)}await wait(600);sel=null;render()};
-  const T=en?{
-    w:['This look','Let me show you how to compose it, piece by piece.'],
-    s1:['01','The control bar','The heart of the studio: everything happens here.'],c1:[['Earrings','Every earring of the house'],['Piercings','Every piercing'],['Your gold','Rose, yellow or white'],['Your pieces','Swipe to see them all'],['Done','Your Ear ID and your order']],k1:['Slide it up','Slide it down','Hide it','Bring it back','Now, let’s compose.'],
-    s2:['02','Choose your gold','Rose, yellow or white. Here: yellow.'],
-    s3:['03','Pick your piece','Earrings or piercings. Touch it: it sets itself on your ear.'],
-    
-    s5:['04','Down to the lobe','Your pieces land exactly where they belong.'],
-    s6:['05','Add your piercings','Above the lobe, then on the conch.'],
-    s7:['06','Hide the bar','Touch the arrow: admire your full look.'],
-    s8:['07','Bring it back','Touch “Jewelry” and keep composing.'],
-    s9:['08','Done?','Touch “Done”: your Ear ID appears, with your order on WhatsApp. Paid on delivery.'],
-    e:['Your turn.','Compose your combo of the day.']}:{
-    w:['Ce look','Je te montre comment le composer, pièce par pièce.'],
-    s1:['01','La barre de contrôle','Le cœur du studio : tout se passe ici.'],c1:[['Boucles d’oreilles','Toutes les boucles de la maison'],['Piercings','Tous les piercings'],['Ton or','Rose, jaune ou blanc'],['Tes bijoux','Glisse pour tout voir'],['Terminé','Ton Ear ID et ta commande']],k1:['Monte-la','Descends-la','Masque-la','Rappelle-la','Maintenant, on compose.'],
-    s2:['02','Choisis ton or','Rose, jaune ou blanc. Ici : le jaune.'],
-    s3:['03','Choisis ton article','Boucle d’oreille ou piercing. Tu touches : il se place tout seul.'],
-    
-    s5:['04','Direction le lobe','Chaque bijou se pose exactement à sa place.'],
-    s6:['05','Ajoute tes piercings','Au-dessus du lobe, puis sur la conque.'],
-    s7:['06','Masque la barre','Touche la flèche : admire ton look en entier.'],
-    s8:['07','Fais-la revenir','Touche « Bijoux » et continue à composer.'],
-    s9:['08','Terminé ?','Touche « Terminé » : ton Ear ID apparaît, avec ta commande sur WhatsApp. Payée à la livraison.'],
-    e:['À toi de jouer.','Compose ton combo du jour.']};
+  /* Démo synchronisée sur la voix : chaque geste se déroule pendant que la phrase est dite (texte validé par Loubna, 12 déc 2026) */
+  const L=en?[
+   ['','Welcome','Hello, and welcome to LOUBICHKA! Today, we compose your ear together.'],
+   ['01','The bar','And now, let’s get to the heart of the studio… the bar. The whole collection is gathered here.'],
+   ['01','The bar','On the left, the earrings. On the right, the piercings.'],
+   ['02','Your gold','At the top of the bar, you choose the colour of your jewel: rose gold, yellow gold or white gold.'],
+   ['03','The size','With the minus and the plus, you adjust its size, so it fits your ear perfectly.'],
+   ['04','The angle','And with this little dial, you turn it so it follows the curve of your ear.'],
+   ['05','The bar','This bar, you can raise it, lower it… or hide it, in the blink of an eye.'],
+   ['06','The lobe','Now, over to your ear! We always start with the lobe. Today, I chose the Izza XL, on the first lobe.','The Izza XL, on the first lobe.'],
+   ['06','The lobe','On the second, the Mini Izza.'],
+   ['07','Fashion touch','For a very fashion look, I add these two mini piercings.'],
+   ['07','Fourth lobe','And to go up to the fourth lobe, add the piercing of your choice… I chose the Star.'],
+   ['08','The flat','At the top of the ear, on the flat, I place the Crown… and for a very chic touch, a mini piercing just below.','The Crown on the flat, a mini piercing just below.'],
+   ['08','The tragus','And for tragus lovers… this pretty star, placed exactly where it belongs.'],
+   ['09','Et voilà','Et voilà! Your one hundred percent LOUBICHKA look is ready.'],
+   ['10','Your Ear ID','Touch “Done”: your Ear ID appears with your total… and you send your order straight to WhatsApp.','Your Ear ID, your total, your order on WhatsApp.'],
+   ['11','Piercing Party','But every woman has her own ear: two, three or four holes. Missing one? Compose the piercings you dream of… and come and see us at the Piercing Party, every Wednesday from 2 to 8 pm.','Every Wednesday, 2 to 8 pm.'],
+   ['12','Opening offer','And until December 31st, 20% off all your earrings, when you share your Ear ID in your story with @loubichka.','20% off earrings, until December 31st.'],
+   ['13','Gift card','And for the holidays, give LOUBICHKA to the women you love: in the menu, touch “Gift card”, choose the amount… and we take care of the rest.','In the menu: “Gift card”.'],
+   ['','Happy holidays','Happy holidays to all of you… and now, compose your ear!']]:[
+   ['','Bienvenue','Bonjour, et bienvenue chez LOUBICHKA ! Aujourd’hui, on compose ensemble votre oreille.'],
+   ['01','La barre','Et maintenant, attaquons le cœur du studio… la barre. Toute la collection y est réunie.'],
+   ['01','La barre','À gauche, les boucles d’oreilles. À droite, les piercings.'],
+   ['02','Votre or','En haut de la barre, vous choisissez la couleur de votre bijou : or rose, or jaune ou or blanc.'],
+   ['03','La taille','Avec le moins et le plus, vous ajustez sa taille, pour qu’il épouse parfaitement votre oreille.'],
+   ['04','L’angle','Et avec cette petite molette, vous le faites pivoter pour qu’il suive sa courbe.'],
+   ['05','La barre','Cette barre, vous pouvez la monter, la descendre… ou la masquer, en un clin d’œil.'],
+   ['06','Le lobe','Place maintenant à votre oreille ! On commence toujours par le lobe. Aujourd’hui, j’ai choisi l’Izza XL, que je pose sur le premier lobe.','L’Izza XL, sur le premier lobe.'],
+   ['06','Le lobe','Sur le deuxième, la Mini Izza.'],
+   ['07','Touche fashion','Pour un look très fashion, j’ajoute ces deux mini piercings de deux millimètres.'],
+   ['07','Quatrième lobe','Et pour monter jusqu’au quatrième lobe, posez le piercing de votre choix… moi, j’ai choisi l’Étoile.'],
+   ['08','Le flat','En haut de l’oreille, sur le flat, je pose la Couronne… et pour une touche très chic, un mini piercing juste en dessous.','La Couronne sur le flat, un mini piercing juste en dessous.'],
+   ['08','Le tragus','Et pour les fans du tragus… cette jolie étoile, posée exactement là où il faut.'],
+   ['09','Et voilà','Et voilà ! Votre look cent pour cent LOUBICHKA est prêt.'],
+   ['10','Votre Ear ID','Touchez « Terminé » : votre Ear ID apparaît avec votre total… et vous envoyez votre commande directement sur WhatsApp.','Votre Ear ID, votre total, votre commande sur WhatsApp.'],
+   ['11','Piercing Party','Mais chacune a son oreille : deux, trois ou quatre trous. Il vous en manque ? Composez les piercings dont vous rêvez… et venez nous voir à la Piercing Party, tous les mercredis de 14h à 20h.','Tous les mercredis, de 14h à 20h.'],
+   ['12','Offre d’ouverture','Et jusqu’au 31 décembre, −20 % sur toutes vos boucles d’oreilles, en partageant votre Ear ID en story avec @loubichka.','−20 % sur les boucles d’oreilles, jusqu’au 31 décembre.'],
+   ['13','Carte cadeau','Et pour les fêtes, offrez LOUBICHKA à celles que vous aimez : dans le menu, touchez « Carte cadeau », choisissez le montant… et on s’occupe du reste.','Dans le menu : « Carte cadeau ».'],
+   ['','Bonnes fêtes','Bonnes fêtes à toutes… et maintenant, composez votre oreille !']];
+  const sleep=ms=>new Promise(r=>{const t0=Date.now();const tk=()=>{if(demoStop||Date.now()-t0>=ms)r();else setTimeout(tk,40)};tk()});
+  const nar=async(k,act,o)=>{o=o||{};const [num,title,line]=L[k];if(demoStop)return;
+    ch.classList.remove('on');await sleep(220);ch.classList.toggle('big',!!o.big);ch.classList.remove('wel');ch.classList.toggle('bot',!!o.bot);ch.classList.toggle('mid',!!o.mid);
+    ch.querySelector('i').textContent=num||'';ch.querySelector('b').innerHTML=words(title);const pe=ch.querySelector('p');const cap=L[k][3]||line;pe.textContent=cap;pe.classList.toggle('lg',cap.length>110);void ch.offsetWidth;ch.classList.add('on');
+    const v=window.VO&&VO.say(line);const hold=sleep(v?Math.max(700,line.length*42):1300+line.length*58);
+    const a=act?Promise.resolve().then(act).catch(()=>{}):null;
+    await Promise.all([v||null,hold,a]);if(demoStop)return;await sleep(o.after||260);if(!o.stay){ch.classList.remove('on');await sleep(260)}};
+  const hl=async(el,ms)=>{if(!el||demoStop)return;el.classList.add('dhl');await goEl(el);await sleep(ms||900);el.classList.remove('dhl')};
+  const put=async(id,x,y,sc,r)=>{POS._=[id,x,y,sc,r];return lay('_')};
+  const pb=a=>$(`#pill [data-a="${a}"]`);
   const steps=[
-   async()=>{const _va=window.VOX&&VOX.on?VOX.play('acc'):null;await wait(400);await show('','','',{big:true,wel:true,hold:3800});if(_va)await _va;await wait(200);const LK=['cr','fl','c1','c2','s1','s2','t3'].map(k=>{const [id,x,y,sc,r]=POS[k];const c=J[id].on.jaune?'jaune':Object.keys(J[id].on)[0];return[id,x,y,sc,k==='t3'?45:r,c]});try{await ready(LK.flatMap(o=>[srcOf(o[0],o[5],'on'),srcOf(o[0],o[5],'bk')]).filter(Boolean),1500)}catch(_){}putItems(LK);try{frame()}catch(_){}await wait(2000);await show('',T.w[0],T.w[1],{hold:2700,bot:true});P=[];sel=null;target=null;render();await wait(500)},
-   async()=>{if(window.VOX&&VOX.on)VOX.play('barre');await show(...T.s1,{hold:2300});await goEl($('.sshow'));await tap($('.sshow'));await wait(800);
-     const parts=[$('#ctabs [data-g="b"]'),$('#ctabs [data-g="p"]'),$('#metals'),$('#prods'),$('.sdone')];
-     for(let i=0;i<parts.length&&!demoStop;i++){const el=parts[i];if(!el)continue;el.classList.add('dhl');await goEl(el);await show('',T.c1[i][0],T.c1[i][1],{hold:1050});el.classList.remove('dhl')}
-     await show('',T.k1[0],'',{hold:700});await drag('top');await wait(450);await show('',T.k1[1],'',{hold:700,bot:true});await drag('bottom');await wait(450);
-     await show('',T.k1[2],'',{hold:700});{const x=$('.sgrip button');await goEl(x);await tap(x)}await wait(1200);
-     await show('',T.k1[3],'',{hold:700});await goEl($('.sshow'));await tap($('.sshow'));await wait(600);await drag('top');await wait(300);
-     await show('',T.k1[4],'',{hold:1500})},
-   async()=>{await show(...T.s2);await goEl($('#metals [data-c="jaune"]'));await tap($('#metals [data-c="jaune"]'));await wait(600)},
-   async()=>{await show(...T.s3);await lay('cr');await lay('fl');await wait(600)},
-   async()=>{await show(...T.s5,{bot:true});await tabTo('b');await lay('c1');await lay('c2');await wait(600)},
-   async()=>{await show(...T.s6,{bot:true});await lay('s1');await lay('s2');const p=await lay('t3');await turn(p,45)},
-   async()=>{await show(...T.s7,{bot:true});const x=$('.sgrip button');await goEl(x);await tap(x);B.classList.add('dzoom');await wait(3600);B.classList.remove('dzoom');await wait(300)},
-   async()=>{await show(...T.s8);await goEl($('.sshow'));await tap($('.sshow'));await wait(500);await drag('bottom')},
-   async()=>{await show(...T.s9);const dn=$('.sdone');await goEl(dn);await tap(dn,false);fg.classList.remove('on');openId();await wait(4200);const v=$('#idv');v.classList.remove('on');v.setAttribute('aria-hidden','true');await wait(500)},
-   async()=>{fg.classList.remove('on');await show('',T.e[0],T.e[1],{big:true,hold:2600})}];
+   async()=>{await wait(400);const v=window.VO&&VO.say(L[0][2]);await show('','','',{big:true,wel:true,hold:3800});if(v)await v;await sleep(200)},
+   async()=>{await nar(1,async()=>{await goEl($('.sshow'));await tap($('.sshow'));await sleep(500);const g=$('#prods');await hl(g,600);try{g.scrollTo({left:260,behavior:'smooth'})}catch(_){}await sleep(1100);try{g.scrollTo({left:0,behavior:'smooth'})}catch(_){}})},
+   async()=>{await nar(2,async()=>{await hl($('#ctabs [data-g="b"]'),1300);await hl($('#ctabs [data-g="p"]'),1300)})},
+   async()=>{await nar(3,async()=>{await hl($('#metals'),900);for(const c of ['rose','jaune','blanc']){const b=$(`#metals [data-c="${c}"]`);if(b){await goEl(b);await sleep(350)}}const j=$('#metals [data-c="jaune"]');await goEl(j);await tap(j)})},
+   async()=>{await nar(4,async()=>{await tabTo('p');const p=await put('cr',64.85,22.72,.78,20);if(!p||demoStop)return;sel=p.u;render();await sleep(500);
+      for(const a of ['p','p','m','m']){const b=pb(a);if(b){await goEl(b);await tap(b)}await sleep(250)}},{mid:true})},
+   async()=>{await nar(5,async()=>{for(const a of ['r','r','l','l']){const b=pb(a);if(b){await goEl(b);await tap(b)}await sleep(250)}const x=pb('x');if(x){await goEl(x);await tap(x)}sel=null;render()},{mid:true})},
+   async()=>{await nar(6,async()=>{await drag('top');await sleep(300);await drag('bottom');await sleep(300);{const x=$('.sgrip button');await goEl(x);await tap(x)}await sleep(900);await goEl($('.sshow'));await tap($('.sshow'));await sleep(400)})},
+   async()=>{await nar(7,async()=>{await tabTo('b');await put('izza',37,64.3,1,0)},{bot:true})},
+   async()=>{await nar(8,async()=>{await put('mizza',45.8,62,1,0)},{bot:true})},
+   async()=>{await nar(9,async()=>{await tabTo('p');await put('mn',50.9,57.4,1,0);await put('mn',54.8,61.4,1,0)},{bot:true})},
+   async()=>{await nar(10,async()=>{const p=await put('tri3',63,53.5,.95,0);await turn(p,45)},{bot:true})},
+   async()=>{await nar(11,async()=>{await put('cr',64.85,22.72,.78,20);await sleep(500);await put('mn',62.2,28.6,1,0)},{bot:true})},
+   async()=>{await nar(12,async()=>{await put('fl',30.2,44.4,.55,0)},{bot:true})},
+   async()=>{await nar(13,async()=>{const x=$('.sgrip button');await goEl(x);await tap(x);fg.classList.remove('on');B.classList.add('dzoom');await sleep(2600);B.classList.remove('dzoom');await sleep(300)},{bot:true})},
+   async()=>{await nar(14,async()=>{await goEl($('.sshow'));await tap($('.sshow'));await sleep(400);await drag('bottom');const dn=$('.sdone');await goEl(dn);await tap(dn,false);fg.classList.remove('on');openId();await sleep(4200)});const v=$('#idv');if(v){v.classList.remove('on');v.setAttribute('aria-hidden','true')}await sleep(400)},
+   async()=>{await nar(15,async()=>{const sb=$('#stb');await goEl(sb);await tap(sb,false);try{openStudio()}catch(_){}await sleep(700);await hl($('#stw [data-a="pp"]'),2600)})},
+   async()=>{await nar(16,null)},
+   async()=>{await nar(17,async()=>{await hl($('#stw [data-a="gift"]'),2600);try{closeStudio()}catch(_){}})},
+   async()=>{fg.classList.remove('on');try{closeStudio()}catch(_){}await nar(18,null,{big:true,after:900})}];
   for(const st of steps){if(demoStop)break;await st()}
-  fg.classList.remove('on');ch.classList.remove('on');await new Promise(r=>setTimeout(r,500));ch.classList.remove('big','bot','wel');B.classList.remove('demo','dzoom','shid');try{window.__bar.set(0)}catch(_){}await new Promise(r=>setTimeout(r,450));
+  fg.classList.remove('on');ch.classList.remove('on');await new Promise(r=>setTimeout(r,500));ch.classList.remove('big','bot','wel','mid');B.classList.remove('demo','dzoom','shid');try{window.__bar.set(0)}catch(_){}await new Promise(r=>setTimeout(r,450));
   metal=keepMetal;ctab='b';buildMetals();buildProds();try{setTab('b')}catch(_){}
   if(keep.length)putItems(keep,keepSide);else{P=[];sel=null;render()}
-  try{window.VOX&&VOX.stop()}catch(_){}window.__demo=false;demoOn=false;window.__demoFS=false;try{const m=$('#dmus');if(m&&!/fond/.test(m.src)){const t0=m.currentTime||0,was=!m.paused;m.src='a/music-house-fond.mp3';m.load();const go=()=>{try{m.currentTime=t0}catch(_){}if(was){const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{})}};if(m.readyState>=1)go();else m.addEventListener('loadedmetadata',go,{once:true})}}catch(_){}requestAnimationFrame(()=>{frame();render()});toast(en?'Your turn':'À toi de composer')}
+  window.__demo=false;demoOn=false;window.__demoFS=false;try{const m=$('#dmus');if(m&&!/fond/.test(m.src)){const t0=m.currentTime||0,was=!m.paused;m.src='a/music-house-fond.mp3';m.load();const go=()=>{try{m.currentTime=t0}catch(_){}if(was){const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{})}};if(m.readyState>=1)go();else m.addEventListener('loadedmetadata',go,{once:true})}}catch(_){}requestAnimationFrame(()=>{frame();render()});toast(en?'Your turn':'À toi de composer')}
 let stT=0;const stOpen=e=>{e.stopPropagation();if(e.type==='touchend'){e.preventDefault();stT=Date.now()}else if(Date.now()-stT<600)return;openStudio()};$('#stb').addEventListener('click',stOpen);$('#stb').addEventListener('touchend',stOpen,{passive:false});
 {const lb=$('#stlab');let shown=false;const hint=()=>{if(shown)return;shown=true;lb.classList.add('on');setTimeout(()=>lb.classList.remove('on'),3200)};const iv=setInterval(()=>{if(!document.body.classList.contains('pre')){clearInterval(iv);setTimeout(hint,1600)}},400)}
 setTimeout(()=>{const wb=$('#wab');const upd=()=>{wb.href=waLink(HELPMSG('studio'));wb.querySelector('span').textContent=E()?'Help':'Aide'};upd();setInterval(upd,1500)},0);
@@ -1632,16 +1663,6 @@ window.SND=(()=>{const mu=$('#dmus');const G={on:.85,low:.35,off:0};let lvl='off
   $('#enter').addEventListener('click',play);ui();
   function under(on){if(lvl==='off'||!started)return;gain(on?Math.min(.12,G[lvl]):G[lvl],on?400:900)}
   return{play,set,duck,demo,under,get level(){return lvl}}})();
-/* Essai voix off de Loubna : actif seulement avec ?voix=essai (désactiver : ?voix=off) */
-window.VOX=(()=>{let on=false;try{const q=location.search;if(/[?&]voix=essai/.test(q))localStorage.setItem('lbx_voix','1');if(/[?&]voix=off/.test(q))localStorage.removeItem('lbx_voix');on=localStorage.getItem('lbx_voix')==='1'}catch(_){}
-  const F={acc:'voix/01-accueil.m4a',barre:'voix/02-barre.m4a'},A={};let cur=null;
-  if(on)for(const k in F){const a=new Audio(F[k]);a.preload='auto';A[k]=a}
-  let un=false;const unlock=()=>{if(un||!on)return;un=true;['touchend','click','pointerdown'].forEach(ev=>removeEventListener(ev,unlock,true));for(const k in A){const x=A[k];if(x===cur)continue;try{x.muted=true;const pr=x.play();const z=()=>{if(x!==cur){try{x.pause();x.currentTime=0}catch(_){}}x.muted=false};if(pr&&pr.then)pr.then(z,z);else z()}catch(_){x.muted=false}}};
-  ['touchend','click','pointerdown'].forEach(ev=>addEventListener(ev,unlock,true));
-  function play(k){if(!on||!A[k])return Promise.resolve();stop();const a=A[k];cur=a;a.muted=false;try{a.currentTime=0}catch(_){}try{window.SND&&SND.under(true)}catch(_){}
-    return new Promise(r=>{const f=()=>{a.onended=null;if(cur===a){cur=null;try{window.SND&&SND.under(false)}catch(_){}}r()};a.onended=f;a.onerror=f;let pr;try{pr=a.play()}catch(_){f()}if(pr&&pr.catch)pr.catch(f)})}
-  function stop(){if(cur){try{cur.pause()}catch(_){}cur=null;try{window.SND&&SND.under(false)}catch(_){}}}
-  return{get on(){return on},play,stop}})();
 window.VO=(()=>{const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtterance)return{say:()=>null,stop(){}};let V=null;
   const FEM=/audrey|am[ée]lie|aur[ée]lie|marie|virginie|julie|denise|hortense|c[ée]line|eloise|[ée]lo[iï]se|vivienne|samantha|karen|serena|moira|tessa|ava|allison|susan|zira|jenny|aria|google fran|google us|google uk english female/i,MAL=/thomas|daniel|nicolas|paul|henri|jacques|claude|antoine|alex|fred|male|homme|rocko|eddy|grandpa|reed|jean/i;
   const pick=()=>{const L=E()?'en':'fr';const vs=(S.getVoices()||[]).filter(v=>(v.lang||'').toLowerCase().startsWith(L));if(!vs.length)return null;
@@ -1650,10 +1671,10 @@ window.VO=(()=>{const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtt
   try{S.addEventListener&&S.addEventListener('voiceschanged',()=>{V=pick()})}catch(_){}
   let ok=false;const unlock=()=>{if(ok)return;ok=true;['touchend','click','pointerup'].forEach(ev=>removeEventListener(ev,unlock,true));try{S.cancel();const u=new SpeechSynthesisUtterance('');S.speak(u);S.resume&&S.resume()}catch(_){}V=V||pick()};['touchend','click','pointerup'].forEach(ev=>addEventListener(ev,unlock,true));
   function stop(){try{S.cancel()}catch(_){}}
-  function say(t){try{if(!t||!window.__demo||(window.VOX&&VOX.on)||(window.SND&&SND.level==='off'))return null;t=t.replace(/[«»“”]/g,'');if(!E())t=t.replace(/Ear ID/g,'Ir aïe di').replace(/WhatsApp/g,'Whatsape').replace(/\s*:\s*/g,', ').replace(/\.\s*\./g,'.').replace(/\?\./g,'?').replace(/\s+/g,' ');
+  function say(t){try{if(!t||!window.__demo||(window.SND&&SND.level==='off'))return null;t=t.replace(/[«»“”]/g,'');t=t.replace(/LOUBICHKA/g,'Loubichka').replace(/@loubichka/g,E()?'at Loubichka':'arobase Loubichka').replace(/…/g,', ').replace(/−\s?20\s?%/g,E()?'20 percent':'moins vingt pour cent').replace(/20\s?%/g,E()?'20 percent':'vingt pour cent').replace(/14h à 20h/g,'quatorze heures à vingt heures').replace(/Izza XL/g,'Izza X L');if(!E())t=t.replace(/Ear ID/g,'Ir aïe di').replace(/WhatsApp/g,'Whatsape').replace(/\s*:\s*/g,', ').replace(/\.\s*\./g,'.').replace(/\?\./g,'?').replace(/\s+/g,' ');
     if(S.speaking||S.pending)stop();V=V&&V.lang&&V.lang.toLowerCase().startsWith(E()?'en':'fr')?V:pick();const u=new SpeechSynthesisUtterance(t);if(V){u.voice=V;u.lang=V.lang}else u.lang=E()?'en-GB':'fr-FR';
     u.rate=.9;u.pitch=1.04;u.volume=.95;
-    return new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;r()}};u.onend=f;u.onerror=f;setTimeout(f,Math.min(9000,1200+t.length*85));S.speak(u)})}catch(_){return null}}
+    return new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;r()}};u.onend=f;u.onerror=f;setTimeout(f,Math.min(30000,1500+t.length*80));S.speak(u)})}catch(_){return null}}
   return{say,stop}})();
 ['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 try{if(sessionStorage.getItem('lbx_in')&&!location.hash&&!window.__home){const I=$('#intro');if(I){I.style.transition='none';I.style.opacity='0';I.style.pointerEvents='none'}
