@@ -1638,7 +1638,9 @@ window.SND=(()=>{const mu=$('#dmus');const G={on:.85,low:.35,off:0};let lvl='off
 window.VOX=(()=>{let on=false;try{const q=location.search;if(/[?&]voix=essai/.test(q))localStorage.setItem('lbx_voix','1');if(/[?&]voix=off/.test(q))localStorage.removeItem('lbx_voix');on=localStorage.getItem('lbx_voix')==='1'}catch(_){}
   const F={acc:'voix/01-accueil.m4a',barre:'voix/02-barre.m4a'},A={};let cur=null;
   if(on)for(const k in F){const a=new Audio(F[k]);a.preload='auto';A[k]=a}
-  function play(k){if(!on||!A[k])return Promise.resolve();stop();const a=A[k];cur=a;try{a.currentTime=0}catch(_){}try{window.SND&&SND.under(true)}catch(_){}
+  let un=false;const unlock=()=>{if(un||!on)return;un=true;['touchend','click','pointerdown'].forEach(ev=>removeEventListener(ev,unlock,true));for(const k in A){const x=A[k];if(x===cur)continue;try{x.muted=true;const pr=x.play();const z=()=>{if(x!==cur){try{x.pause();x.currentTime=0}catch(_){}}x.muted=false};if(pr&&pr.then)pr.then(z,z);else z()}catch(_){x.muted=false}}};
+  ['touchend','click','pointerdown'].forEach(ev=>addEventListener(ev,unlock,true));
+  function play(k){if(!on||!A[k])return Promise.resolve();stop();const a=A[k];cur=a;a.muted=false;try{a.currentTime=0}catch(_){}try{window.SND&&SND.under(true)}catch(_){}
     return new Promise(r=>{const f=()=>{a.onended=null;if(cur===a){cur=null;try{window.SND&&SND.under(false)}catch(_){}}r()};a.onended=f;a.onerror=f;let pr;try{pr=a.play()}catch(_){f()}if(pr&&pr.catch)pr.catch(f)})}
   function stop(){if(cur){try{cur.pause()}catch(_){}cur=null;try{window.SND&&SND.under(false)}catch(_){}}}
   return{get on(){return on},play,stop}})();
