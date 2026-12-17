@@ -1212,7 +1212,7 @@ function lookName(){if(!P.length)return'';if(!custom)return lkName(LOOKS[li]);co
 const BASE=/(^|\.)loubichka\.(com|ma)$/.test(location.hostname)?location.origin+location.pathname:'https://loubichka.com/';
 const link=()=>BASE+'#L'+lookCode();
 function fetesBox(d,id){const en=E(),dl=d>=1500?`<p class="fdl ok">✓ ${en?'Complimentary delivery':'Livraison offerte'}</p>`:`<p class="fdl">${en?`Only <b>${fmt(1500-d)} DH</b> more for complimentary delivery`:`Plus que <b>${fmt(1500-d)} DH</b> pour la livraison offerte`}</p>`;
-  const nl=FTE&&Date.now()<new Date(2026,11,24).getTime()?`<p class="fnl">${en?'Order before 23 December to receive it before Christmas, anywhere in Morocco.':'Commande avant le 23 décembre pour la recevoir avant Noël, partout au Maroc.'}</p>`:'';
+  const nl='';
   return `<div class="fbx">${dl}<label class="fgift"><input type="checkbox" id="${id}" ${GIFT?'checked':''}><span><b>${en?'This is a gift':'C’est pour offrir'}</b><small>${en?'Black case and holiday gift wrap':'Écrin noir et papier cadeau des Fêtes'}</small></span></label>${nl}</div>`}
 function bindGift(id){const c=$('#'+id);if(!c)return;c.onchange=()=>{GIFT=c.checked;try{sessionStorage.setItem('lbx_gift',GIFT?'1':'0')}catch(_){}try{if(cart.length)$('#cpay').href=cartMsg()}catch(_){}}}
 function buildId(){const w=$('#idw');if(!P.length){w.innerHTML=`<p class="empty">${t('empty')}</p>`;$('#reveal').disabled=true;return}
@@ -1675,14 +1675,14 @@ window.SND=(()=>{const mu=$('#dmus');const G={on:.85,low:.35,off:0};let lvl='off
 window.VO=(()=>{const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtterance)return{say:()=>null,stop(){}};let V=null;
   const FEM=/audrey|am[ée]lie|aur[ée]lie|marie|virginie|julie|denise|hortense|c[ée]line|eloise|[ée]lo[iï]se|vivienne|samantha|karen|serena|moira|tessa|ava|allison|susan|zira|jenny|aria|google fran|google us|google uk english female/i,MAL=/thomas|daniel|nicolas|paul|henri|jacques|claude|antoine|alex|fred|male|homme|rocko|eddy|grandpa|reed|jean/i;
   const pick=()=>{const L=E()?'en':'fr';const vs=(S.getVoices()||[]).filter(v=>(v.lang||'').toLowerCase().startsWith(L));if(!vs.length)return null;
-    const sc=v=>{let n=0;const nm=v.name||'';if(FEM.test(nm))n+=10;if(MAL.test(nm))n-=20;if(/premium|enhanced|am[ée]lior|natural|neural/i.test(nm))n+=6;if(/fr-fr|en-gb|en-us/i.test(v.lang))n+=2;if(v.localService)n+=1;return n};
+    const sc=v=>{let n=0;const nm=v.name||'';if(FEM.test(nm))n+=10;if(MAL.test(nm))n-=20;if(/premium|enhanced|am[ée]lior|natural|neural|siri/i.test(nm))n+=8;if(/audrey/i.test(nm))n+=3;if(/fr-fr|en-gb|en-us/i.test(v.lang))n+=4;if(/fr-ca|fr-be|fr-ch/i.test(v.lang))n-=6;if(v.localService)n+=1;return n};
     return vs.sort((a,b)=>sc(b)-sc(a))[0]};
   try{S.addEventListener&&S.addEventListener('voiceschanged',()=>{V=pick()})}catch(_){}
   let ok=false;const unlock=()=>{if(ok)return;ok=true;['touchend','click','pointerup'].forEach(ev=>removeEventListener(ev,unlock,true));try{S.cancel();const u=new SpeechSynthesisUtterance('');S.speak(u);S.resume&&S.resume()}catch(_){}V=V||pick()};['touchend','click','pointerup'].forEach(ev=>addEventListener(ev,unlock,true));
   function stop(){try{S.cancel()}catch(_){}}
   function say(t){try{if(!t||!window.__demo||(window.SND&&SND.level==='off'))return null;t=t.replace(/[«»“”]/g,'');t=t.replace(/LOUBICHKA/g,'Loubichka').replace(/@loubichka/g,E()?'at Loubichka':'arobase Loubichka').replace(/…/g,', ').replace(/−\s?20\s?%/g,E()?'20 percent':'moins vingt pour cent').replace(/20\s?%/g,E()?'20 percent':'vingt pour cent').replace(/14h à 20h/g,'quatorze heures à vingt heures').replace(/Izza XL/g,'Izza X L');if(!E())t=t.replace(/Ear ID/g,'Ir aïe di').replace(/WhatsApp/g,'Whatsape').replace(/\s*:\s*/g,', ').replace(/\.\s*\./g,'.').replace(/\?\./g,'?').replace(/\s+/g,' ');
     if(S.speaking||S.pending)stop();V=V&&V.lang&&V.lang.toLowerCase().startsWith(E()?'en':'fr')?V:pick();const u=new SpeechSynthesisUtterance(t);if(V){u.voice=V;u.lang=V.lang}else u.lang=E()?'en-GB':'fr-FR';
-    u.rate=.9;u.pitch=1.04;u.volume=.95;
+    u.rate=.94;u.pitch=1.0;u.volume=1;
     return new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;r()}};u.onend=f;u.onerror=f;setTimeout(f,Math.min(30000,1500+t.length*80));S.speak(u)})}catch(_){return null}}
   return{say,stop}})();
 ['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
