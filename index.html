@@ -1835,4 +1835,16 @@ body.ent #stage{filter:blur(22px) brightness(.5)}
 .top #home{font-size:clamp(15px,4.7vw,20px)!important}
 </style>
 <script>(function(){var e=document.getElementById('enter');if(!e)return;e.addEventListener('click',function(){if(document.body.classList.contains('ent-done'))return;document.body.classList.add('ent','ent-done');setTimeout(function(){document.body.classList.remove('ent')},1900)})})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap">
+<style id="accueil-noel">
+/* Entrée des Fêtes (17 déc 2026) : active jusqu'au 31 décembre 2026, puis l'accueil validé (photo) revient tout seul. Prévisualiser : ?noel=1 · couper : ?noel=0 */
+#intro.noel{background:#0A0A0A!important}
+#intro.noel #pp{background:linear-gradient(180deg,rgba(10,10,10,0) calc(calc(100vw * 1.5000) - 40px),#0A0A0A calc(100vw * 1.5000)) 0 0/100% 100% no-repeat,url(a/accueil-noel.jpg) 50% 0/100% auto no-repeat,#0A0A0A!important}
+#intro.noel #pp::after{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 14%)!important}
+#noelmsg{position:absolute;left:0;right:0;top:calc(150px + env(safe-area-inset-top,0px));z-index:3;text-align:center;pointer-events:none;color:#F7F6F3}
+#noelmsg b{display:block;font:500 clamp(22px,7vw,30px)/1.12 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em}
+#noelmsg i{display:block;margin-top:2px;font:400 clamp(38px,12vw,52px)/1.15 'Pinyon Script',cursive;font-style:normal;color:#D3202E}
+body.noel #iorder,body.noel #corder{box-shadow:inset 0 3px 0 #B3121F}
+</style>
+<script>(function(){try{var q=location.search,on=/[?&]noel=1/.test(q)||(!/[?&]noel=0/.test(q)&&Date.now()<Date.UTC(2027,0,1,0));if(!on)return;var i=document.getElementById('intro');if(!i)return;i.classList.add('noel');document.body.classList.add('noel');var m=document.createElement('div');m.id='noelmsg';m.setAttribute('aria-hidden','true');i.appendChild(m);function t(){var en=document.documentElement.lang==='en';m.innerHTML=en?'<b>GIFT YOURSELF<br>YOUR COMBO</b><i>for the Holidays</i>':'<b>OFFRE-TOI<br>TON COMBO</b><i>des Fêtes</i>'}t();new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}})();</script>
 </body></html>
