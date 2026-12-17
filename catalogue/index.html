@@ -42,7 +42,7 @@ a:focus-visible{outline:1px solid var(--iv);outline-offset:3px}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap">
 <style id="cat-noel">
 /* Catalogue des Fêtes : jusqu'au 31 déc 2026 (?noel=1 / ?noel=0) */
-html.noel body{background:radial-gradient(ellipse 140% 45% at 50% 18%,#2b2927 0%,#141312 55%,#0A0A0A 100%) fixed;background-color:#0A0A0A}
+html.noel body{background:#000}
 .nhero,.nf{display:none}
 html.noel .nhero{display:block;position:relative;width:100%;height:clamp(200px,55vw,280px);margin:0 auto -6px;max-width:560px}
 html.noel .nhero img{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;max-height:100%;object-fit:contain}
@@ -58,6 +58,15 @@ html.noel .sec{border-color:#F7F6F3}
 html.noel .cover{border-color:rgba(255,255,255,.25)}
 html.noel footer{border-top-color:rgba(255,255,255,.16)}
 @media (prefers-reduced-motion:reduce){html.noel .nhero i{animation:none;opacity:.8}}
+.ntrees{display:none}
+html.noel .ntrees{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:16px 0 0}
+html.noel .ntrees i{display:block;width:22px;height:31px;background:url(/a/fetes-sapin.svg) center/contain no-repeat}
+html.noel .ntrees i.b{width:30px;height:42px}html.noel .ntrees i.s{width:16px;height:22px}
+#nsnow{display:none}
+html.noel #nsnow{display:block;position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+#nsnow i{position:absolute;top:-12px;border-radius:50%;background:#fff;filter:blur(.4px);animation:nfall linear infinite}
+@keyframes nfall{0%{transform:translate3d(0,-12px,0)}50%{transform:translate3d(var(--dx,12px),50vh,0)}100%{transform:translate3d(0,105vh,0)}}
+@media (prefers-reduced-motion:reduce){#nsnow{display:none!important}}
 </style>
 <script>(function(){try{var q=location.search;if(/[?&]noel=1/.test(q)||(!/[?&]noel=0/.test(q)&&Date.now()<Date.UTC(2027,0,1,0))){document.documentElement.classList.add('noel');document.querySelector('meta[name=theme-color]').setAttribute('content','#0A0A0A')}}catch(e){}})();</script>
 <script src="/lb-pixel.js"></script>
@@ -70,6 +79,7 @@ html.noel footer{border-top-color:rgba(255,255,255,.16)}
 <p class="sig">The Art of Ear Styling</p>
 <h1>Le catalogue<span class="nf" aria-hidden="true">des Fêtes</span></h1>
 <p class="sub">Boucles d'oreilles &amp; piercings</p>
+<div class="ntrees" aria-hidden="true"><i class="s"></i><i></i><i class="b"></i><i></i><i class="s"></i></div>
 </header>
 
 <img class="cover" src="page1.jpg" alt="Couverture du catalogue LOUBICHKA®" width="1080" height="1350">
@@ -81,6 +91,7 @@ html.noel footer{border-top-color:rgba(255,255,255,.16)}
 </div>
 
 <section>
+<div class="ntrees" aria-hidden="true" style="margin:0 0 12px"><i class="s"></i><i class="b"></i><i class="s"></i></div>
 <p class="cap">Feuilleter</p>
 <div class="pages">
 <a href="page2.jpg"><img loading="lazy" src="page2.jpg" alt="Boucles d'oreilles, page 1" width="1080" height="1350">Boucles d'oreilles · 1</a>
@@ -98,5 +109,7 @@ Livraison le jour même à Casablanca · 24 h partout au Maroc<br>
 Offerte dès 1 500 DH · Paiement à la livraison
 </footer>
 </main>
+<div id="nsnow" aria-hidden="true"></div>
+<script>(function(){var s=document.getElementById('nsnow');if(!s)return;for(var q=0;q<22;q++){var f=document.createElement('i'),z=1.5+((q*7)%5)*0.7;f.style.width=f.style.height=z+'px';f.style.left=((q*37)%100)+'%';f.style.opacity=(0.35+((q*13)%6)*0.1).toFixed(2);f.style.setProperty('--dx',(((q*17)%5)-2)*9+'px');f.style.animationDuration=(10+(q*3)%9)+'s';f.style.animationDelay=(-((q*1.7)%14)).toFixed(1)+'s';s.appendChild(f)}})();</script>
 </body>
 </html>

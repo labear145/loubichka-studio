@@ -154,6 +154,25 @@ html.noel input:focus{border-color:#F7F6F3}
 html.noel .faq summary::after{color:#D3202E}
 html.noel .sig{color:#F7F6F3}
 @media (prefers-reduced-motion:reduce){html.noel .nhero i{animation:none;opacity:.8}}
+
+/* v2 : noir pur, toutes les barres rouges en 3D, sapins, neige */
+html.noel,html.noel body{background:#000!important}
+html.noel .days button,html.noel .slots button{background:linear-gradient(180deg,#F0505A 0%,#D01C28 40%,#A8101B 75%,#7A0812 100%);border:1px solid #E8434D;border-bottom-color:#5E0610;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.2),0 3px 0 #5E0610,0 8px 16px rgba(179,18,31,.35)}
+html.noel .days button small{color:#FFE7AE}
+html.noel .days button[aria-pressed="true"],html.noel .slots button[aria-pressed="true"]{background:linear-gradient(180deg,#FFFFFF,#ECEAE6);border:1px solid #FFFFFF;color:#B3121F;text-shadow:none;box-shadow:inset 0 2px 4px rgba(0,0,0,.18),0 0 0 2px #D01C28,0 0 18px rgba(211,32,46,.55);transform:translateY(2px)}
+html.noel .days button[aria-pressed="true"] small{color:#B3121F}
+html.noel .slots button:disabled,html.noel .days button:disabled{background:#111;border:1px dashed rgba(255,255,255,.22);color:rgba(255,255,255,.5);box-shadow:none;text-shadow:none}
+html.noel input{background:#000;border-color:rgba(255,255,255,.35)}
+.ntrees{display:none}
+html.noel .ntrees{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:2px 0 -2px}
+html.noel .ntrees i{display:block;width:22px;height:31px;background:url(/a/fetes-sapin.svg) center/contain no-repeat}
+html.noel .ntrees i.b{width:30px;height:42px}
+html.noel .ntrees i.s{width:16px;height:22px}
+#nsnow{display:none}
+html.noel #nsnow{display:block;position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+#nsnow i{position:absolute;top:-12px;border-radius:50%;background:#fff;filter:blur(.4px);animation:nfall linear infinite}
+@keyframes nfall{0%{transform:translate3d(0,-12px,0)}50%{transform:translate3d(var(--dx,12px),50vh,0)}100%{transform:translate3d(0,105vh,0)}}
+@media (prefers-reduced-motion:reduce){#nsnow{display:none!important}}
 </style>
 <script>(function(){try{var q=location.search;if(/[?&]noel=1/.test(q)||(!/[?&]noel=0/.test(q)&&Date.now()<Date.UTC(2027,0,1,0)))document.documentElement.classList.add('noel')}catch(e){}})();</script>
 </head>
@@ -164,10 +183,12 @@ html.noel .sig{color:#F7F6F3}
 <div class="nhero" aria-hidden="true"><i style="left:8%;top:10%;--g:28px"></i><i style="left:30%;top:4%;animation-delay:.8s"></i><i style="left:55%;top:14%;--g:24px;animation-delay:1.6s"></i><i style="left:78%;top:6%;animation-delay:2.2s"></i><i style="left:92%;top:24%;--g:26px;animation-delay:.4s"></i><i style="left:18%;top:30%;animation-delay:2.8s"></i><i style="left:68%;top:32%;--g:20px;animation-delay:1.2s"></i><img src="/a/accueil-noel-decor.png?v=6" alt=""></div>
     <picture><source srcset="/a/pp/affiche-bordeaux.webp?v=5" type="image/webp"><img class="poster" id="poster" alt="Affiche de la Piercing Party LOUBICHKA® à Casablanca" src="/a/pp/affiche-bordeaux.jpg?v=5" width="941" height="1672" fetchpriority="high" decoding="async"></picture>
     <section class="book" aria-labelledby="ttl">
+    <div class="ntrees" aria-hidden="true"><i class="s"></i><i></i><i class="b"></i><i></i><i class="s"></i></div>
     <span class="eyebrow">Loubichka<sup class="r">®</sup> · The Art of Ear Styling</span>
     <h1 id="ttl">Piercing Party<span class="sr"> à Casablanca</span><span class="nf" aria-hidden="true">des Fêtes</span></h1>
     <p class="date" id="date">Tous les mercredis · 14h – 20h</p>
     <p class="intro" id="intro">Viens percer et composer ton oreille avec Loubichka au showroom. Places limitées, uniquement sur rendez-vous.</p>
+    <div class="ntrees" aria-hidden="true"><i class="s"></i><i class="b"></i><i class="s"></i></div>
     <span class="eyebrow" id="pick"></span>
     <div class="days" id="days" role="group"></div>
     <div class="slots" id="slots" role="group"></div>
@@ -178,7 +199,7 @@ html.noel .sig{color:#F7F6F3}
     <a class="dm" id="dm" href="https://ig.me/m/loubichka" target="_blank" rel="noopener"></a>
   <section class="faq" aria-labelledby="faqT">
       <div data-l="fr">
-        <h2 id="faqT">Piercing d’oreille à Casablanca</h2>
+        <div class="ntrees" aria-hidden="true" style="margin-bottom:10px"><i class="s"></i><i></i><i class="s"></i></div><h2 id="faqT">Piercing d’oreille à Casablanca</h2>
         <p>Chaque mercredi, LOUBICHKA® t’accueille dans son showroom privé de Casablanca pour un piercing d’oreille et un ear styling sur mesure : lobe, hélix, conch, tragus… Ensemble, on compose ton oreille pièce par pièce, avec des bijoux créés dans nos ateliers.</p>
         <details><summary>Est-ce que ça fait mal ?</summary><p>Un léger pincement, quelques secondes à peine. Tu es reçue au calme, à ton rythme, sur un créneau d’une demi-heure rien que pour toi.</p></details>
         <details><summary>En quelle matière sont les bijoux ?</summary><p>Tous nos piercings sont en argent 925 plaqué or 18 carats, sans nickel, sertis de zircons 5A.</p></details>
@@ -263,5 +284,7 @@ fetch('https://loubichka.com/creneaux.json',{cache:'no-store'}).then(r=>r.json()
   var sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify({"@context":"https://schema.org","@graph":g});document.head.appendChild(sc);
 }catch(_){}})();
 </script>
+<div id="nsnow" aria-hidden="true"></div>
+<script>(function(){var s=document.getElementById('nsnow');if(!s)return;for(var q=0;q<26;q++){var f=document.createElement('i'),z=1.5+((q*7)%5)*0.7;f.style.width=f.style.height=z+'px';f.style.left=((q*37)%100)+'%';f.style.opacity=(0.35+((q*13)%6)*0.1).toFixed(2);f.style.setProperty('--dx',(((q*17)%5)-2)*9+'px');f.style.animationDuration=(10+(q*3)%9)+'s';f.style.animationDelay=(-((q*1.7)%14)).toFixed(1)+'s';s.appendChild(f)}})();</script>
 </body>
 </html>
