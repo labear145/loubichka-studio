@@ -127,6 +127,12 @@ html[lang="fr"] .faq [data-l="en"],html[lang="en"] .faq [data-l="fr"]{display:no
 .faq details p{margin:8px 0 0;font:400 13px/1.65 var(--sans);color:var(--ivory-mute)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap">
+<style id="pp-fetes-tous-les-jours">
+html.ftous .date{font-size:16.5px}
+html.ftous .days{grid-template-columns:repeat(4,1fr)!important;gap:7px}
+html.ftous .days button{padding:10px 2px 9px;font-size:16px;border-radius:10px}
+html.ftous .days button small{font-size:7px;letter-spacing:.12em;margin-top:3px}
+</style>
 <style id="pp-noel">
 /* Piercing Party des Fêtes (17 déc 2026) : jusqu'au 31 décembre 2026, en accord avec l'entrée du studio. Prévisualiser ?noel=1 · couper ?noel=0 */
 html.noel{--tabac-1:#1d1c1b;--tabac-2:#121212;--tabac-3:#0A0A0A;--choco:#0A0A0A;--line:rgba(255,255,255,.2);--gold:#CFCBC4}
@@ -235,6 +241,10 @@ const DAYS=(()=>{const out=[],d=new Date();d.setHours(12,0,0,0);let k=(3-d.getDa
 /* Journée unique annoncée : seule cette date est proposée tant qu'elle n'est pas passée */
 const SEULE='2026-12-02';{const x=new Date(SEULE+'T12:00:00');if(x>=new Date(new Date().toDateString())){const F=x.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),En=x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});DAYS.splice(0,DAYS.length,{d:SEULE,moved:1,fr:F.charAt(0).toUpperCase()+F.slice(1),frs:'Mer. '+x.getDate(),en:En,ens:'Wed. '+x.getDate()})}}
 if(DAYS[0]&&DAYS[0].moved)DAYS.splice(1);
+/* Fêtes 2026 : ouvert tous les jours jusqu'au 31 décembre (14h – 20h), puis retour aux mercredis */
+if(document.documentElement.classList.contains('noel')){const out=[],n=new Date(),x=new Date();x.setHours(12,0,0,0);if(n.getHours()*60+n.getMinutes()>=19*60+30)x.setDate(x.getDate()+1);const end=new Date(2026,11,31,12);
+  while(x<=end){const y=new Date(x),F=y.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),En=y.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),fw=F.slice(0,3),ew=En.slice(0,3);out.push({d:iso(y),fr:F.charAt(0).toUpperCase()+F.slice(1),frs:fw.charAt(0).toUpperCase()+fw.slice(1)+'. '+y.getDate(),en:En,ens:ew+'. '+y.getDate()});x.setDate(x.getDate()+1)}
+  if(out.length){DAYS.splice(0,DAYS.length,...out);document.documentElement.classList.add('ftous')}}
 /* Bordeaux : la dernière créa, désormais la couleur de la page */
 document.documentElement.classList.add('rouge');try{document.querySelector('meta[name=theme-color]')?.setAttribute('content',document.documentElement.classList.contains('noel')?'#0A0A0A':'#4a0d13')}catch(_){}
 window.__PP_DAYS=DAYS.map(x=>x.d);let FULLD={};DAYS.forEach(x=>FULLD[x.d]=[]);
@@ -257,7 +267,7 @@ function link(){const g=$('go');const n=$('name').value.trim();
 /* Source de la visite : loubichka.com/piercing-party/?src=pub ajoute « Réf. PP11-PUB » au message, pour compter les réservations venues de la publicité */
 const REF=(()=>{try{const v=new URLSearchParams(location.search).get('src');if(!v)return '';const c=v.replace(/[^a-z0-9]/gi,'').toUpperCase().slice(0,8);if(c)sessionStorage.setItem('pp_src',c);return c?'\nRéf. PP11-'+c:''}catch(_){return ''}})()||(()=>{try{const c=sessionStorage.getItem('pp_src');return c?'\nRéf. PP11-'+c:''}catch(_){return ''}})();
 function render(){const t=T[lang];document.documentElement.lang=lang;
-  $('date').textContent=(DAYS[0]&&DAYS[0].moved)?(lang==='en'?DAYS[0].en+' · 2 – 8 PM':DAYS[0].fr+' · 14h – 20h'):t.date;$('intro').textContent=t.intro;$('pick').textContent=t.pick;$('name').placeholder=t.name;$('nameLbl').textContent=t.name;
+  $('date').textContent=document.documentElement.classList.contains('ftous')?(lang==='en'?'Every day until 31 December · 2 – 8 PM':'Tous les jours jusqu’au 31 décembre · 14h – 20h'):(DAYS[0]&&DAYS[0].moved)?(lang==='en'?DAYS[0].en+' · 2 – 8 PM':DAYS[0].fr+' · 14h – 20h'):t.date;$('intro').textContent=t.intro;$('pick').textContent=t.pick;$('name').placeholder=t.name;$('nameLbl').textContent=t.name;
   $('goT').textContent=t.go;$('dm').textContent=t.dm;$('info').innerHTML=t.info;$('slots').setAttribute('aria-label',t.grp);
   $('lgEn').setAttribute('aria-pressed',lang==='en');$('lgFr').setAttribute('aria-pressed',lang==='fr');
   $('days').innerHTML=DAYS.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="${d===day}" ${free(d).length?'':'disabled'}>${lang==='fr'?d.frs:d.ens}<small>${free(d).length?(lang==='fr'?'14h – 20h':'2 – 8 PM'):(SL.every(t=>past(d.d,t))?(lang==='fr'?'Terminé':'Over'):(lang==='fr'?'Complet':'Full'))}</small></button>`).join('');
