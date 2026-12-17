@@ -126,15 +126,46 @@ html[lang="fr"] .faq [data-l="en"],html[lang="en"] .faq [data-l="fr"]{display:no
 .faq details[open] summary::after{content:'–'}
 .faq details p{margin:8px 0 0;font:400 13px/1.65 var(--sans);color:var(--ivory-mute)}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap">
+<style id="pp-noel">
+/* Piercing Party des Fêtes (17 déc 2026) : jusqu'au 31 décembre 2026, en accord avec l'entrée du studio. Prévisualiser ?noel=1 · couper ?noel=0 */
+html.noel{--tabac-1:#1d1c1b;--tabac-2:#121212;--tabac-3:#0A0A0A;--choco:#0A0A0A;--line:rgba(255,255,255,.2);--gold:#CFCBC4}
+html.noel,html.noel body{background:#0A0A0A}
+html.noel body{background:radial-gradient(ellipse 140% 50% at 50% 22%,#2b2927 0%,#141312 55%,#0A0A0A 100%) fixed}
+html.noel #poster,html.noel picture{display:none}
+.nhero{display:none}
+html.noel .nhero{display:block;position:relative;height:clamp(230px,62vw,300px);margin-top:-6px}
+html.noel .nhero img{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;max-height:100%;object-fit:contain}
+html.noel .nhero i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.55);animation:ntw 3.4s ease-in-out infinite}
+html.noel .nhero i::before,html.noel .nhero i::after{content:'';position:absolute;left:50%;top:50%;width:var(--g,16px);height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff,rgba(255,255,255,0));transform:translate(-50%,-50%)}
+html.noel .nhero i::after{transform:translate(-50%,-50%) rotate(90deg)}
+@keyframes ntw{0%,100%{opacity:.2;transform:scale(.55)}50%{opacity:1;transform:scale(1.15)}}
+html.noel .eyebrow{color:#BDBAB5}
+.nf{display:none}
+html.noel .nf{display:block;margin-top:2px;font:400 52px/1.1 'Pinyon Script',cursive;color:#D3202E;text-shadow:0 0 22px rgba(211,32,46,.45)}
+html.noel .days button,html.noel .slots button,html.noel input{background:rgba(255,255,255,.05);border-color:var(--line)}
+html.noel .days button small{color:#BDBAB5}
+html.noel .days button[aria-pressed="true"],html.noel .slots button[aria-pressed="true"]{background:linear-gradient(180deg,#F0505A 0%,#D01C28 45%,#9E0E19 100%);border-color:#E8434D;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 0 #5E0610,0 8px 18px rgba(179,18,31,.4)}
+html.noel .days button[aria-pressed="true"] small{color:#fff}
+html.noel .lang button[aria-pressed="true"]{background:#F7F6F3;color:#0A0A0A;border-color:#F7F6F3}
+html.noel .go,html.noel .go[aria-disabled="true"]{background:linear-gradient(180deg,#F0505A 0%,#D01C28 38%,#A8101B 70%,#7A0812 100%);color:#fff;border:1px solid #E8434D;border-bottom-color:#5E0610;text-shadow:0 1px 0 rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.22),0 5px 0 #5E0610,0 12px 26px rgba(179,18,31,.5)}
+html.noel .go:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #5E0610,0 4px 12px rgba(179,18,31,.45)}
+html.noel input:focus{border-color:#F7F6F3}
+html.noel .faq summary::after{color:#D3202E}
+html.noel .sig{color:#F7F6F3}
+@media (prefers-reduced-motion:reduce){html.noel .nhero i{animation:none;opacity:.8}}
+</style>
+<script>(function(){try{var q=location.search;if(/[?&]noel=1/.test(q)||(!/[?&]noel=0/.test(q)&&Date.now()<Date.UTC(2027,0,1,0)))document.documentElement.classList.add('noel')}catch(e){}})();</script>
 </head>
 <body>
 
 <div class="wrap">
   <div class="lang" role="group" aria-label="Language"><button type="button" id="lgEn" aria-pressed="true">EN</button><button type="button" id="lgFr" aria-pressed="false">FR</button></div>
+<div class="nhero" aria-hidden="true"><i style="left:8%;top:10%;--g:28px"></i><i style="left:30%;top:4%;animation-delay:.8s"></i><i style="left:55%;top:14%;--g:24px;animation-delay:1.6s"></i><i style="left:78%;top:6%;animation-delay:2.2s"></i><i style="left:92%;top:24%;--g:26px;animation-delay:.4s"></i><i style="left:18%;top:30%;animation-delay:2.8s"></i><i style="left:68%;top:32%;--g:20px;animation-delay:1.2s"></i><img src="/a/accueil-noel-decor.png?v=6" alt=""></div>
     <picture><source srcset="/a/pp/affiche-bordeaux.webp?v=5" type="image/webp"><img class="poster" id="poster" alt="Affiche de la Piercing Party LOUBICHKA® à Casablanca" src="/a/pp/affiche-bordeaux.jpg?v=5" width="941" height="1672" fetchpriority="high" decoding="async"></picture>
     <section class="book" aria-labelledby="ttl">
     <span class="eyebrow">Loubichka<sup class="r">®</sup> · The Art of Ear Styling</span>
-    <h1 id="ttl">Piercing Party<span class="sr"> à Casablanca</span></h1>
+    <h1 id="ttl">Piercing Party<span class="sr"> à Casablanca</span><span class="nf" aria-hidden="true">des Fêtes</span></h1>
     <p class="date" id="date">Tous les mercredis · 14h – 20h</p>
     <p class="intro" id="intro">Viens percer et composer ton oreille avec Loubichka au showroom. Places limitées, uniquement sur rendez-vous.</p>
     <span class="eyebrow" id="pick"></span>
@@ -184,7 +215,7 @@ const DAYS=(()=>{const out=[],d=new Date();d.setHours(12,0,0,0);let k=(3-d.getDa
 const SEULE='2026-12-02';{const x=new Date(SEULE+'T12:00:00');if(x>=new Date(new Date().toDateString())){const F=x.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),En=x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});DAYS.splice(0,DAYS.length,{d:SEULE,moved:1,fr:F.charAt(0).toUpperCase()+F.slice(1),frs:'Mer. '+x.getDate(),en:En,ens:'Wed. '+x.getDate()})}}
 if(DAYS[0]&&DAYS[0].moved)DAYS.splice(1);
 /* Bordeaux : la dernière créa, désormais la couleur de la page */
-document.documentElement.classList.add('rouge');try{document.querySelector('meta[name=theme-color]')?.setAttribute('content','#4a0d13')}catch(_){}
+document.documentElement.classList.add('rouge');try{document.querySelector('meta[name=theme-color]')?.setAttribute('content',document.documentElement.classList.contains('noel')?'#0A0A0A':'#4a0d13')}catch(_){}
 window.__PP_DAYS=DAYS.map(x=>x.d);let FULLD={};DAYS.forEach(x=>FULLD[x.d]=[]);
 const past=(d,t)=>{try{return new Date(d+'T'+t+':00')<=new Date()}catch(_){return false}};
 const free=d=>SL.filter(s=>!FULLD[d.d].includes(s)&&!past(d.d,s));
