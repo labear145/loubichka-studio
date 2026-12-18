@@ -1492,20 +1492,14 @@ function grant(){if(!OFF){OFF={code:'MAISON15'};try{localStorage.setItem('lbx_of
    LEADS_URL : adresse du tableau Google Sheets (Apps Script) qui reçoit les coordonnées. Vide : elles restent sur le
    téléphone de la cliente et partent avec sa commande WhatsApp. */
 var LEADS_URL='';
-let LEAD=null;try{LEAD=JSON.parse(localStorage.getItem('lbx_lead')||'null')}catch(_){}
+try{localStorage.removeItem('lbx_lead')}catch(_){}
 function closeOff(){const v=$('#offv');v.classList.remove('on');v.setAttribute('aria-hidden','true')}
 function leadForm(done,fin){const v=$('#offv'),w=$('#ofw');const en=E();
-  w.innerHTML=`<div class="lead"><button type="button" class="wx" id="ldx" aria-label="×">×</button><p class="wlg">LOUBICHKA<sup class="r">®</sup></p><p class="wsig">The Art of Ear Styling</p><p class="wt">${en?'Welcome to our house.<br>For your first piece, we offer you':'Bienvenue dans notre maison.<br>Pour ta première pièce, nous t’offrons'}</p><p class="wa">${t('wA')}</p><p class="ldp">${en?'Leave us your first name and phone number to receive it.':'Laisse-nous ton prénom et ton numéro pour la recevoir.'}</p>
-  <form id="ldf" novalidate><input id="ldn" autocomplete="given-name" placeholder="${t('fn')}" value="${LEAD?LEAD.n:''}"><input id="ldt" type="tel" inputmode="tel" autocomplete="tel" placeholder="${t('ph')}" value="${LEAD?LEAD.p:''}"><input id="lde" type="email" inputmode="email" autocomplete="email" placeholder="${t('em')}" value="${LEAD&&LEAD.e||''}"><p class="lderr" id="lder"></p><button type="submit" class="wbtn">${en?'Receive my courtesy':'Recevoir mon attention'}</button></form><p class="wd">${en?'Your details stay with Loubichka and are never shared.':'Tes coordonnées restent chez Loubichka, elles ne sont jamais partagées.'}</p></div>`;
-  $('#ldx').onclick=()=>{closeOff();fin&&fin()};
-  $('#ldf').onsubmit=e=>{e.preventDefault();const n=$('#ldn').value.trim(),p=$('#ldt').value.trim(),em=$('#lde').value.trim();
-    if(n.length<2||p.replace(/\D/g,'').length<9||(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))){$('#lder').textContent=t('offE');return}
-    LEAD={n,p,e:em};try{localStorage.setItem('lbx_lead',JSON.stringify(LEAD))}catch(_){}
-    if(LEADS_URL){try{fetch(LEADS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({prenom:n,telephone:p,email:em,langue:lang,date:new Date().toISOString(),source:'Ear Studio'})}).catch(()=>{})}catch(_){}}
-    grant();
-    w.innerHTML=`<div class="lead"><p class="wlg">LOUBICHKA<sup class="r">®</sup></p><p class="wsig">The Art of Ear Styling</p><p class="wt">${en?'Thank you '+esc(n)+'.<br>'+(FTE?'Your holiday courtesy is applied: 20% off your earrings.':'Your 15% courtesy is applied.'):'Merci '+esc(n)+'.<br>'+(FTE?'Ton attention des Fêtes est appliquée : −20 % sur tes boucles d’oreilles.':'Ton attention de 15 % est appliquée.')}</p><button type="button" class="wcode" id="ldc"><span>${t('wC')}</span><b>${CODE()}</b><i>${t('wCp')}</i></button><button type="button" class="wbtn" id="ldok">${en?'Continue':'Continuer'}</button></div>`;
-    $('#ldc').onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(CODE()).catch(()=>{})}catch(_){}$('#ldc i').textContent=t('wOk')};
-    $('#ldok').onclick=()=>{closeOff();done&&done()}};
+  /* Aucune coordonnée demandée : l'attention est offerte d'un geste (pas de collecte de données). */
+  grant();
+  w.innerHTML=`<div class="lead"><p class="wlg">LOUBICHKA<sup class="r">®</sup></p><p class="wsig">The Art of Ear Styling</p><p class="wt">${en?(FTE?'Your holiday courtesy is applied:<br>20% off your earrings.':'Your 15% courtesy is applied.'):(FTE?'Ton attention des Fêtes est appliquée :<br>−20 % sur tes boucles d’oreilles.':'Ton attention de 15 % est appliquée.')}</p><button type="button" class="wcode" id="ldc"><span>${t('wC')}</span><b>${CODE()}</b><i>${t('wCp')}</i></button><button type="button" class="wbtn" id="ldok">${en?'Continue':'Continuer'}</button></div>`;
+  $('#ldc').onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(CODE()).catch(()=>{})}catch(_){}$('#ldc i').textContent=t('wOk')};
+  $('#ldok').onclick=()=>{closeOff();done&&done()};
   v.classList.add('on');v.setAttribute('aria-hidden','false')}
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function activate(done,fin){if(OFF){ui();done&&done();return}leadForm(done,fin)}
