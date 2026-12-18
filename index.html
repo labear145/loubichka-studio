@@ -1367,7 +1367,7 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
    ['08','Vos piercings','Les piercings, vous les placez là où vous en rêvez : sur le lobe, sur le flat, sur le tragus…'],
    ['09','Compose pour moi','Vous ne savez pas comment composer votre oreille ? Touchez « Compose pour moi »… et on vous propose un look.'],
    ['10','Votre Ear ID','Votre look est prêt ? Touchez « Terminé » : votre Ear ID apparaît avec votre total… et votre commande part directement sur WhatsApp.','Votre Ear ID, votre total, votre commande sur WhatsApp.'],
-   ['11','Le menu','Et voici le menu : le catalogue… la démo, si vous voulez la revoir… la carte cadeau… et bien sûr la Piercing Party, où vous réservez votre rendez-vous à l’heure qui vous arrange.','Le catalogue, la démo, la carte cadeau, la Piercing Party.'],
+   ['11','Le menu','Et voici le menu : la collection… la démo, si vous voulez la revoir… la carte cadeau… et bien sûr la Piercing Party, où vous réservez votre rendez-vous à l’heure qui vous arrange.','La collection, la démo, la carte cadeau, la Piercing Party.'],
    ['','À vous de jouer','Voilà, vous savez tout ! À vous de jouer… composez votre oreille !']];
   const sleep=ms0=>new Promise(r=>{const ms=ms0*.65,t0=Date.now();const tk=()=>{if(demoStop||Date.now()-t0>=ms)r();else setTimeout(tk,40)};tk()});
   const nar=async(k,act,o)=>{o=o||{};const [num,title,line]=L[k];if(demoStop)return;
@@ -2000,6 +2000,14 @@ body.gd .swh{opacity:0!important}
 #dmb svg{width:14px;height:14px}
 #dmb::after{content:attr(data-t);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;font:400 7px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--iv2,#ddd);text-shadow:0 1px 6px rgba(0,0,0,.5)}
 body.demo #dmb,body.cpk #dmb,body.holes #dmb,body.pre #dmb{opacity:0;pointer-events:none}
+
+/* bulle du guide : blanche 3D, texte noir (comme la démo) */
+.lbg{color:#0A0A0A!important;background:linear-gradient(180deg,#FFFFFF 0%,#F4F2EE 70%,#E9E6E0 100%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:20px;box-shadow:0 1px 0 #fff inset,0 -2px 0 rgba(0,0,0,.06) inset,0 18px 40px rgba(0,0,0,.5),0 4px 10px rgba(0,0,0,.25)!important}
+.lbg::after{background:#ECE9E3!important;border-color:rgba(255,255,255,.9)!important}
+.lbg small{color:#B3121F!important}
+.lbg b{color:#0A0A0A!important;font-weight:600!important}
+.lbg p{color:#141414!important;font-weight:500!important}
+.lbg button{color:rgba(10,10,10,.55)!important;border-bottom-color:rgba(10,10,10,.25)!important}
 </style>
 <script id="guide-discret-js">
 (function(){
@@ -2012,7 +2020,7 @@ var step=-1,hl=null,tmr=null,poll=null,offs=[];
 function L(){return en()?'en':'fr'}
 function clearHL(){if(hl){hl.classList.remove('lbg-hl');hl=null}}
 function place(el,mode){var r=el?el.getBoundingClientRect():null,W=innerWidth,H=innerHeight,bw=bub.offsetWidth,bh=bub.offsetHeight;bub.classList.remove('up','dn','mid');
- if(!r||mode==='mid'){bub.classList.add('mid');var rr=stage.getBoundingClientRect();bub.style.left=Math.max(14,(W-bw)/2)+'px';bub.style.top=Math.max(14,rr.top+rr.height*.22)+'px';return}
+ if(!r||mode==='mid'){bub.classList.add('mid');var rr=stage.getBoundingClientRect();bub.style.left=Math.max(14,(W-bw)/2)+'px';bub.style.top=Math.max(14,rr.top+(rr.height-bh)/2)+'px';return}
  var cx=r.left+r.width/2,x=Math.min(Math.max(14,cx-bw/2),W-bw-14),y;
  if(r.top-bh-14>8){y=r.top-bh-14;bub.classList.add('up')}else{y=r.bottom+14;bub.classList.add('dn')}
  bub.style.left=x+'px';bub.style.top=y+'px';bub.style.setProperty('--ax',Math.min(Math.max(16,cx-x),bw-16)+'px')}
@@ -2024,7 +2032,7 @@ function off(){offs.forEach(function(f){f()});offs=[];clearTimeout(tmr);clearInt
 function on(el,ev,fn,cap){el.addEventListener(ev,fn,cap);offs.push(function(){el.removeEventListener(ev,fn,cap)})}
 function hide(){bub.classList.remove('on');clearHL()}
 function go(i){off();step=i;
- if(i===0){var first=document.querySelector('#prods > *');show(0,first||$('#prods'));poll=setInterval(function(){try{if(window.__lb.n){go(1)}}catch(_){}},250);tmr=setTimeout(function(){},1)}
+ if(i===0){var first=document.querySelector('#prods > *');show(0,first||$('#prods'),'mid');tmr=setTimeout(function(){if(step===0)bub.classList.remove('on')},4500);poll=setInterval(function(){try{if(window.__lb.n){go(1)}}catch(_){}},250)}
  else if(i===1){setTimeout(function(){if(step!==1)return;show(1,null,'mid')},700);var st=null;
   on(stage,'pointerdown',function(e){st={x:e.clientX,y:e.clientY,m:false}},true);
   on(window,'pointermove',function(e){if(st&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>10)st.m=true},true);
