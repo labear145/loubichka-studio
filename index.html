@@ -1334,7 +1334,7 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
   P=[];sel=null;target=null;render();setSide('R');metal='rose';buildMetals();buildProds();ctab='b';try{setTab('b')}catch(_){}
   const r0=$('#stage').getBoundingClientRect();fg.style.left=(r0.left+r0.width/2)+'px';fg.style.top=(r0.top+r0.height*.82)+'px';
   const POS={c1:['chain',36.1,64.6,.8,0],c2:['chain',48.2,64.6,.8,0],s1:['sc',50.9,57.4,.75,0],s2:['sc',54.8,61.4,.75,0],t3:['tri3',63,53.5,.95,0],fl:['fl',30.2,44.4,.55,0],cr:['cr',64.85,22.72,.78,20],s3:['sc',62.2,28.6,.7,0]};
-  const tabTo=async g=>{if(ctab===g)return;const b=$(`#ctabs button[data-g="${g}"]`);await goEl(b);await wait(100);fg.classList.add('tap');await wait(220);fg.classList.remove('tap');setTab(g);await wait(400)};
+  const tabTo=async g=>{if(ctab===g)return;const b=$(`#ctabs button[data-g="${g}"]`);await goEl(b);await wait(100);fg.classList.add('tap');await wait(220);fg.classList.remove('tap');setTab(g);document.querySelectorAll('#ctabs button').forEach(y=>y.setAttribute('aria-pressed',y.dataset.g===g));await wait(400)};
   const lay=async k=>{const [id,x,y,sc,r]=POS[k];const c=J[id].on[metal]?metal:Object.keys(J[id].on)[0];
     await tabTo(J[id].cat==='piercing'?'p':'b');
     const el=$(`#prods .prod[data-id="${id}"]`);if(el){const g=$('#prods');g.scrollTo({left:Math.max(0,el.offsetLeft-g.offsetLeft-60),behavior:'smooth'});await wait(450);await goEl(el);await wait(80);fg.classList.add('tap');await wait(220);fg.classList.remove('tap')}
@@ -1352,7 +1352,7 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
    ['06','The size','With the minus and the plus, you fit it to the size of your ear.'],
    ['07','The angle','And with this little dial, you turn it however you like.'],
    ['08','Your piercings','Your piercings, you place them wherever you dream: on the lobe, on the flat, on the tragus…'],
-   ['09','Style me','Short of ideas? Touch “Style me”… and we suggest a look for you.'],
+   ['09','Style me','Not sure how to compose your ear? Touch “Style me”… and we suggest a look for you.'],
    ['10','Your Ear ID','Your look is ready? Touch “Done”: your Ear ID appears with your total… and your order goes straight to WhatsApp.','Your Ear ID, your total, your order on WhatsApp.'],
    ['11','The menu','And here is the menu: the collection… the demo, if you want to see it again… the gift card… and of course the Piercing Party, where you book your appointment at the time that suits you.','The collection, the demo, the gift card, the Piercing Party.'],
    ['','Happy holidays','There, you know everything! Your turn… compose your ear, and happy holidays to all of you!']]:[
@@ -1365,7 +1365,7 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
    ['06','La taille','Avec le moins et le plus, vous l’ajustez à la taille de votre oreille.'],
    ['07','L’angle','Et avec cette petite molette, vous le faites pivoter comme vous voulez.'],
    ['08','Vos piercings','Les piercings, vous les placez là où vous en rêvez : sur le lobe, sur le flat, sur le tragus…'],
-   ['09','Compose pour moi','Pas d’inspiration ? Touchez « Compose pour moi »… et on vous propose un look.'],
+   ['09','Compose pour moi','Vous ne savez pas comment composer votre oreille ? Touchez « Compose pour moi »… et on vous propose un look.'],
    ['10','Votre Ear ID','Votre look est prêt ? Touchez « Terminé » : votre Ear ID apparaît avec votre total… et votre commande part directement sur WhatsApp.','Votre Ear ID, votre total, votre commande sur WhatsApp.'],
    ['11','Le menu','Et voici le menu : le catalogue… la démo, si vous voulez la revoir… la carte cadeau… et bien sûr la Piercing Party, où vous réservez votre rendez-vous à l’heure qui vous arrange.','Le catalogue, la démo, la carte cadeau, la Piercing Party.'],
    ['','Bonnes fêtes','Voilà, vous savez tout ! À vous de jouer… composez votre oreille, et bonnes fêtes à toutes !']];
@@ -1380,13 +1380,15 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
   const put=async(id,x,y,sc,r)=>{POS._=[id,x,y,sc,r];return lay('_')};
   const pb=a=>$(`#pill [data-a="${a}"]`);
   const steps=[
-   async()=>{await wait(200);const v=window.VO&&VO.say(L[0][2]);await show('','','',{big:true,wel:true,hold:1900});if(v)await v;await sleep(100)},
+   async()=>{B.classList.add('shid');await wait(200);const v=window.VO&&VO.say(L[0][2]);await show('','','',{big:true,wel:true,hold:1900});if(v)await v;await sleep(100)},
    /* 1 · la barre : on la monte, on la descend, on la masque, on la rappelle */
    async()=>{await nar(1,async()=>{await goEl($('.sshow'));await tap($('.sshow'));await sleep(400);await drag('top');await sleep(250);await drag('bottom');await sleep(250);{const x=$('.sgrip button');if(x){await goEl(x);await tap(x,false)}}B.classList.add('shid');fg.classList.remove('on');await sleep(1500);{const sw=$('.sshow');if(sw){await goEl(sw);await tap(sw,false)}}B.classList.remove('shid');await sleep(400)},{mid:true})},
-   /* 2 · oreille droite ou gauche : le curseur touche Droite, puis Gauche (sans changer l'image) */
-   async()=>{B.classList.add('sideshow');await nar(2,async()=>{const r=$('#side [data-s="R"]'),l=$('#side [data-s="L"]');if(r){await goEl(r);await tap(r,false)}await sleep(900);if(l){await goEl(l);await tap(l,false)}await sleep(900)},{bot:true});B.classList.remove('sideshow')},
-   /* 3 · boucles ou piercings : le curseur suit les mots */
-   async()=>{await nar(3,async()=>{const tb=$('#ctabs [data-g="b"]'),tp=$('#ctabs [data-g="p"]');if(tb){await goEl(tb);await tap(tb,false);setTab('b')}await sleep(1400);if(tp){await goEl(tp);await tap(tp,false);setTab('p')}await sleep(1400);setTab('b')})},
+   /* 2 · oreille droite ou gauche : le bouton touché s'allume en blanc (sans changer l'image) */
+   async()=>{B.classList.add('sideshow');const r=$('#side [data-s="R"]'),l=$('#side [data-s="L"]'),lit=x=>{[r,l].forEach(y=>y&&y.setAttribute('aria-pressed',y===x))};
+      await nar(2,async()=>{if(r){await goEl(r);await tap(r,false);lit(r)}await sleep(1100);if(l){await goEl(l);await tap(l,false);lit(l)}await sleep(1100);lit(r)},{bot:true});B.classList.remove('sideshow')},
+   /* 3 · boucles ou piercings : l'onglet touché s'allume en blanc, en même temps que les mots */
+   async()=>{const tb=$('#ctabs [data-g="b"]'),tp=$('#ctabs [data-g="p"]'),lit=x=>{[tb,tp].forEach(y=>y&&y.setAttribute('aria-pressed',y===x))};
+      await nar(3,async()=>{if(tb){await goEl(tb);await tap(tb,false);setTab('b');lit(tb)}await sleep(1400);if(tp){await goEl(tp);await tap(tp,false);setTab('p');lit(tp)}await sleep(1400);setTab('b');lit(tb)})},
    /* 3 · un bijou sur le lobe : la barre monte pour qu'on le voie */
    async()=>{B.classList.add('dfit');window.__m0=metal;metal='blanc';await nar(4,async()=>{await tabTo('b');const p=await put('izza',38,63.6,.7,0);await put('mizza',45.6,61.8,.72,0);if(p){sel=p.u;render();try{pill()}catch(_){}}},{flash:1900})},
    /* 4 · le même bijou change d'or */
@@ -1397,7 +1399,7 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
    /* 6 · l'angle */
    async()=>{await nar(7,async()=>{for(const a of ['r','r','r','l','l','l']){const b=pb(a);if(b){await goEl(b);await tap(b)}await sleep(420)}sel=null;render();try{pill()}catch(_){}},{flash:1900})},
    /* 8 · les piercings, le combo validé : deux mini points, l'Étoile, la Couronne sur le flat avec son point, le tragus */
-   async()=>{await nar(8,async()=>{await tabTo('p');await put('mn',50.9,57.4,1,0);await put('mn',54.8,61.4,1,0);const st=await put('tri3',63,53.5,.95,0);if(st)await turn(st,45);await sleep(200);await put('cr',64.85,22.72,.78,20);await put('mn',62.2,28.6,1,0);await put('fl',30.2,44.4,.55,0);sel=null;render();try{pill()}catch(_){}},{bot:true});B.classList.remove('dfit');requestAnimationFrame(()=>{frame();render()})},
+   async()=>{await nar(8,async()=>{await tabTo('p');await put('mn',50.9,57.4,1,0);await put('mn',54.8,61.4,1,0);const st=await put('tri3',63,53.5,.95,0);if(st)await turn(st,45);await sleep(200);await put('cr',64.85,22.72,.78,20);await put('mn',62.2,28.6,1,0);await put('fl',30.2,44.4,.55,0);sel=null;render();try{pill()}catch(_){}},{flash:2200});B.classList.remove('dfit');requestAnimationFrame(()=>{frame();render()})},
    /* 9 · Compose pour moi */
    async()=>{B.classList.add('cpmshow');await nar(9,async()=>{const c=$('#cpm');if(c){await goEl(c);await hl(c,1500);await tap(c,false)}await sleep(300)});B.classList.remove('cpmshow')},
    /* 10 · un look prêt, puis Ear ID, total et commande WhatsApp */
@@ -1970,7 +1972,7 @@ body.demo #adjh,body.gd #adjh,body.cpk #adjh,body.holes #adjh{opacity:0!importan
 .lux,#lux,#tnb,#tnp{display:none!important}
 body.demo.cpmshow .cpm{opacity:1!important}
 body.demo.sideshow .side{opacity:1!important}
-.pc.wg img{filter:brightness(1.18) contrast(1.34) saturate(.7) drop-shadow(.5px 1.1px .8px rgba(51,26,10,.32)) drop-shadow(1.2px 2.6px 2.4px rgba(51,26,10,.14))!important}
+.pc.wg img{filter:brightness(1.05) contrast(1.06) drop-shadow(.5px 1.1px .8px rgba(51,26,10,.34)) drop-shadow(1.2px 2.6px 2.4px rgba(51,26,10,.15))!important}
 #dch .bx{background:linear-gradient(180deg,#FFFFFF 0%,#F4F2EE 70%,#E9E6E0 100%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.95)!important;border-radius:20px!important;box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 rgba(0,0,0,.07),0 2px 0 rgba(0,0,0,.08),0 16px 34px rgba(0,0,0,.5)!important}
 #dch .bx>i{color:#B3121F!important;font-weight:600!important;opacity:1!important}
 #dch b{color:#0A0A0A!important;font-weight:600!important}
