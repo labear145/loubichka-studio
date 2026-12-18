@@ -1672,19 +1672,17 @@ window.SND=(()=>{const mu=$('#dmus');const G={on:.85,low:.35,off:0};let lvl='off
   $('#enter').addEventListener('click',play);ui();
   function under(on){if(lvl==='off'||!started)return;gain(on?Math.min(.12,G[lvl]):G[lvl],on?400:900)}
   return{play,set,duck,demo,under,get level(){return lvl}}})();
-window.VO=(()=>{const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtterance)return{say:()=>null,stop(){}};let V=null;
-  const FEM=/audrey|am[ée]lie|aur[ée]lie|marie|virginie|julie|denise|hortense|c[ée]line|eloise|[ée]lo[iï]se|vivienne|samantha|karen|serena|moira|tessa|ava|allison|susan|zira|jenny|aria|google fran|google us|google uk english female/i,MAL=/thomas|daniel|nicolas|paul|henri|jacques|claude|antoine|alex|fred|male|homme|rocko|eddy|grandpa|reed|jean/i;
-  const pick=()=>{const L=E()?'en':'fr';const vs=(S.getVoices()||[]).filter(v=>(v.lang||'').toLowerCase().startsWith(L));if(!vs.length)return null;
-    const sc=v=>{let n=0;const nm=v.name||'';if(FEM.test(nm))n+=10;if(MAL.test(nm))n-=20;if(/premium|enhanced|am[ée]lior|natural|neural|siri/i.test(nm))n+=8;if(/audrey/i.test(nm))n+=3;if(/fr-fr|en-gb|en-us/i.test(v.lang))n+=4;if(/fr-ca|fr-be|fr-ch/i.test(v.lang))n-=6;if(v.localService)n+=1;return n};
-    return vs.sort((a,b)=>sc(b)-sc(a))[0]};
-  try{S.addEventListener&&S.addEventListener('voiceschanged',()=>{V=pick()})}catch(_){}
-  let ok=false;const unlock=()=>{if(ok)return;ok=true;['touchend','click','pointerup'].forEach(ev=>removeEventListener(ev,unlock,true));try{S.cancel();const u=new SpeechSynthesisUtterance('');S.speak(u);S.resume&&S.resume()}catch(_){}V=V||pick()};['touchend','click','pointerup'].forEach(ev=>addEventListener(ev,unlock,true));
-  function stop(){try{S.cancel()}catch(_){}}
-  function say(t){try{if(!t||!window.__demo||(window.SND&&SND.level==='off'))return null;t=t.replace(/[«»“”]/g,'');t=t.replace(/LOUBICHKA/g,'Loubichka').replace(/@loubichka/g,E()?'at Loubichka':'arobase Loubichka').replace(/…/g,', ').replace(/−\s?20\s?%/g,E()?'20 percent':'moins vingt pour cent').replace(/20\s?%/g,E()?'20 percent':'vingt pour cent').replace(/14h à 20h/g,'quatorze heures à vingt heures').replace(/Izza XL/g,'Izza X L');if(!E())t=t.replace(/Ear ID/g,'Ir aïe di').replace(/WhatsApp/g,'Whatsape').replace(/\s*:\s*/g,', ').replace(/\.\s*\./g,'.').replace(/\?\./g,'?').replace(/\s+/g,' ');
-    if(S.speaking||S.pending)stop();V=V&&V.lang&&V.lang.toLowerCase().startsWith(E()?'en':'fr')?V:pick();const u=new SpeechSynthesisUtterance(t);if(V){u.voice=V;u.lang=V.lang}else u.lang=E()?'en-GB':'fr-FR';
-    u.rate=.94;u.pitch=1.0;u.volume=1;
-    return new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;r()}};u.onend=f;u.onerror=f;setTimeout(f,Math.min(30000,1500+t.length*80));S.speak(u)})}catch(_){return null}}
-  return{say,stop}})();
+window.VO=(()=>{/* voix off enregistrée par Loubna (fichiers a/vo/), plus aucune voix de synthèse.
+  VOF : début de la phrase française -> fichier audio. Une phrase sans fichier reste muette (le sous-titre s'affiche). */
+  const VOF={};
+  const au=new Audio();au.preload='auto';au.setAttribute('playsinline','');
+  let ok=false;const unlock=()=>{if(ok)return;ok=true;['touchend','click','pointerup'].forEach(ev=>removeEventListener(ev,unlock,true));try{au.muted=true;au.src='a/vo/silence.m4a';const pr=au.play();if(pr&&pr.then)pr.then(()=>{au.pause();au.muted=false}).catch(()=>{au.muted=false})}catch(_){}};
+  ['touchend','click','pointerup'].forEach(ev=>addEventListener(ev,unlock,true));
+  function stop(){try{au.pause()}catch(_){}try{window.SND&&SND.under(false)}catch(_){}}
+  function say(t){try{if(!t||!window.__demo||E()||(window.SND&&SND.level==='off'))return null;const k=Object.keys(VOF).find(x=>t.startsWith(x));if(!k)return null;
+    stop();au.muted=false;au.src=VOF[k];au.currentTime=0;try{window.SND&&SND.under(true)}catch(_){}
+    return new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;try{window.SND&&SND.under(false)}catch(_){}r()}};au.onended=f;au.onerror=f;setTimeout(f,40000);const pr=au.play();if(pr&&pr.catch)pr.catch(f)})}catch(_){return null}}
+  return{say,stop,map:VOF}})();
 ['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 try{if(sessionStorage.getItem('lbx_in')&&!location.hash&&!window.__home){const I=$('#intro');if(I){I.style.transition='none';I.style.opacity='0';I.style.pointerEvents='none'}
   setTimeout(()=>{$('#enter').click();const cur=JSON.parse(sessionStorage.getItem('lbx_cur')||'null');if(cur){const a=fromCode(cur.c);if(a){metal=cur.m||metal;buildMetals();buildProds();setTimeout(()=>putItems(a,cur.s),1700)}}},30)}}catch(_){}
