@@ -909,7 +909,7 @@ body.demo #cpk,body.demo #cpp,body.demo #cpq{display:none}
 <div id="stv" class="drw" aria-hidden="true"><div class="ibk" id="stbk"></div><div class="isp"><div class="sth"><b>LOUBICHKA<sup class="r">®</sup><em>Studio</em></b><button type="button" class="x2" id="stx" aria-label="Fermer">×</button></div><div class="stw" id="stw"></div></div></div>
 <div id="both" aria-hidden="true"><button type="button" class="bx" id="bthx" aria-label="Fermer">×</button><div class="bt">LOUBICHKA<sup class="r">®</sup></div><div class="bw" id="bthw"></div></div>
 <div id="dmv" aria-hidden="true"><button type="button" class="dmx" id="dmx" aria-label="Fermer">×</button><video id="dmvid" playsinline controls preload="metadata" poster="a/demo-poster.jpg"><source src="a/demo.mp4" type="video/mp4"><source src="a/demo.webm" type="video/webm"></video></div>
-<audio id="dmus" src="a/music-demo-doux.mp3" preload="none" loop></audio>
+<audio id="dmus" src="a/music-demo-fetes.mp3" preload="none" loop></audio>
 <div id="catv" aria-hidden="true"><div class="ch"><h2 id="cvt"></h2><button type="button" class="x2" id="cvx" aria-label="Fermer">×</button></div><div class="ctabs2" id="cvtabs"><button type="button" data-g="b"></button><button type="button" data-g="p"></button></div><div class="cg" id="cvg"></div></div>
 <div id="mnu" aria-hidden="true"><div class="mp"><div class="mh"><span class="logo">LOUBICHKA<sup class="r">®</sup></span><button type="button" class="x2" id="mnx" aria-label="Fermer">×</button></div><div id="mnl"></div></div></div>
 
@@ -1382,11 +1382,11 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
   const steps=[
    async()=>{await wait(200);const v=window.VO&&VO.say(L[0][2]);await show('','','',{big:true,wel:true,hold:1900});if(v)await v;await sleep(100)},
    /* 1 · la barre : on la monte, on la descend, on la masque, on la rappelle */
-   async()=>{await nar(1,async()=>{await goEl($('.sshow'));await tap($('.sshow'));await sleep(400);await drag('top');await sleep(250);await drag('bottom');await sleep(250);{const x=$('.sgrip button');if(x){await goEl(x);await tap(x)}}await sleep(800);await goEl($('.sshow'));await tap($('.sshow'));await sleep(300)},{mid:true})},
-   /* 2 · oreille droite ou gauche : on montre seulement le bouton */
-   async()=>{B.classList.add('sideshow');await nar(2,async()=>{const sd=$('#side');if(sd){await goEl(sd);await hl(sd,1800)}},{bot:true});B.classList.remove('sideshow')},
-   /* 3 · boucles ou piercings */
-   async()=>{await nar(3,async()=>{await hl($('#ctabs [data-g="b"]'),1100);await tabTo('p');await sleep(500);await tabTo('b')})},
+   async()=>{await nar(1,async()=>{await goEl($('.sshow'));await tap($('.sshow'));await sleep(400);await drag('top');await sleep(250);await drag('bottom');await sleep(250);{const x=$('.sgrip button');if(x){await goEl(x);await tap(x,false)}}B.classList.add('shid');fg.classList.remove('on');await sleep(1500);{const sw=$('.sshow');if(sw){await goEl(sw);await tap(sw,false)}}B.classList.remove('shid');await sleep(400)},{mid:true})},
+   /* 2 · oreille droite ou gauche : le curseur touche Droite, puis Gauche (sans changer l'image) */
+   async()=>{B.classList.add('sideshow');await nar(2,async()=>{const r=$('#side [data-s="R"]'),l=$('#side [data-s="L"]');if(r){await goEl(r);await tap(r,false)}await sleep(900);if(l){await goEl(l);await tap(l,false)}await sleep(900)},{bot:true});B.classList.remove('sideshow')},
+   /* 3 · boucles ou piercings : le curseur suit les mots */
+   async()=>{await nar(3,async()=>{const tb=$('#ctabs [data-g="b"]'),tp=$('#ctabs [data-g="p"]');if(tb){await goEl(tb);await tap(tb,false);setTab('b')}await sleep(1400);if(tp){await goEl(tp);await tap(tp,false);setTab('p')}await sleep(1400);setTab('b')})},
    /* 3 · un bijou sur le lobe : la barre monte pour qu'on le voie */
    async()=>{B.classList.add('dfit');window.__m0=metal;metal='blanc';await nar(4,async()=>{await tabTo('b');const p=await put('izza',38,63.6,.7,0);await put('mizza',45.6,61.8,.72,0);if(p){sel=p.u;render();try{pill()}catch(_){}}},{flash:1900})},
    /* 4 · le même bijou change d'or */
@@ -1665,7 +1665,7 @@ window.SND=(()=>{const mu=$('#dmus');const G={on:.85,low:.35,off:0};let lvl='off
     if(!quiet)try{toast(E()?(l==='on'?'Music on':l==='low'?'Music softly':'Music off'):(l==='on'?'Musique':l==='low'?'Musique douce':'Musique coupée'))}catch(_){}}
   function ui(){const b=$('#sndb');if(!b)return;b.dataset.l=lvl;b.setAttribute('aria-label',E()?'Music':'Musique')}
   function duck(on){ducked=on;if(on){gain(0,350);setTimeout(()=>{if(ducked)try{mu.pause()}catch(_){}},400)}else if(lvl!=='off')play()}
-  function demo(){try{if(/fond/.test(mu.src)){mu.src='a/music-demo-doux.mp3';mu.load()}}catch(_){}if(lvl==='off')set('on',true);else if(mu.paused)play();else{const pr=mu.play();if(pr&&pr.catch)pr.catch(()=>{})}}
+  function demo(){try{if(/fond/.test(mu.src)){mu.src='a/music-demo-fetes.mp3';mu.load()}}catch(_){}if(lvl==='off')set('on',true);else if(mu.paused)play();else{const pr=mu.play();if(pr&&pr.catch)pr.catch(()=>{})}}
   $('#sndb').addEventListener('click',e=>{e.stopPropagation();set(lvl==='on'?'low':lvl==='low'?'off':'on')});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){try{mu.pause()}catch(_){}}else if(started&&lvl!=='off'&&!ducked){try{const pr=mu.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(_){}}});
   $('#enter').addEventListener('click',play);ui();
@@ -1971,6 +1971,10 @@ body.demo #adjh,body.gd #adjh,body.cpk #adjh,body.holes #adjh{opacity:0!importan
 body.demo.cpmshow .cpm{opacity:1!important}
 body.demo.sideshow .side{opacity:1!important}
 .pc.wg img{filter:brightness(1.18) contrast(1.34) saturate(.7) drop-shadow(.5px 1.1px .8px rgba(51,26,10,.32)) drop-shadow(1.2px 2.6px 2.4px rgba(51,26,10,.14))!important}
+#dch .bx{background:linear-gradient(180deg,#FFFFFF 0%,#F4F2EE 70%,#E9E6E0 100%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.95)!important;border-radius:20px!important;box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 rgba(0,0,0,.07),0 2px 0 rgba(0,0,0,.08),0 16px 34px rgba(0,0,0,.5)!important}
+#dch .bx>i{color:#B3121F!important;font-weight:600!important;opacity:1!important}
+#dch b{color:#0A0A0A!important;font-weight:600!important}
+#dch p{color:#141414!important;font-weight:500!important}
 </style>
 <style id="guide-discret">
 .lbg{position:fixed;z-index:80;width:min(292px,calc(100vw - 28px));padding:13px 18px 11px;text-align:center;color:#F7F6F3;background:rgba(6,6,6,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.26);box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s;pointer-events:none}
