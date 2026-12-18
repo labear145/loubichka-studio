@@ -1351,19 +1351,19 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
    ['06','The angle','The little dial: the angle.'],
    ['07','Your piercings','Your piercings, wherever you like: conch, flat, tragus…'],
    ['08','Your Ear ID','Your look is ready? Touch “Done”: your Ear ID and your total… and your order goes straight to WhatsApp.','Your Ear ID, your total, your order on WhatsApp.'],
-   ['09','The menu','And in the menu: the collection, the Piercing Party, the gift card.'],
-   ['','Happy holidays','Happy holidays to all of you… and now, compose your ear!']]:[
-   ['','Bienvenue','Bonjour, et bienvenue chez LOUBICHKA. Aujourd’hui, je vous montre comment maîtriser le studio.'],
-   ['01','La barre','Voici la barre, la maîtresse du studio. Vous la montez, vous la descendez… ou vous la masquez.'],
+   ['09','The menu','And here is the menu: the collection… the demo, if you want to see it again… the gift card… and the Piercing Party, where you book your appointment directly, at the time that suits you.','The collection, the demo, the gift card, the Piercing Party.'],
+   ['','Happy holidays','There, you know everything… Your turn now: compose your ear, and happy holidays!']]:[
+   ['','Bienvenue','Bonjour, et bienvenue chez LOUBICHKA ! Aujourd’hui, je vous montre comment maîtriser le studio.'],
+   ['01','La barre','Voici la barre : c’est la maîtresse du studio. Vous pouvez la monter, la descendre… ou la masquer, en un clin d’œil.'],
    ['02','Boucles ou piercings','Ici, les boucles d’oreilles… et là, les piercings.'],
-   ['03','Votre bijou','Touchez un bijou : il se pose sur votre oreille.'],
-   ['04','Votre or','Le même bijou, en or rose, blanc… ou jaune.'],
-   ['05','La taille','Le moins et le plus : la taille.'],
-   ['06','L’angle','La petite molette : l’angle.'],
-   ['07','Vos piercings','Vos piercings, où vous voulez : conch, flat, tragus…'],
-   ['08','Votre Ear ID','Votre look est prêt ? Touchez « Terminé » : votre Ear ID et votre total… et votre commande part sur WhatsApp.','Votre Ear ID, votre total, votre commande sur WhatsApp.'],
-   ['09','Le menu','Et dans le menu : le catalogue, la Piercing Party, la carte cadeau.'],
-   ['','Bonnes fêtes','Bonnes fêtes à toutes… et maintenant, composez votre oreille !']];
+   ['03','Votre bijou','Touchez un bijou… et hop, il se pose sur votre oreille.'],
+   ['04','Votre or','Le même bijou existe en or rose, en or blanc… ou en or jaune. À vous de choisir.'],
+   ['05','La taille','Avec le moins et le plus, vous l’ajustez à la taille de votre oreille.'],
+   ['06','L’angle','Et avec cette petite molette, vous le faites pivoter comme vous voulez.'],
+   ['07','Vos piercings','Les piercings, vous les placez là où vous en rêvez : sur le conch, sur le flat, sur le tragus…'],
+   ['08','Votre Ear ID','Votre look est prêt ? Touchez « Terminé » : votre Ear ID apparaît avec votre total… et votre commande part directement sur WhatsApp.','Votre Ear ID, votre total, votre commande sur WhatsApp.'],
+   ['09','Le menu','Et voici le menu : le catalogue… la démo, si vous voulez la revoir… la carte cadeau… et bien sûr la Piercing Party, où vous réservez votre rendez-vous à l’heure qui vous arrange.','Le catalogue, la démo, la carte cadeau, la Piercing Party.'],
+   ['','Bonnes fêtes','Voilà, vous savez tout ! À vous de jouer… composez votre oreille, et bonnes fêtes à toutes !']];
   const sleep=ms0=>new Promise(r=>{const ms=ms0*.65,t0=Date.now();const tk=()=>{if(demoStop||Date.now()-t0>=ms)r();else setTimeout(tk,40)};tk()});
   const nar=async(k,act,o)=>{o=o||{};const [num,title,line]=L[k];if(demoStop)return;
     ch.classList.remove('on');await sleep(220);ch.classList.toggle('big',!!o.big);ch.classList.remove('wel');ch.classList.toggle('bot',!!o.bot);ch.classList.toggle('mid',!!o.mid);
@@ -1375,7 +1375,7 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
   const put=async(id,x,y,sc,r)=>{POS._=[id,x,y,sc,r];return lay('_')};
   const pb=a=>$(`#pill [data-a="${a}"]`);
   const steps=[
-   async()=>{await wait(400);const v=window.VO&&VO.say(L[0][2]);await show('','','',{big:true,wel:true,hold:3800});if(v)await v;await sleep(200)},
+   async()=>{await wait(200);const v=window.VO&&VO.say(L[0][2]);await show('','','',{big:true,wel:true,hold:1900});if(v)await v;await sleep(100)},
    /* 1 · la barre : on la monte, on la descend, on la masque, on la rappelle */
    async()=>{await nar(1,async()=>{await goEl($('.sshow'));await tap($('.sshow'));await sleep(400);await drag('top');await sleep(250);await drag('bottom');await sleep(250);{const x=$('.sgrip button');if(x){await goEl(x);await tap(x)}}await sleep(800);await goEl($('.sshow'));await tap($('.sshow'));await sleep(300)},{mid:true})},
    /* 2 · boucles ou piercings */
@@ -1393,8 +1393,13 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
    async()=>{await nar(7,async()=>{await tabTo('p');await drag('bottom');await sleep(200);await put('ar',61.7,47.1,(S0&&S0.ar)||1,120);await put('cr',64.85,22.72,.78,20);await put('fl',30.2,44.4,.55,0);sel=null;render();try{pill()}catch(_){}},{bot:true})},
    /* 8 · un look prêt, puis Ear ID, total et commande WhatsApp */
    async()=>{await nar(8,async()=>{{const x=$('.sgrip button');if(x){await goEl(x);await tap(x)}}await sleep(200);try{putItems(LOOKS[0].it,'R')}catch(_){}await sleep(1500);await goEl($('.sshow'));await tap($('.sshow'));await sleep(300);await drag('bottom');const dn=$('.sdone');if(dn){await goEl(dn);await tap(dn,false)}fg.classList.remove('on');try{openId()}catch(_){}await sleep(2600)});{const v=$('#idv');if(v){v.classList.remove('on');v.setAttribute('aria-hidden','true')}}await sleep(250)},
-   /* 9 · le menu */
-   async()=>{await nar(9,async()=>{const sb=$('#stb');await goEl(sb);await tap(sb,false);try{openStudio()}catch(_){}await sleep(500);await hl($('#stw [data-a="coll"]'),800);await hl($('#stw [data-a="pp"]'),800);await hl($('#stw [data-a="gift"]'),800);try{closeStudio()}catch(_){}await sleep(200)})},
+   /* 9 · le menu, tout doucement, jusqu'à la réservation de la Piercing Party */
+   async()=>{await nar(9,async()=>{const sb=$('#stb');await goEl(sb);await tap(sb,false);try{openStudio()}catch(_){}await sleep(700);
+      await hl($('#stw [data-a="coll"]'),1500);await hl($('#stw [data-a="demo"]'),1300);await hl($('#stw [data-a="gift"]'),1300);await hl($('#stw [data-a="pp"]'),1100);
+      try{closeStudio()}catch(_){}fg.classList.remove('on');try{openParty()}catch(_){}await sleep(900);
+      const mp=$('#mnu .mp'),dy=$('#ppdy')||$('#ppsl');try{if(mp&&dy)mp.scrollTo({top:Math.max(0,dy.offsetTop-90),behavior:'smooth'})}catch(_){}await sleep(1100);
+      const d=$('#ppdy button:nth-child(2)');if(d){await goEl(d);await tap(d)}const sl=$('#ppsl button:not([disabled]):nth-child(5)')||$('#ppsl button:not([disabled])');if(sl){await goEl(sl);await tap(sl)}await sleep(1200);
+      fg.classList.remove('on');try{closeAll()}catch(_){}await sleep(300)})},
    async()=>{fg.classList.remove('on');try{closeStudio()}catch(_){}await nar(10,null,{big:true,after:900})}];
   for(const st of steps){if(demoStop)break;await st()}
   fg.classList.remove('on');ch.classList.remove('on');await new Promise(r=>setTimeout(r,500));ch.classList.remove('big','bot','wel','mid');B.classList.remove('demo','dzoom','shid');try{window.__bar.set(0)}catch(_){}await new Promise(r=>setTimeout(r,450));
@@ -1674,7 +1679,7 @@ window.VOT=(()=>{const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUt
   return{say,stop}})();
 window.VO=(()=>{/* voix off enregistrée par Loubna (fichiers a/vo/), plus aucune voix de synthèse.
   VOF : début de la phrase française -> fichier audio. Une phrase sans fichier reste muette (le sous-titre s'affiche). */
-  const VOF={'Bonjour, et bienvenue':'a/vo/fr-01.mp3','Et maintenant, attaquons':'a/vo/fr-02.mp3','À gauche, les boucles':'a/vo/fr-03.mp3','En haut de la barre':'a/vo/fr-04.mp3','Avec le moins et le plus':'a/vo/fr-05.mp3','Et avec cette petite molette':'a/vo/fr-06.mp3','Cette barre, vous pouvez':'a/vo/fr-07.mp3','Place maintenant à votre oreille':'a/vo/fr-08.mp3','Sur le deuxième, la Mini Izza':'a/vo/fr-09.mp3'};
+  const VOF={};
   const au=new Audio();au.preload='auto';au.setAttribute('playsinline','');
   let ok=false;const unlock=()=>{if(ok)return;ok=true;['touchend','click','pointerup'].forEach(ev=>removeEventListener(ev,unlock,true));try{au.muted=true;au.src='a/vo/silence.mp3';const pr=au.play();if(pr&&pr.then)pr.then(()=>{au.pause();au.muted=false}).catch(()=>{au.muted=false})}catch(_){}};
   ['touchend','click','pointerup'].forEach(ev=>addEventListener(ev,unlock,true));
