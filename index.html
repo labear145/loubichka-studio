@@ -1674,7 +1674,7 @@ window.SND=(()=>{const mu=$('#dmus');const G={on:.85,low:.35,off:0};let lvl='off
   return{play,set,duck,demo,under,get level(){return lvl}}})();
 window.VO=(()=>{/* voix off enregistrée par Loubna (fichiers a/vo/), plus aucune voix de synthèse.
   VOF : début de la phrase française -> fichier audio. Une phrase sans fichier reste muette (le sous-titre s'affiche). */
-  const VOF={};
+  const VOF={'Bonjour, et bienvenue':'a/vo/fr-01.m4a','Et maintenant, attaquons':'a/vo/fr-02.m4a','À gauche, les boucles':'a/vo/fr-03.m4a','En haut de la barre':'a/vo/fr-04.m4a','Avec le moins et le plus':'a/vo/fr-05.m4a','Et avec cette petite molette':'a/vo/fr-06.m4a','Cette barre, vous pouvez':'a/vo/fr-07.m4a','Place maintenant à votre oreille':'a/vo/fr-08.m4a','Sur le deuxième, la Mini Izza':'a/vo/fr-09.m4a'};
   const au=new Audio();au.preload='auto';au.setAttribute('playsinline','');
   let ok=false;const unlock=()=>{if(ok)return;ok=true;['touchend','click','pointerup'].forEach(ev=>removeEventListener(ev,unlock,true));try{au.muted=true;au.src='a/vo/silence.m4a';const pr=au.play();if(pr&&pr.then)pr.then(()=>{au.pause();au.muted=false}).catch(()=>{au.muted=false})}catch(_){}};
   ['touchend','click','pointerup'].forEach(ev=>addEventListener(ev,unlock,true));
