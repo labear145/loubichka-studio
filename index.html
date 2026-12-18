@@ -1388,7 +1388,7 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
    /* 3 · boucles ou piercings */
    async()=>{await nar(3,async()=>{await hl($('#ctabs [data-g="b"]'),1100);await tabTo('p');await sleep(500);await tabTo('b')})},
    /* 3 · un bijou sur le lobe : la barre monte pour qu'on le voie */
-   async()=>{B.classList.add('dfit');await nar(4,async()=>{await tabTo('b');const p=await put('izza',37,64.3,1,0);await put('mizza',45.8,62,1,0);if(p){sel=p.u;render();try{pill()}catch(_){}}},{flash:1900})},
+   async()=>{B.classList.add('dfit');await nar(4,async()=>{await tabTo('b');const p=await put('izza',38,63.6,.7,0);await put('mizza',45.6,61.8,.72,0);if(p){sel=p.u;render();try{pill()}catch(_){}}},{flash:1900})},
    /* 4 · le même bijou change d'or */
    async()=>{await nar(5,async()=>{const P0=P.find(q=>q.id==='izza')||P[P.length-1];if(P0){sel=P0.u;render();try{pill()}catch(_){}}await sleep(200);
       for(const c of ['blanc','rose','jaune']){const b=$(`#pill [data-c="${c}"]`);if(b){await goEl(b);await tap(b)}await sleep(1500)}},{flash:1900})},
