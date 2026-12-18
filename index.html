@@ -1081,7 +1081,7 @@ function render(fresh){const alive=new Set(P.map(p=>p.u));
     const c=css(p,i);e.f.style.cssText=c;if(e.b){e.b.style.cssText=c;e.b.style.zIndex=1}
     const fs=srcOf(p.id,p.c,'on');if(e.fi.dataset.s!==fs){e.fi.src=fs;e.fi.dataset.s=fs;e.sh.style.webkitMaskImage=e.sh.style.maskImage=`url("${fs}")`;dec(fs)}
     if(e.bi){const bs=srcOf(p.id,p.c,'bk');if(e.bi.dataset.s!==bs){e.bi.src=bs;e.bi.dataset.s=bs}}
-    hugApply(p,e);e.f.classList.toggle('sel',p.u===sel);
+    e.f.classList.toggle('wg',p.c==='blanc');if(e.b)e.b.classList.toggle('wg',p.c==='blanc');hugApply(p,e);e.f.classList.toggle('sel',p.u===sel);
     if(fresh&&fresh.has(p.u)){const d=fresh.get(p.u)||0;[e.fin,e.bin].forEach(x=>{if(!x)return;x.classList.remove('land');void x.offsetWidth;x.style.animationDelay=d+'ms';x.classList.add('land');x.addEventListener('animationend',()=>x.classList.remove('land'),{once:true})});
       setTimeout(()=>glint(p),d+700)}});
   drawChains();ui();reframe()}
@@ -1970,6 +1970,7 @@ body.demo #adjh,body.gd #adjh,body.cpk #adjh,body.holes #adjh{opacity:0!importan
 .lux,#lux,#tnb,#tnp{display:none!important}
 body.demo.cpmshow .cpm{opacity:1!important}
 body.demo.sideshow .side{opacity:1!important}
+.pc.wg img{filter:brightness(1.18) contrast(1.34) saturate(.7) drop-shadow(.5px 1.1px .8px rgba(51,26,10,.32)) drop-shadow(1.2px 2.6px 2.4px rgba(51,26,10,.14))!important}
 </style>
 <style id="guide-discret">
 .lbg{position:fixed;z-index:80;width:min(292px,calc(100vw - 28px));padding:13px 18px 11px;text-align:center;color:#F7F6F3;background:rgba(6,6,6,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.26);box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s;pointer-events:none}
