@@ -946,7 +946,7 @@ stage.style.setProperty('--lq',`url(${LQ})`);Z.style.background=`url(${LQ}) 0 0/
 let lang='fr';try{const l=localStorage.getItem('lbx_lang');if(l==='fr'||l==='en')lang=l}catch(_){}
 const T={
 fr:{enter:'Je compose mon oreille',open:'Découvrir ce look',eid:'Compose ton oreille. Révèle ta signature.',shared:'Un look t’a été confié : ',hint:'Choisis un bijou ci-dessous pour commencer',
- tabs:['Créer','Looks','Ear ID'],swipe:'Touche un bijou, il se pose tout seul',perso:'Personnaliser',
+ tabs:['Créer','Looks','Ear ID'],swipe:'Touche un bijou,\nil se pose tout seul',perso:'Personnaliser',
  metals:{rose:'Rose',jaune:'Jaune',blanc:'Blanc'},mshort:{rose:'or rose',jaune:'or jaune',blanc:'or blanc'},
  where:'Emplacement',clear:'Effacer',
  spots:{L1:'Premier lobe',L2:'Deuxième lobe',L3:'Troisième lobe',L4:'Upper lobe',LS:'Stacked lobe',TR:'Tragus',AT:'Antitragus',CQ:'Conch',SN:'Snug',DA:'Daith',RK:'Rook',FH:'Forward hélix',HU:'Hélix haut',FL:'Flat',HX:'Hélix',MH:'Mid hélix'},
@@ -962,7 +962,7 @@ fr:{enter:'Je compose mon oreille',open:'Découvrir ce look',eid:'Compose ton or
  offH:'Bienvenue chez Loubichka',offP:FTE?'Laisse-nous tes coordonnées : −20 % sur tes boucles d’oreilles jusqu’au 31 décembre, appliqués tout de suite à ton Ear ID.':'Laisse-nous tes coordonnées : −15 % sur ta première commande, appliqués tout de suite à ton Ear ID.',fn:'Prénom',ln:'Nom',ph:'Téléphone',em:'E-mail (facultatif)',offB:FTE?'Appliquer l’attention des Fêtes · −20 % · <b>FETES20</b>':'Appliquer l’attention de 15 % · <b>MAISON15</b>',wT:'Bienvenue dans notre maison.<br>Pour ta première pièce, nous t’offrons',wA:FTE?'une attention des Fêtes de 20 % sur tes boucles d’oreilles':'une attention de 15 %',wC:'code',wCp:'Copier',wOk:'Copié',wD:'Livraison offerte dès 1 500 DH partout au Maroc',wB:'Composer mon oreille',
  offE:'Indique ton prénom et un numéro de téléphone valide.',myIn:'Essayer sur mon oreille',myT:'Ton oreille, ton style',myP:'Essaie les bijoux Loubichka directement sur ta photo.',myTips:['Photographie ton oreille de profil, à hauteur d’oreille.','Cheveux attachés derrière l’oreille, à la lumière du jour.','L’oreille au centre de l’image, sans flash.'],myGo:'Choisir ma photo',myDemo:'Continuer avec l’oreille du studio',myPriv:'Ta photo reste sur ton téléphone : elle n’est jamais envoyée.',myOn:'Ton oreille',myBack:'Oreille du studio',myHint:'Glisse chaque bijou à sa place sur ton oreille',offOk:()=>FTE?`Attention des Fêtes appliquée · code <b>FETES20</b> · −20 % sur les boucles d’oreilles`:`Attention de bienvenue appliquée · code <b>MAISON15</b> · −15 %`,client:'Cliente',hQ:'Tes piercings actuels ?',hS:'Touche les trous que tu as déjà',hOk:'Valider',hSkip:'Passer',hBtn:'Mes piercings',hNew:'Nouveau piercing · ',hHave:'Piercings actuels',hWant:'Nouveaux piercings',hNone:'Aucun',hBook:'Réserver ma consultation privée',hNote:'À faire au showroom, en consultation privée ou en Piercing Party.',hDone:'Tes piercings sont enregistrés'},
 en:{enter:'Compose my ear',open:'Discover this look',eid:'Compose your ear. Reveal your signature.',shared:'A look was entrusted to you: ',hint:'Choose a piece below to begin',
- tabs:['Create','Looks','Ear ID'],swipe:'Tap a piece, it sets itself',perso:'Customize',
+ tabs:['Create','Looks','Ear ID'],swipe:'Tap a piece,\nit sets itself',perso:'Customize',
  metals:{rose:'Rose',jaune:'Yellow',blanc:'White'},mshort:{rose:'rose gold',jaune:'yellow gold',blanc:'white gold'},
  where:'Placement',clear:'Clear',
  spots:{L1:'First lobe',L2:'Second lobe',L3:'Third lobe',L4:'Upper lobe',LS:'Stacked lobe',TR:'Tragus',AT:'Antitragus',CQ:'Conch',SN:'Snug',DA:'Daith',RK:'Rook',FH:'Forward helix',HU:'Upper helix',FL:'Flat',HX:'Helix',MH:'Mid helix'},
@@ -1981,6 +1981,13 @@ body.demo.sideshow .side{opacity:1!important}
 #dch:not(.big) b{color:#0A0A0A!important;font-weight:600!important}
 #dch:not(.big) p{color:#141414!important;font-weight:500!important}
 #dch.low{top:calc(112px + env(safe-area-inset-top,0px))!important}
+
+/* consigne « Touche un bijou » : bulle blanche au centre de l'oreille, qui s'efface */
+.swh{top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;white-space:normal!important;width:min(270px,calc(100% - 40px));justify-content:center;text-align:center;padding:14px 20px;border-radius:20px;background:linear-gradient(180deg,#FFFFFF 0%,#F4F2EE 70%,#E9E6E0 100%);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 #fff inset,0 -2px 0 rgba(0,0,0,.06) inset,0 18px 40px rgba(0,0,0,.5),0 4px 10px rgba(0,0,0,.25);font:italic 500 18px/1.3 var(--serif)!important;letter-spacing:0!important;text-transform:none!important;color:#0A0A0A!important;visibility:hidden}
+.swh.go{animation:swhf 7.5s ease forwards}
+.swh i{display:none!important}
+.swh span{white-space:pre-line}
+@keyframes swhf{0%,14%{visibility:visible;filter:opacity(0)}24%,86%{filter:opacity(1)}100%{filter:opacity(0);visibility:hidden}}
 </style>
 <style id="guide-discret">
 .lbg{position:fixed;z-index:80;width:min(292px,calc(100vw - 28px));padding:13px 18px 11px;text-align:center;color:#F7F6F3;background:rgba(6,6,6,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.26);box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s;pointer-events:none}
@@ -2060,4 +2067,8 @@ sync();setInterval(sync,600);
  function upd(){try{var L=window.__lb,en=L.en();h.innerHTML='<b>−  +  ↻</b>'+(en?'Adjust':'Régler');h.classList.toggle('on',L.n>0&&!L.sel)}catch(_){}}
  setInterval(upd,400);upd()})();
 </script>
+<script id="swh-bulle">(function(){var w=document.getElementById('swh');if(!w)return;var was=false;
+function chk(){var b=document.body,on=b.classList.contains('mk')&&b.classList.contains('ent-done')&&!b.classList.contains('demo')&&!b.classList.contains('gd')&&!document.querySelector('#fr .pc');
+ if(on&&!was){w.classList.remove('go');void w.offsetWidth;(function wt(n){var st=document.getElementById('stage'),f=st?getComputedStyle(st).filter:'none',bl=f&&f!=='none'&&/blur\((?!0px)/.test(f);if(bl&&n<40){setTimeout(function(){wt(n+1)},150);return}setTimeout(function(){w.classList.add('go')},500)})(0)}was=on}
+new MutationObserver(chk).observe(document.body,{attributes:true,attributeFilter:['class']});chk()})();</script>
 </body></html>
