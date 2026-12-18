@@ -1040,7 +1040,7 @@ const ready=(srcs,ms=900)=>Promise.race([Promise.all(srcs.map(dec)),new Promise(
 /* ---------------- état ---------------- */
 let OFF=null;try{OFF=JSON.parse(localStorage.getItem('lbx_offer')||'null')}catch(_){}
 let P=[],uid=0,sel=null,target=null,mode='lk',li=0,custom=false,metal='rose';
-window.__lb={get n(){return P.length},demo:function(){return demo()},offer:function(){return maybeOffer()},en:function(){return lang==='en'}};
+window.__lb={get n(){return P.length},get sel(){return sel},selLast:function(){if(!P.length)return;sel=P[P.length-1].u;try{render()}catch(_){}try{pill()}catch(_){}},demo:function(){return demo()},offer:function(){return maybeOffer()},en:function(){return lang==='en'}};
 const EL=new Map();
 
 /* ---------------- cadrage ---------------- */
@@ -1963,6 +1963,11 @@ body.noel .gbar{background:linear-gradient(100deg,#E9E7E3,#FFFFFF 45%,#F2F0EC)!i
 .fnl{margin:10px 0 0;font:italic 400 14px/1.4 var(--serif);color:rgba(247,246,243,.85)}
 body.demo #dfg{transition:left .45s cubic-bezier(.45,0,.2,1),top .45s cubic-bezier(.45,0,.2,1),opacity .3s,transform .15s!important}
 body.demo .sheet{transition:transform .6s cubic-bezier(.45,0,.2,1),opacity .3s!important}
+body.noel #app{background:radial-gradient(120% 45% at 85% -4%,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 60%),linear-gradient(#171717 0%,#0d0d0d 100%)!important}
+#adjh{position:absolute;z-index:13;left:12px;bottom:14px;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;font:500 9px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(6,6,6,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .4s,transform .4s}
+#adjh.on{opacity:1;pointer-events:auto;transform:none}
+#adjh b{font-weight:400;letter-spacing:.04em;font-size:13px}
+body.demo #adjh,body.gd #adjh,body.cpk #adjh,body.holes #adjh{opacity:0!important}
 </style>
 <style id="guide-discret">
 .lbg{position:fixed;z-index:80;width:min(292px,calc(100vw - 28px));padding:13px 18px 11px;text-align:center;color:#F7F6F3;background:rgba(6,6,6,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.26);box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s;pointer-events:none}
@@ -2027,5 +2032,11 @@ db.onclick=function(e){e.stopPropagation();stop(true);try{window.__lb.demo()}cat
 function sync(){var s=document.getElementById('sndb');if(!s)return;db.dataset.t=en()?'Demo':'Démo';var cs=getComputedStyle(s);db.style.right=cs.right;db.style.top=(s.offsetTop+s.offsetHeight+24)+'px'}
 sync();setInterval(sync,600);
 })();
+
+/* bouton « Régler » : rouvre le réglage taille (− +) et angle (molette) du dernier bijou posé */
+(function(){var st=document.getElementById('stage');if(!st)return;var h=document.createElement('button');h.type='button';h.id='adjh';st.appendChild(h);
+ h.onclick=function(e){e.stopPropagation();try{window.__lb.selLast()}catch(_){}};
+ function upd(){try{var L=window.__lb,en=L.en();h.innerHTML='<b>−  +  ↻</b>'+(en?'Adjust':'Régler');h.classList.toggle('on',L.n>0&&!L.sel)}catch(_){}}
+ setInterval(upd,400);upd()})();
 </script>
 </body></html>
