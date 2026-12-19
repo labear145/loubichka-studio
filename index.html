@@ -670,6 +670,8 @@ body.demo #dquit{display:flex}
 .prod .im img,#catv .cg .im img{mix-blend-mode:multiply}
 .card .th img,.lst li img,.lth img{background:#f4ede3!important;filter:sepia(.13) saturate(.92) brightness(.965)}
 .lth,.card .th,.lst li{isolation:isolate}
+.lkq{position:relative;display:inline-block;font-style:normal;line-height:0}.lkq b{position:absolute;right:-3px;bottom:-3px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#0b0b0b;color:#fff;font:600 9px/16px Inter,system-ui,sans-serif;text-align:center;letter-spacing:0;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+
 /* le bandeau s'efface dès que la cliente compose : l'oreille seule */
 .mq{transition:opacity .8s,height .8s}
 body:has(#fr .pc) .mq{opacity:0;height:0!important;pointer-events:none}
@@ -982,19 +984,20 @@ const fmt=n=>n.toLocaleString('fr-FR').replace(/ | /g,' ');
 
 /* ---------------- looks signature ---------------- */
 const LOOKS=[
- {n:'Rose Signature',d:['Or rose · 5 pièces','Rose gold · 5 pieces'],it:[['tf',63.9,24.9,1,0,'blanc'],['mn',38.9,60.7,1,0,'rose'],['sol',51.1,59.7,1,0,'rose'],['izza',35,64.4,1,0,'rose'],['mizza',45,64,1,0,'rose']]},
- {n:'Blanc Minimal',en:'White Minimal',d:['Or blanc · 6 pièces','White gold · 6 pieces'],it:[['sol',35,63,1,0,'blanc'],['sol',45.3,60.8,1,0,'blanc'],['sol',55.7,57.3,1,0,'blanc'],['sc',34.5,44.5,1,0,'blanc'],['a5',65.7,23.8,.85,30,'blanc'],['sc',61,28,1,0,'blanc']]},
- {n:'Or Lumière',en:'Golden Light',d:['Or jaune · 8 pièces','Yellow gold · 8 pieces'],it:[['chain',34.9,62,1,0,'jaune'],['chain',45.9,61.3,1,0,'jaune'],['sc',50.6,57.4,1,0,'jaune'],['sc',53.7,61.8,1,0,'jaune'],['tri3',63.8,52.7,.9,49,'jaune'],['fl',34.6,44.4,.6,0,'jaune'],['cr',67.2,28.6,.85,44,'jaune'],['sc',62.5,31.7,1,0,'jaune']]},
- {n:'Triple Izza',d:['Or rose · 3 pièces','Rose gold · 3 pieces'],it:[['izza',39,63.9,1,0,'rose'],['izza',47.6,61.6,1,0,'rose'],['mizza',55.6,57.7,1,0,'rose']]},
- {n:'Or Soleil',en:'Golden Sun',d:['Or jaune · 7 pièces','Yellow gold · 7 pieces'],it:[['tf',63.6,26.9,1,0,'jaune'],['fl',34.6,44.4,.8,0,'jaune'],['tri3',70.4,47.8,1,0,'jaune'],['sc',55.7,57.1,1,0,'jaune'],['mn',40.1,59.8,1,0,'jaune'],['chain',35.9,64.4,1,0,'jaune'],['chain',44.8,61.2,1,0,'jaune']]},
- {n:'Green Edit',d:['Émeraude · or rose','Emerald · rose gold'],it:[['rond',35.7,63.8,1,0,'rose'],['baguette',44.4,62.7,1,0,'rose']]},
- {n:'Rock Chic',d:['Or rose · 2 pièces','Rose gold · 2 pieces'],it:[['hc',34.7,66.9,1,0,'rose'],['mn',46.5,55.9,1,0,'rose']]},
- {n:'Izza Duo',d:['Or rose · 3 pièces','Rose gold · 3 pieces'],it:[['mn',38,61.8,1,0,'rose'],['izza',37,64.3,1,0,'rose'],['mizza',45.8,62,1,0,'rose']]},
- {n:'Duo Blanc',en:'White Duo',d:['Le best-seller · or rose','The best-seller · rose gold'],it:[['sol',35.7,63.8,1,0,'rose'],['sol',46.1,62,1,0,'rose']]},
- {n:'Clou & Créole',en:'Stud & Hoop',d:['Or rose · 2 pièces','Rose gold · 2 pieces'],it:[['mizza',36.3,63.1,1,0,'rose'],['sol',46.3,62,1,0,'rose']]},
- {n:'Double Mini Izza',d:['Or rose · 3 pièces','Rose gold · 3 pieces'],it:[['mizza',40.3,63,1,0,'rose'],['mizza',49.2,60.3,1,0,'rose'],['mn',60.1,57,1,0,'rose']]},
- {n:'Émeraude Solo',en:'Emerald Solo',d:['Premier pas · émeraude','First step · emerald'],it:[['rond',35.7,63.8,1,0,'rose']]}];
+ {n:'Rose Signature',d:['Or rose · 4 pièces','Rose gold · 4 pieces'],it:[['izza',38.5,63.8,1,0,'rose'],['mizza',47.5,62.1,1,0,'rose'],['sol',55.2,58.9,1,0,'rose'],['mn',65.3,26.7,1,0,'rose']]},
+ {n:'Blanc Minimal',en:'White Minimal',d:['Or blanc · 6 pièces','White gold · 6 pieces'],it:[['sol',39.6,63.8,1,0,'blanc'],['sol',47.4,62.1,1,0,'blanc'],['sol',55.2,58.9,1,0,'blanc'],['sc',29.9,42.3,1,0,'blanc'],['a5',61.7,47.1,0.85,30,'blanc'],['sc',75.1,26.2,1,0,'blanc']]},
+ {n:'Or Lumière',en:'Golden Light',d:['Or jaune · 6 pièces','Yellow gold · 6 pieces'],it:[['chain',39.6,63.8,1,0,'jaune'],['mn',47.4,62.1,1,0,'jaune'],['sc',55.2,58.9,1,0,'jaune'],['fl',29.9,42.3,0.6,0,'jaune'],['cr',65.3,26.7,0.85,44,'jaune'],['tri3',73.5,41.7,0.9,49,'jaune']]},
+ {n:'Sexy Chic',d:['Or rose · 3 pièces','Rose gold · 3 pieces'],it:[['triple',38.5,63.8,1,0,'rose'],['sol',47.5,62.1,1,0,'rose'],['mn',55.2,58.9,1,0,'rose']]},
+ {n:'Or Soleil',en:'Golden Sun',d:['Or jaune · 6 pièces','Yellow gold · 6 pieces'],it:[['chain',39.6,63.8,1,0,'jaune'],['sol',47.4,62.1,1,0,'jaune'],['mn',55.2,58.9,1,0,'jaune'],['fl',29.9,42.3,0.8,0,'jaune'],['tf',65.3,26.7,1,0,'jaune'],['tri3',61.7,47.1,1,0,'jaune']]},
+ {n:'Green Edit',d:['Les 3 émeraudes · or rose','The 3 emeralds · rose gold'],it:[['rond',39.6,63.8,1,0,'rose'],['trinity',47.4,62.1,1,0,'rose'],['baguette',55.2,58.9,1,0,'rose']]},
+ {n:'Rock Chic',d:['Or rose · 3 pièces','Rose gold · 3 pieces'],it:[['hc',39.6,63.8,1,0,'rose'],['sol',47.4,62.1,1,0,'rose'],['mn',55.2,58.9,1,0,'rose']]},
+ {n:'Izza Duo',d:['Or rose · 2 pièces','Rose gold · 2 pieces'],it:[['izza',38.5,63.8,1,0,'rose'],['mizza',47.5,62.1,1,0,'rose']]},
+ {n:'Duo Blanc',en:'White Duo',d:['Le best-seller · or rose','The best-seller · rose gold'],it:[['sol',39.6,63.8,1,0,'rose'],['sol',47.4,62.1,1,0,'rose']]},
+ {n:'Clou & Créole',en:'Stud & Hoop',d:['Or rose · 2 pièces','Rose gold · 2 pieces'],it:[['mizza',39.6,63.8,1,0,'rose'],['sol',47.4,62.1,1,0,'rose']]},
+ {n:'Double Mini Izza',d:['Or rose · 3 pièces','Rose gold · 3 pieces'],it:[['mizza',38.5,63.8,1,0,'rose'],['mizza',47.5,62.1,1,0,'rose'],['mn',55.2,58.9,1,0,'rose']]},
+ {n:'Émeraude Solo',en:'Emerald Solo',d:['Premier pas · émeraude','First step · emerald'],it:[['rond',39.6,63.8,1,0,'rose']]}];
 const lkName=L=>lang==='en'&&L.en?L.en:L.n;
+const lkThumbs=L=>{const g=new Map();L.it.forEach(o=>{const k=o[0]+'|'+o[5];g.set(k,(g.get(k)||0)+1)});return [...g].map(([x,n])=>{const[id,c]=x.split('|');return `<i class="lkq"><img src="${srcOf(id,c,'th')}" alt="" loading="lazy">${n>1?`<b>×${n}</b>`:''}</i>`}).join('')};
 
 /* ---------------- emplacements (placés sur l'anatomie de la photo) ---------------- */
 const SPOTS=[{k:'L1',x:39.6,y:63.8},{k:'L2',x:47.4,y:62.1},{k:'L3',x:55.2,y:58.9},{k:'L4',x:64.3,y:53.6},{k:'LS',x:40.6,y:59.9},{k:'TR',x:29.9,y:42.3},{k:'CQ',x:61.7,y:47.1},{k:'MH',x:73.5,y:41.7},{k:'FL',x:65.3,y:26.7},{k:'HX',x:75.1,y:26.2}];
@@ -1138,8 +1141,8 @@ async function applyLook(i,first){li=i;custom=false;sel=null;target=null;const L
   [LOOKS[(i+1)%LOOKS.length],LOOKS[(i+LOOKS.length-1)%LOOKS.length]].forEach(N=>needs(N.it).forEach(s=>setTimeout(()=>dec(s),400)))}
 function markLook(){$$('#cards .card').forEach((c,k)=>c.classList.toggle('on',k===li&&!custom));$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===li));
   const c=$('#cards').children[li];if(c&&mode==='lk'){const r=$('#cards');r.scrollTo({left:c.offsetLeft-(r.clientWidth-c.clientWidth)/2,behavior:'smooth'})}}
-function buildCards(){$('#cards').innerHTML=LOOKS.map((L,k)=>{const ids=[...new Set(L.it.map(o=>o[0]+'|'+o[5]))].slice(0,5);
-  return `<button type="button" class="card" data-k="${k}"><div class="th">${ids.map(x=>{const[id,c]=x.split('|');return `<img src="${srcOf(id,c,'th')}" alt="" loading="lazy">`}).join('')}</div><small>${L.d[lang==='en'?1:0]}</small><b>${lkName(L)}</b><span>${fmt(lookTotal(L))} DH</span></button>`}).join('');
+function buildCards(){$('#cards').innerHTML=LOOKS.map((L,k)=>{
+  return `<button type="button" class="card" data-k="${k}"><div class="th">${lkThumbs(L)}</div><small>${L.d[lang==='en'?1:0]}</small><b>${lkName(L)}</b><span>${fmt(lookTotal(L))} DH</span></button>`}).join('');
   $('#dots').innerHTML=LOOKS.map(()=>'<i></i>').join('');$$('#cards .card').forEach(c=>c.onclick=()=>applyLook(+c.dataset.k));markLook()}
 
 /* ---------------- créer ---------------- */
@@ -1549,7 +1552,7 @@ const MENU=()=>{const en=E();return[
  ['g',en?'The Studio':'Le Studio'],
  [en?'Watch the demo':'Voir la démo',en?'Master the studio in 40 seconds':'Maîtriser le studio en 40 secondes',()=>{closeAll();setTimeout(demo,450)}],
  [en?'The collection':'La collection',en?'Earrings and piercings':'Boucles d’oreilles et piercings',()=>{closeAll();setTimeout(()=>openCatalog('b'),300)}],
- [en?'Loubichka’s looks':'Les looks de Loubichka',en?'Ready to wear, in one touch':'Prêts à porter, en un geste',()=>page(en?'Loubichka’s looks':'Les looks de Loubichka',`<p class="tx">${en?'One touch and the look is on your ear. You can then change everything.':'Un geste et le look se pose sur ton oreille. Tu peux ensuite tout changer.'}</p>`+LOOKS.map((L,k)=>{const ids=[...new Set(L.it.map(o=>o[0]+'|'+o[5]))].slice(0,6);return `<button type="button" class="lkc" data-k="${k}"><div class="lth">${ids.map(x=>{const[id,c]=x.split('|');return `<img src="${srcOf(id,c,'th')}" alt="" loading="lazy">`}).join('')}</div><span><b>${lkName(L)}</b><small>${L.d[en?1:0]}</small></span><em>${fmt(lookTotal(L))} DH</em></button>`}).join(''))||$$('.lkc').forEach(b=>b.onclick=()=>{closeAll();setSide('R');applyLook(+b.dataset.k);custom=false})],
+ [en?'Loubichka’s looks':'Les looks de Loubichka',en?'Ready to wear, in one touch':'Prêts à porter, en un geste',()=>page(en?'Loubichka’s looks':'Les looks de Loubichka',`<p class="tx">${en?'One touch and the look is on your ear. You can then change everything.':'Un geste et le look se pose sur ton oreille. Tu peux ensuite tout changer.'}</p>`+LOOKS.map((L,k)=>{return `<button type="button" class="lkc" data-k="${k}"><div class="lth">${lkThumbs(L)}</div><span><b>${lkName(L)}</b><small>${L.d[en?1:0]}</small></span><em>${fmt(lookTotal(L))} DH</em></button>`}).join(''))||$$('.lkc').forEach(b=>b.onclick=()=>{closeAll();setSide('R');applyLook(+b.dataset.k);custom=false})],
  [en?'My Ear ID':'Mon Ear ID',en?'Your card, to keep and to share':'Ta carte, à garder et à partager',()=>{closeAll();if(P.length)setTimeout(reveal,350);else setTimeout(()=>toast(en?'Place a first piece':'Pose d’abord un bijou'),350)}],
  ['g',en?'The house':'La maison'],
  ['Piercing Party',(document.body.classList.contains('noel')&&ppFetes().length)?(en?'Every day until 31 Dec · 2 – 8 PM':'Tous les jours jusqu’au 31 déc · 14 h – 20 h'):(en?'Every Wednesday · 2 – 8 PM':'Tous les mercredis · 14 h – 20 h'),()=>page('Piercing Party',`<div class="ppfete"><div class="ppd"><img src="a/accueil-noel-decor.png?v=6" alt=""><i class="pg1"></i><i class="pg2"></i></div><div class="ppt"><span></span><span></span><span class="b"></span><span></span><span></span></div><p class="ppk">${en?'Holiday edition':'Édition des Fêtes'}</p><h2>Piercing Party<em>${en?'for the Holidays':'des Fêtes'}</em></h2><p class="ppw">${en?'Every day until 31 December':'Tous les jours jusqu’au 31 décembre'}<span>${en?'2 – 8 PM · by appointment':'14h – 20h · sur rendez-vous'}</span></p></div><p class="tx lg">${en?'Every Wednesday, from 2 to 8 PM, at the showroom in Casablanca.':'Tous les mercredis, de 14 h à 20 h, au showroom de Casablanca.'}</p><p class="tx">${en?'Come with your friends: we pierce, we compose your ear together, piece by piece, and we celebrate the new collection. Limited spots, by appointment only.':'Viens avec tes amies : on perce, on compose ton oreille ensemble, pièce par pièce, et on célèbre la nouvelle collection. Places limitées, uniquement sur rendez-vous.'}</p>${document.body.classList.contains('noel')&&ppFetes().length?`<p class="stl" style="margin:4px 0 10px">${en?'Choose your day':'Choisis ton jour'}</p><div class="ppdays" id="ppdy"></div><p class="stl" style="margin:14px 0 10px">${en?'Then your time · 30 min per person':'Puis ton créneau · 30 min par personne'}</p>`:`<p class="stl" style="margin:4px 0 10px">${en?'Choose your time · 30 min per person':'Choisis ton créneau · 30 min par personne'}</p>`}<div class="slots" id="ppsl">${PP_SLOTS.map(h=>`<button type="button" data-h="${h}" ${PP_TAKEN.includes(h)?'disabled':''}>${h.replace(':',' h ')}${PP_TAKEN.includes(h)?`<small>${en?'Booked':'Complet'}</small>`:''}</button>`).join('')}</div><a class="prim" id="ppgo" target="_blank" rel="noopener" aria-disabled="true">${en?'Choose a time':'Choisis un créneau'}</a><a class="sec" style="margin-top:8px" href="https://loubichka.com/piercing-party/" target="_blank" rel="noopener">${en?'The Piercing Party page · loubichka.com':'La page Piercing Party · loubichka.com'}</a>`)||bindSlots()],
