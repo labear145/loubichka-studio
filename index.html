@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8>
-<script>(function(){try{if(/[?&]cle=rideau-loubna/.test(location.search))localStorage.setItem('lbx_vip','1');if(localStorage.getItem('lbx_vip')==='1')return;/* Le Cercle LOUBICHKA : accès des clientes invitées. Pour couper un lien, retirer sa clé de CERCLE. */var CERCLE=['cercle-noel'],m=location.search.match(/[?&]cle=([a-z0-9-]+)/);if(m&&CERCLE.indexOf(m[1])>=0)localStorage.setItem('lbx_cercle',m[1]);if(CERCLE.indexOf(localStorage.getItem('lbx_cercle'))>=0)return}catch(e){}location.replace('/piercing-party/')})()</script><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><!-- Studio fermé au public : noindex tant que loubichka.com renvoie vers /piercing-party/. À retirer à l'ouverture. --><meta name="robots" content="noindex,follow"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="/lb-pixel.js?v=off1"></script>
+<script>(function(){try{if(/[?&]cle=rideau-loubna/.test(location.search))localStorage.setItem('lbx_vip','1');if(localStorage.getItem('lbx_vip')==='1'&&!/[?&]cle=club-/.test(location.search))return;/* Le Cercle LOUBICHKA : accès des clientes invitées. Pour couper un lien, retirer sa clé de CERCLE. */var CERCLE=['cercle-noel'],m=location.search.match(/[?&]cle=([a-z0-9-]+)/);/* Club privé : seule l'empreinte de la clé est ici. Pour couper le lien du Club, vider CLUBS : CLUBS=[] */var CLUBS=['bca33e032b313610'];var hk=function(s){var a=0xdeadbeef,b=0x41c6ce57,i,c;for(i=0;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return('0000000'+(b>>>0).toString(16)).slice(-8)+('0000000'+(a>>>0).toString(16)).slice(-8)};if(m&&CERCLE.indexOf(m[1])>=0)localStorage.setItem('lbx_cercle',m[1]);if(m&&CLUBS.indexOf(hk(m[1]))>=0)localStorage.setItem('lbx_club',m[1]);if(CLUBS.indexOf(hk(localStorage.getItem('lbx_club')||''))>=0){window.LBCLUB=true;return}if(CERCLE.indexOf(localStorage.getItem('lbx_cercle'))>=0)return}catch(e){}location.replace('/piercing-party/')})()</script><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><!-- Studio fermé au public : noindex tant que loubichka.com renvoie vers /piercing-party/. À retirer à l'ouverture. --><meta name="robots" content="noindex,follow"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="/lb-pixel.js?v=off1"></script>
 </head><body>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
@@ -723,6 +723,7 @@ body.fs.shid .sshow{display:flex;position:absolute;z-index:31;left:50%;bottom:ca
 #dch.big b::after{content:'';display:block;width:0;height:1px;margin:18px auto 0;background:var(--champ);transition:width 1.2s .5s}
 #dch.big.on b::after{width:90px}
 #dch.big p{font-size:17px;margin-top:16px}
+body.dnob #dch:not(.wel){display:none!important}
 body.demo #dquit{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;left:auto;right:12px;transform:none;padding:9px 14px;border-radius:18px}
 body.demo .sgrip,body.demo .sshow{pointer-events:none}
 body.demo .sheet{transition:transform .95s cubic-bezier(.45,0,.2,1),opacity .4s!important}
@@ -1223,11 +1224,11 @@ function buildId(){const w=$('#idw');if(!P.length){w.innerHTML=`<p class="empty"
 }
 /* MAISON15 : −15 % calculé sur le prix à l'unité (une paire = 2 × l'unité − 15 %), jamais plus cher que le prix sans code */
 function lineDue(id,n){const j=J[id],base=linePrice(id,n);if(j.po)n=2*Math.ceil(n/2);if(!OFF)return base;if(FTE)return j.cat==='piercing'?base:Math.min(base,Math.round(n*j.p*.8));return Math.min(base,Math.round(n*j.p*.85))}
-const CODE=()=>FTE?'FETES20':'MAISON15';
+const CODE=()=>window.LBCLUB&&FTE?'CLUB PRIVÉ':FTE?'FETES20':'MAISON15';
 const due=()=>groups().reduce((a,g)=>a+lineDue(g.id,g.n),0);
 function orderLink(){const lines=groups().map(g=>`• ${pname(g.id)} · ${t('mshort')[g.c]}${g.n>1?' × '+g.n:''} : ${fmt(g.pr)} DH`).join('\n');
   let txt=t('msgOrder')(earId(),lookName(),lines,fmt(due()),link());
-  if(OFF)txt+=FTE?`\n\nCode FETES20 (offres spéciales Noël sur les boucles d’oreilles)`:`\n\nCode MAISON15 (−15 %)`;
+  if(OFF)txt+=FTE?`\n\nCode ${CODE()} (offres spéciales Noël sur les boucles d’oreilles)`:`\n\nCode MAISON15 (−15 %)`;
 }
 function ui(){$('#cnt').textContent=cart.length||'';const gb=$('#gbar');gb.classList.toggle('off',!P.length);$('#gbs').textContent=!P.length?t('gbs0'):OFF?t('gbsOk'):t('gbs');$('#gbt').textContent=P.length?fmt(due())+' DH':'';$$('.hs').forEach(b=>{const s=SPOTS.find(x=>x.k===b.dataset.k);b.classList.toggle('used',occupied(s));b.classList.toggle('on',b.dataset.k===target);b.classList.toggle('have',HAVE.has(b.dataset.k));b.classList.toggle('new',HSET&&!HAVE.has(b.dataset.k)&&!document.body.classList.contains('holes'))});pill();if(mode==='id')buildId();$('#swh span').textContent=t('swipe')}
 
@@ -1320,7 +1321,7 @@ function demoVideo(){try{window.SND&&SND.duck(true)}catch(_){}const v=$('#dmv'),
 function closeDemo(){const v=$('#dmv'),vd=$('#dmvid');try{vd.pause()}catch(_){}try{window.SND&&SND.duck(false)}catch(_){}v.classList.remove('on');v.setAttribute('aria-hidden','true')}
 async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}demoOn=true;demoStop=false;window.__demo=true;const en=E();try{window.SND&&SND.demo()}catch(_){}
   const B=document.body,keep=P.map(p=>[p.id,p.x,p.y,p.s,p.r,p.c]),keepSide=side,keepMetal=metal;
-  B.classList.add('fs','demo','shid');requestAnimationFrame(()=>{frame();render()});
+  B.classList.toggle('dnob',!en);if(keep.length)try{saveLook()}catch(_){}B.classList.add('fs','demo','shid');requestAnimationFrame(()=>{frame();render()});
   let fg=$('#dfg');if(!fg){fg=document.createElement('div');fg.id='dfg';B.appendChild(fg)}
   let ch=$('#dch');if(!ch){ch=document.createElement('div');ch.id='dch';ch.innerHTML='<div class="bx"><i></i><b></b><p></p></div>';B.appendChild(ch)}
   const wait=ms0=>new Promise(r=>{const ms=ms0*.3,t0=Date.now();const tk=()=>{if(demoStop||Date.now()-t0>=ms)r();else setTimeout(tk,40)};tk()});
@@ -1361,14 +1362,14 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
    ['02','Droite ou gauche','Vous composez votre oreille droite… ou votre oreille gauche.'],
    ['03','Boucles ou piercings','Ici, les boucles d’oreilles… et là, les piercings.'],
    ['04','Votre bijou','Touchez un bijou… et hop, il se pose sur votre oreille.'],
-   ['05','Votre or','Le même bijou existe en or jaune, en or blanc… ou en or rose. À vous de choisir.'],
+   ['05','Votre or','Le même bijou existe en or rose, en or blanc… ou en or jaune. À vous de choisir.'],
    ['06','La taille','Avec le moins et le plus, vous l’ajustez à la taille de votre oreille.'],
-   ['07','L’angle','Et avec cette petite molette, vous le faites pivoter comme vous voulez.'],
-   ['08','Vos piercings','Les piercings, vous les placez là où vous en rêvez : sur le lobe, sur le flat, sur le tragus…'],
-   ['09','Compose pour moi','Vous ne savez pas comment composer votre oreille ? Touchez « Compose pour moi »… et on vous propose un look.'],
+   ['07','L’angle','Et avec cette petite molette, vous le faites pivoter quand vous voulez.'],
+   ['08','Vos piercings','Les piercings, vous les placez là où vous en rêvez : sur le lobe, le flat, le tragus… ou bien l’hélix.'],
+   ['09','Compose pour moi','Vous ne savez pas comment composer votre oreille ? Touchez « Compose pour moi »… et on vous propose un look de folie, by LOUBICHKA !','Vous ne savez pas comment composer votre oreille ?'],
    ['10','Votre Ear ID','Votre look est prêt ? Touchez « Terminé » : votre Ear ID apparaît avec votre total… et votre commande part directement sur WhatsApp.','Votre Ear ID, votre total, votre commande sur WhatsApp.'],
    ['11','Le menu','Et voici le menu : la collection… la démo, si vous voulez la revoir… la carte cadeau… et bien sûr la Piercing Party, où vous réservez votre rendez-vous à l’heure qui vous arrange.','La collection, la démo, la carte cadeau, la Piercing Party.'],
-   ['','À vous de jouer','Voilà, vous savez tout ! À vous de jouer… composez votre oreille !']];
+   ['','À vous de jouer','Voilà, vous savez tout ! À vous de jouer… composez votre oreille ! À très vite !','Composez votre oreille. À très vite !']];
   const sleep=ms0=>new Promise(r=>{const ms=ms0*.65,t0=Date.now();const tk=()=>{if(demoStop||Date.now()-t0>=ms)r();else setTimeout(tk,40)};tk()});
   const nar=async(k,act,o)=>{o=o||{};const [num,title,line]=L[k];if(demoStop)return;
     ch.classList.remove('on');await sleep(220);ch.classList.toggle('big',!!o.big);ch.classList.remove('wel');ch.classList.toggle('bot',!!o.bot);ch.classList.toggle('mid',!!o.mid);ch.classList.toggle('low',!!o.low);
@@ -1376,7 +1377,8 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
     window.__nT0=Date.now();window.__nLine=line;window.__voAu=null;const v=window.VO&&VO.say(line);const hold=sleep(v?Math.max(500,line.length*20):1100+line.length*55);
     const a=act?Promise.resolve().then(act).catch(()=>{}):null;
     await Promise.all([v||null,hold,a]);if(demoStop)return;await sleep(o.after||260);if(!o.stay){ch.classList.remove('on');await sleep(260)}};
-  const atW=async w=>{const ln=window.__nLine||'',i=ln.indexOf(w);if(i<0)return;const f=i/ln.length,au=window.__voAu;if(au&&!au.paused&&au.duration>0){while(!demoStop&&!au.paused&&au.currentTime<f*au.duration)await new Promise(r=>setTimeout(r,40));return}const ms=i*1000/13.5-(Date.now()-(window.__nT0||0));if(ms>0)await new Promise(r=>setTimeout(r,ms))};
+  const cue=async(w,ms)=>{const q=window.__voCue;if(q&&q[w]!=null)await atW(w);else await sleep(ms)};
+  const atW=async w=>{const q=window.__voCue,qa=window.__voAu;if(q&&q[w]!=null&&qa){while(!demoStop&&!qa.paused&&qa.currentTime<q[w])await new Promise(r=>setTimeout(r,40));return}const ln=window.__nLine||'',i=ln.indexOf(w);if(i<0)return;const f=i/ln.length,au=window.__voAu;if(au&&!au.paused&&au.duration>0){while(!demoStop&&!au.paused&&au.currentTime<f*au.duration)await new Promise(r=>setTimeout(r,40));return}const ms=i*1000/13.5-(Date.now()-(window.__nT0||0));if(ms>0)await new Promise(r=>setTimeout(r,ms))};
   const hl=async(el,ms)=>{if(!el||demoStop)return;el.classList.add('dhl');await goEl(el);await sleep(ms||900);el.classList.remove('dhl')};
   const put=async(id,x,y,sc,r)=>{POS._=[id,x,y,sc,r];return lay('_')};
   const pb=a=>$(`#pill [data-a="${a}"]`);
@@ -1388,7 +1390,7 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
       await atW('clin');await new Promise(r=>setTimeout(r,1100));{const sw2=$('.sshow');if(sw2){await goEl(sw2);await tap(sw2,false)}}B.classList.remove('shid');await sleep(300)},{flash:2400})},
    /* 2 · oreille droite ou gauche : le bouton touché s'allume en blanc (sans changer l'image) */
    async()=>{B.classList.add('sideshow');const r=$('#side [data-s="R"]'),l=$('#side [data-s="L"]'),lit=x=>{[r,l].forEach(y=>y&&y.setAttribute('aria-pressed',y===x))};
-      await nar(2,async()=>{if(r){await goEl(r);await tap(r,false);lit(r)}await sleep(1100);if(l){await goEl(l);await tap(l,false);lit(l)}await sleep(1100);lit(r)},{low:true});B.classList.remove('sideshow')},
+      await nar(2,async()=>{if(r){await goEl(r);await tap(r,false);lit(r)}await cue('gauche',1100);if(l){await goEl(l);await tap(l,false);lit(l)}await sleep(1100);lit(r)},{low:true});B.classList.remove('sideshow')},
    /* 3 · boucles ou piercings : l'onglet touché s'allume en blanc, en même temps que les mots */
    async()=>{const tb=$('#ctabs [data-g="b"]'),tp=$('#ctabs [data-g="p"]'),lit=x=>{[tb,tp].forEach(y=>y&&y.setAttribute('aria-pressed',y===x))};
       await nar(3,async()=>{if(tb){await goEl(tb);await tap(tb,false);setTab('b');lit(tb)}await atW('piercings');if(tp){await goEl(tp);await tap(tp,false);setTab('p');lit(tp)}await sleep(1400);setTab('b');lit(tb)})},
@@ -1396,7 +1398,7 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
    async()=>{B.classList.add('dfit');window.__m0=metal;metal='jaune';await nar(4,async()=>{await tabTo('b');const p=await put('izza',38,63.6,.7,0);await put('mizza',45.6,61.8,.72,0);if(p){sel=p.u;render();try{pill()}catch(_){}}},{flash:1900})},
    /* 4 · le même bijou change d'or */
    async()=>{await nar(5,async()=>{const P0=P.find(q=>q.id==='izza')||P[P.length-1];if(P0){sel=P0.u;render();try{pill()}catch(_){}}await sleep(200);
-      const both=c=>{P.forEach(q=>{if(q.id==='izza'||q.id==='mizza')q.c=c});render();try{pill()}catch(_){}};const W={blanc:'or blanc',rose:'or rose',jaune:'choisir'};for(const c of ['blanc','rose','jaune']){await atW(W[c]);const b=$(`#pill [data-c="${c}"]`);if(b){await goEl(b);await tap(b)}both(c);await sleep(1200)}},{flash:1900})},
+      const both=c=>{P.forEach(q=>{if(q.id==='izza'||q.id==='mizza')q.c=c});render();try{pill()}catch(_){}};const W={blanc:'or blanc',rose:en?'choice':'or rose',jaune:en?'yellow':'or jaune'};for(const c of (en?['blanc','rose','jaune']:['rose','blanc','jaune'])){await atW(W[c]);const b=$(`#pill [data-c="${c}"]`);if(b){await goEl(b);await tap(b)}both(c);if(!window.__voCue||c==='jaune')await sleep(1200)}},{flash:1900})},
    /* 5 · la taille */
    async()=>{await nar(6,async()=>{{const P0=P.find(q=>q.id==='izza');if(P0&&sel!==P0.u){sel=P0.u;render();try{pill()}catch(_){}}}for(const a of ['m','m','p','p']){const b=pb(a);if(b){await goEl(b);await tap(b)}await sleep(260)}},{flash:1900})},
    /* 6 · l'angle */
@@ -1404,22 +1406,22 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
    /* 8 · les piercings, le combo validé : deux mini points, l'Étoile, la Couronne sur le flat avec son point, le tragus */
    async()=>{await nar(8,async()=>{await tabTo('p');await put('mn',50.9,57.4,1,0);await put('mn',54.8,61.4,1,0);const st=await put('tri3',63,53.5,.95,0);if(st)await turn(st,45);await sleep(200);await put('cr',64.85,22.72,.78,20);await put('mn',62.2,28.6,1,0);await put('fl',30.2,44.4,.55,0);sel=null;render();try{pill()}catch(_){}},{flash:2200});B.classList.remove('dfit');requestAnimationFrame(()=>{frame();render()})},
    /* 9 · Compose pour moi */
-   async()=>{B.classList.add('cpmshow');await nar(9,async()=>{const c=$('#cpm');if(c){await goEl(c);await hl(c,1500);await tap(c,false)}await sleep(300)});B.classList.remove('cpmshow')},
+   async()=>{B.classList.add('cpmshow');await nar(9,async()=>{const c=$('#cpm'),say2=t=>{if(!en&&!demoStop)ch.querySelector('p').textContent=t};await cue('Touchez',0);say2('Touchez « Compose pour moi »…');if(c){await goEl(c);await hl(c,900);await tap(c,false)}await cue('propose',900);say2('et on vous propose un look de folie, by LOUBICHKA !');await sleep(300)});B.classList.remove('cpmshow')},
    /* 10 · un look prêt, puis Ear ID, total et commande WhatsApp */
-   async()=>{await nar(10,async()=>{{const x=$('.sgrip button');if(x){await goEl(x);await tap(x)}}await sleep(600);await goEl($('.sshow'));await tap($('.sshow'));await sleep(300);await drag('bottom');const dn=$('.sdone');if(dn){await goEl(dn);await tap(dn,false)}fg.classList.remove('on');try{openId()}catch(_){}await sleep(2600)});{const v=$('#idv');if(v){v.classList.remove('on');v.setAttribute('aria-hidden','true')}}await sleep(250)},
+   async()=>{await nar(10,async()=>{{const x=$('.sgrip button');if(x){await goEl(x);await tap(x)}}await sleep(600);await goEl($('.sshow'));await tap($('.sshow'));await sleep(300);await drag('bottom');await cue('Terminé',0);const dn=$('.sdone');if(dn){await goEl(dn);await tap(dn,false)}fg.classList.remove('on');try{openId()}catch(_){}await sleep(2600)});{const v=$('#idv');if(v){v.classList.remove('on');v.setAttribute('aria-hidden','true')}}await sleep(250)},
    /* 9 · le menu, tout doucement, jusqu'à la réservation de la Piercing Party */
    async()=>{await nar(11,async()=>{const sb=$('#stb');await goEl(sb);await tap(sb,false);try{openStudio()}catch(_){}await sleep(700);
-      await hl($('#stw [data-a="coll"]'),1500);await hl($('#stw [data-a="demo"]'),1300);await hl($('#stw [data-a="gift"]'),1300);await hl($('#stw [data-a="pp"]'),1100);
-      try{closeStudio()}catch(_){}fg.classList.remove('on');try{openParty()}catch(_){}await sleep(900);
+      for(const [w,k,m] of [['collection','coll',1500],['démo','demo',1300],['carte','gift',1300],['Piercing','pp',1100]]){await cue(w,0);await hl($(`#stw [data-a="${k}"]`),window.__voCue?700:m)}
+      try{closeStudio()}catch(_){}fg.classList.remove('on');await cue('réservez',0);try{openParty()}catch(_){}await sleep(900);
       const mp=$('#mnu .mp'),dy=$('#ppdy')||$('#ppsl');try{if(mp&&dy)mp.scrollTo({top:Math.max(0,dy.offsetTop-90),behavior:'smooth'})}catch(_){}await sleep(1100);
       const d=$('#ppdy button:nth-child(2)');if(d){await goEl(d);await tap(d)}const sl=$('#ppsl button:not([disabled]):nth-child(5)')||$('#ppsl button:not([disabled])');if(sl){await goEl(sl);await tap(sl)}await sleep(1200);
       fg.classList.remove('on');try{closeAll()}catch(_){}await sleep(300)})},
-   async()=>{fg.classList.remove('on');try{closeStudio()}catch(_){}if(window.__m0)metal=window.__m0;await nar(12,null,{big:true,after:900})}];
+   async()=>{fg.classList.remove('on');try{closeStudio()}catch(_){}if(window.__m0)metal=window.__m0;P=[];sel=null;render();requestAnimationFrame(()=>{frame();render()});await nar(12,null,{after:900})}];
   for(const st of steps){if(demoStop)break;await st()}
   fg.classList.remove('on');ch.classList.remove('on');await new Promise(r=>setTimeout(r,500));ch.classList.remove('big','bot','wel','mid');B.classList.remove('demo','dzoom','shid');try{window.__bar.set(0)}catch(_){}await new Promise(r=>setTimeout(r,450));
   metal=keepMetal;ctab='b';buildMetals();buildProds();try{setTab('b')}catch(_){}
-  if(keep.length)putItems(keep,keepSide);else{P=[];sel=null;render()}
-  window.__demo=false;demoOn=false;window.__demoFS=false;try{const m=$('#dmus');if(m&&!/fond/.test(m.src)){const t0=m.currentTime||0,was=!m.paused;m.src='a/music-house-fond.mp3';m.load();const go=()=>{try{m.currentTime=t0}catch(_){}if(was){const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{})}};if(m.readyState>=1)go();else m.addEventListener('loadedmetadata',go,{once:true})}}catch(_){}requestAnimationFrame(()=>{frame();render()});toast(en?'Your turn':'À toi de composer')}
+  if(keep.length&&demoStop)putItems(keep,keepSide);else{P=[];sel=null;render()}
+  B.classList.remove('dnob');window.__demo=false;demoOn=false;window.__demoFS=false;try{const m=$('#dmus');if(m&&!/fond/.test(m.src)){const t0=m.currentTime||0,was=!m.paused;m.src='a/music-house-fond.mp3';m.load();const go=()=>{try{m.currentTime=t0}catch(_){}if(was){const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{})}};if(m.readyState>=1)go();else m.addEventListener('loadedmetadata',go,{once:true})}}catch(_){}requestAnimationFrame(()=>{frame();render()});try{window.SND&&SND.under(false)}catch(_){}if(en)toast('Your turn')}
 let stT=0;const stOpen=e=>{e.stopPropagation();if(e.type==='touchend'){e.preventDefault();stT=Date.now()}else if(Date.now()-stT<600)return;openStudio()};$('#stb').addEventListener('click',stOpen);$('#stb').addEventListener('touchend',stOpen,{passive:false});
 {const lb=$('#stlab');let shown=false;const hint=()=>{if(shown)return;shown=true;lb.classList.add('on');setTimeout(()=>lb.classList.remove('on'),3200)};const iv=setInterval(()=>{if(!document.body.classList.contains('pre')){clearInterval(iv);setTimeout(hint,1600)}},400)}
 setTimeout(()=>{const wb=$('#wab');const upd=()=>{wb.href=waLink(HELPMSG('studio'));wb.querySelector('span').textContent=E()?'Help':'Aide'};upd();setInterval(upd,1500)},0);
@@ -1437,7 +1439,7 @@ $('#cvx').onclick=closeCatalog;$('#stx').onclick=closeStudio;$('#dmx').onclick=c
 
 /* ---------------- modes & langue ---------------- */
 function setMode(m){if(m==='id'){openId();return}mode='mk';document.body.classList.add('mk');document.body.classList.remove('lk');buildZones();buildProds();ui()}
-function openId(){if(!P.length)return;buildId();const v=$('#idv');v.classList.add('on');v.setAttribute('aria-hidden','false')}
+function openId(){if(!P.length)return;try{window.__guide&&window.LBG&&LBG.stop(true)}catch(_){}clubGift();buildId();const v=$('#idv');v.classList.add('on');v.setAttribute('aria-hidden','false')}
 function closeId(){const v=$('#idv');v.classList.remove('on');v.setAttribute('aria-hidden','true')}
 $('#ix').onclick=closeId;$('#ibk').onclick=closeId;$('#gbar').onclick=()=>{if(typeof LEADS_URL!=='undefined'&&LEADS_URL&&P.length&&!OFF&&!offSeen){window.__offThen=openId;maybeOffer(true,true)}else openId()};$('#bag').onclick=()=>openCart();$('#iorder').onclick=()=>{addToCart();closeAll();openCart()};$('#corder').onclick=()=>{addToCart();closeAll();openCart()};$('#cwa').onclick=()=>{try{addToCart();$('#cwa').href=cartMsg()}catch(_){}};
 $('#fsb').onclick=()=>{document.body.classList.toggle('fs');requestAnimationFrame(()=>{frame();render()})};
@@ -1486,7 +1488,10 @@ const itTotal=it=>groupItems(it).reduce((a,g)=>a+g.pr,0);
 const cartTotal=()=>cart.reduce((a,l)=>a+itTotal(l.it),0);
 const cartDue=()=>cart.reduce((a,l)=>a+groupItems(l.it).reduce((b,g)=>b+lineDue(g.id,g.n),0),0);
 function addToCart(){if(!P.length)return;try{window.lbTrack&&lbTrack('AddToCart',{content_ids:P.map(p=>p.id),content_type:'product',currency:'MAD'})}catch(_){}const code=lookCode();if(!cart.some(l=>l.code===code)){cart.push({code,n:lookName(),id:earId(),side,it:itemsOf()});saveCart()}ui();toast(t('added'))}
-function offerForm(id){return OFF?`<div class="off ok"><p>${t('offOk')()}</p></div>`:`<button type="button" class="offl" id="${id}">${t('offB')}</button>`}
+function offerForm(id){if(window.LBCLUB&&!FTE)return'';if(CLUB())return`<div class="off ok"><p>${E()?'Your private courtesy is applied to your earrings, until 31 December.':'Ton attention privée est appliquée sur tes boucles d’oreilles, jusqu’au 31 décembre.'}</p></div>`;return OFF?`<div class="off ok"><p>${t('offOk')()}</p></div>`:`<button type="button" class="offl" id="${id}">${t('offB')}</button>`}
+/* Club privé : l'attention apparaît d'elle-même à la fin (Ear ID, panier), jusqu'au 1er janvier inclus, jamais gardée après */
+const CLUB=()=>!!window.LBCLUB&&FTE;
+function clubGift(){if(CLUB()&&!OFF){OFF={code:'CLUB'};buzz();ui()}}
 function grant(){if(!OFF){OFF={code:'MAISON15'};try{localStorage.setItem('lbx_offer',JSON.stringify(OFF))}catch(_){}buzz()}ui()}
 /* Attention MAISON15 : la cliente laisse son prénom et son téléphone (e-mail facultatif) avant de recevoir le code.
    LEADS_URL : adresse du tableau Google Sheets (Apps Script) qui reçoit les coordonnées. Vide : elles restent sur le
@@ -1509,12 +1514,12 @@ function activate(done,fin){if(OFF){ui();done&&done();return}leadForm(done,fin)}
 function bindOffer(id,done){const b=$('#'+id);if(!b)return;b.onclick=()=>activate(()=>{done&&done()})}
 function cartMsg(){const blocks=cart.map((l,k)=>`${t('look')} ${k+1} · Ear ID ${l.id} « ${l.n} » (${l.side==='L'?t('earL'):t('earR')})\n`+groupItems(l.it).map(g=>`• ${pname(g.id)} · ${t('mshort')[g.c]}${g.n>1?' × '+g.n:''} : ${fmt(g.pr)} DH`).join('\n')+`\n${BASE}#L${l.code}`).join('\n\n');
   let s=`${t('hello')}\n\n${blocks}\n\n${t('total')} : ${fmt(cartTotal())} DH`+(OFF&&cartDue()<cartTotal()?`\n${E()?'With the '+CODE()+' courtesy':'Avec l’attention '+CODE()} : ${fmt(cartDue())} DH`:'');
-  if(OFF)s+=FTE?`\nCode FETES20 (${E()?'Christmas specials on earrings':'offres spéciales Noël sur les boucles d’oreilles'})`:`\nCode MAISON15 (${E()?'15% off the unit price':'−15 % sur le prix à l’unité'})`;
+  if(OFF)s+=FTE?`\nCode ${CODE()} (${E()?'Christmas specials on earrings':'offres spéciales Noël sur les boucles d’oreilles'})`:`\nCode MAISON15 (${E()?'15% off the unit price':'−15 % sur le prix à l’unité'})`;
   if(GIFT)s+=`\n\n${E()?'This is a gift · black case and holiday gift wrap please':'C’est pour offrir · écrin noir et papier cadeau des Fêtes, s’il vous plaît'}`;
   if(HSET){const nw=newHoles(cart.flatMap(l=>l.it.map(o=>({id:o[0],x:o[1],y:o[2]}))));s+=`\n\n${t('hHave')} : ${HAVE.size?[...HAVE].map(k=>t('spots')[k]).join(', '):t('hNone')}`+(nw.length?`\n${t('hWant')} : ${nw.map(k=>t('spots')[k]).join(', ')}`:'')}
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(s+`\n\n${fillNote(t('payNote'))}`)}
-const fillNote=x=>LEAD?x.replace(/(Nom et prénom : |Full name: )/,'$1'+LEAD.n).replace(/(Téléphone : |Phone: )$/,'$1'+LEAD.p):x;
-function openCart(){const v=$('#crt');const w=$('#crw');
+const fillNote=x=>x;
+function openCart(){try{window.__guide&&window.LBG&&LBG.stop(true)}catch(_){}if(cart.length)clubGift();const v=$('#crt');const w=$('#crw');
   if(!cart.length){w.innerHTML=`<p class="empty">${t('cartEmpty')}</p>`;$('#cpay').hidden=true}
   else{$('#cpay').hidden=false;$('#cpay').href=cartMsg();
     w.innerHTML=cart.map((l,k)=>`<div class="lk"><div class="lkh"><span class="cap">${t('look')} ${k+1} · ${l.id}</span><button type="button" class="lkx" data-k="${k}" aria-label="${t('del')}">×</button></div><b>${l.n}</b><div class="lth">${groupItems(l.it).map(g=>`<img src="${srcOf(g.id,g.c,'th')}" alt="">`).join('')}</div><div class="lkp"><span>${groupItems(l.it).map(g=>pname(g.id)+(g.n>1?' ×'+g.n:'')).join(' · ')}</span><em>${fmt(itTotal(l.it))} DH</em></div><button type="button" class="txtb lke" data-k="${k}">${t('edit')}</button></div>`).join('')+
@@ -1530,7 +1535,7 @@ $('#crx').onclick=closeAll;$('#crb').onclick=closeAll;
 
 /* ---------------- offre de bienvenue (une fois, après la première pièce) ---------------- */
 let holesAsked=false;let offSeen=false;try{offSeen=!!sessionStorage.getItem('lbx_offseen')}catch(_){}
-function maybeOffer(force,fast){if(window.__demo||window.__guide||OFF||offSeen||(!force&&P.length<1)||document.body.classList.contains('myear-tips'))return;offSeen=true;try{sessionStorage.setItem('lbx_offseen','1')}catch(_){}
+function maybeOffer(force,fast){if(window.LBCLUB||window.__demo||window.__guide||OFF||offSeen||(!force&&P.length<1)||document.body.classList.contains('myear-tips'))return;offSeen=true;try{sessionStorage.setItem('lbx_offseen','1')}catch(_){}
   setTimeout(()=>{if(window.__demo||document.querySelector('.drw.on,#mnu.on,#idv.on,#cardv.on,#catv.on')){offSeen=false;return}const v=$('#offv');$('#ofw').innerHTML=`<div class="wel"><figure class="wph"><img src="a/popup-look.jpg" alt="Composition Loubichka"><button type="button" class="wx" id="ofl" aria-label="×">×</button></figure><p class="wlg">LOUBICHKA<sup class="r">®</sup></p><p class="wsig">The Art of Ear Styling</p><p class="wt">${t('wT')}</p><p class="wa">${t('wA')}</p><p class="wd">${t('wD')}</p><button type="button" class="wbtn" id="ofk">${E()?'Receive my courtesy':'Recevoir mon attention'}</button></div>`;
     
     const then=()=>{const f=window.__offThen;window.__offThen=null;if(f)setTimeout(f,450)};
@@ -1653,23 +1658,23 @@ $('#home').addEventListener('click',()=>window.goHome());
 $('#icont').addEventListener('click',()=>closeAll());$('#ccont').addEventListener('click',()=>closeAll());
 try{if(sessionStorage.getItem('lbx_home')){sessionStorage.removeItem('lbx_home');const cur=JSON.parse(sessionStorage.getItem('lbx_cur')||'null');$('#enter').addEventListener('click',()=>{if(cur){const a=fromCode(cur.c);if(a){metal=cur.m||metal;buildMetals();buildProds();setTimeout(()=>putItems(a,cur.s),1900)}}},{once:true});window.__home=true}}catch(_){}
 /* musique : démarre à l'entrée, accompagne la démo ; la cliente la baisse ou l'éteint (choix mémorisé) */
-window.SND=(()=>{const mu=$('#dmus');const G={on:.85,low:.35,off:0};let lvl='off',ctx=null,g=null,started=false,ducked=false;
+window.SND=(()=>{const mu=$('#dmus');const G={on:.85,low:.35,off:0},LV=()=>window.__demo?(lvl==='low'?.15:.3):G[lvl];let lvl='off',ctx=null,g=null,started=false,ducked=false;
   try{const v=localStorage.getItem('lbx_snd');if(v in G)lvl=v}catch(_){}
   const graph=()=>{if(ctx)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();const src=ctx.createMediaElementSource(mu);g=ctx.createGain();g.gain.value=0;src.connect(g);g.connect(ctx.destination)}catch(_){ctx=null;g=null}};
   const gain=(v,ms)=>{if(g&&ctx){const t=ctx.currentTime;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(v,t+ms/1000)}catch(_){g.gain.value=v}}else{try{mu.volume=v}catch(_){}}};
   const arm=()=>{const f=()=>{removeEventListener('pointerdown',f,true);if(!started&&lvl!=='off'&&!ducked)play()};addEventListener('pointerdown',f,true)};
   function play(){if(lvl==='off'||ducked)return;graph();try{if(ctx&&ctx.state==='suspended')ctx.resume()}catch(_){}mu.preload='auto';if(!g)try{mu.volume=0}catch(_){}
-    let pr;try{pr=mu.play()}catch(_){}started=true;if(pr&&pr.catch)pr.catch(()=>{started=false;arm()});gain(G[lvl],3200);ui()}
+    let pr;try{pr=mu.play()}catch(_){}started=true;if(pr&&pr.catch)pr.catch(()=>{started=false;arm()});gain(LV(),3200);ui()}
   function set(l,quiet){lvl=l;try{localStorage.setItem('lbx_snd',l)}catch(_){}
-    if(l==='off'){gain(0,500);setTimeout(()=>{if(lvl==='off')try{mu.pause()}catch(_){}},560)}else if(mu.paused)play();else gain(G[l],500);ui();
+    if(l==='off'){gain(0,500);setTimeout(()=>{if(lvl==='off')try{mu.pause()}catch(_){}},560)}else if(mu.paused)play();else gain(LV(),500);ui();
     if(!quiet)try{toast(E()?(l==='on'?'Music on':l==='low'?'Music softly':'Music off'):(l==='on'?'Musique':l==='low'?'Musique douce':'Musique coupée'))}catch(_){}}
   function ui(){const b=$('#sndb');if(!b)return;b.dataset.l=lvl;b.setAttribute('aria-label',E()?'Music':'Musique')}
   function duck(on){ducked=on;if(on){gain(0,350);setTimeout(()=>{if(ducked)try{mu.pause()}catch(_){}},400)}else if(lvl!=='off')play()}
-  function demo(){try{if(/fond/.test(mu.src)){mu.src='a/music-demo-maison.mp3';mu.load()}}catch(_){}if(lvl==='off')set('on',true);else if(mu.paused)play();else{const pr=mu.play();if(pr&&pr.catch)pr.catch(()=>{})}}
+  function demo(){try{if(!/piano/.test(mu.src)){mu.src='a/music-demo-piano.mp3';mu.load()}}catch(_){}if(lvl==='off')set('on',true);else play()}/* démo : piano très doux, au même niveau du début à la fin, sous la voix */
   $('#sndb').addEventListener('click',e=>{e.stopPropagation();set(lvl==='on'?'low':lvl==='low'?'off':'on')});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){try{mu.pause()}catch(_){}}else if(started&&lvl!=='off'&&!ducked){try{const pr=mu.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(_){}}});
   $('#enter').addEventListener('click',play);ui();
-  function under(on){if(lvl==='off'||!started)return;gain(on?Math.min(.12,G[lvl]):G[lvl],on?400:900)}
+  function under(on){if(lvl==='off'||!started||window.__demo)return;gain(on?Math.min(.12,G[lvl]):G[lvl],on?400:900)}
   return{play,set,duck,demo,under,get level(){return lvl}}})();
 /* voix de l'iPhone pour essai : ?voix=iphone l'active, ?voix=loubna revient à la voix enregistrée */
 try{const q=location.search;if(/[?&]voix=iphone/.test(q))localStorage.setItem('lbx_tts','1');if(/[?&]voix=loubna/.test(q))localStorage.removeItem('lbx_tts')}catch(_){}
@@ -1688,13 +1693,13 @@ window.VOT=(()=>{const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUt
   return{say,stop}})();
 window.VO=(()=>{window.__voAu=null;/* voix off enregistrée par Loubna (fichiers a/vo/), plus aucune voix de synthèse.
   VOF : début de la phrase française -> fichier audio. Une phrase sans fichier reste muette (le sous-titre s'affiche). */
-  const VOF={};
+  const VOF={'Bonjour, et':['a/vo/loubna3-01.mp3',{}],'Voici la barre':['a/vo/loubna3-02.mp3',{"monter":3.72,"descendre":4.67,"masquer":5.77,"clin":6.87}],'Vous composez votre oreille droite':['a/vo/loubna3-03.mp3',{"droite":1.23,"gauche":2.73}],'Ici, les boucles':['a/vo/loubna3-04.mp3',{"boucles":0.68,"piercings":2.38}],'Touchez un bijou':['a/vo/loubna3-05.mp3',{}],'Le même bijou':['a/vo/loubna3-06.mp3',{"or rose":1.5,"or blanc":2.4,"or jaune":3.4,"choisir":4.8}],'Avec le moins':['a/vo/loubna3-07.mp3',{}],'Et avec cette petite':['a/vo/loubna3-08.mp3',{}],'Les piercings, vous':['a/vo/loubna3-09.mp3',{}],'Vous ne savez pas':['a/vo/loubna3-10.mp3',{"Touchez":2.42,"propose":4.72}],'Votre look est':['a/vo/loubna3-11.mp3',{"Touchez":2.75,"Terminé":3.35,"apparaît":5.95}],'Et voici le menu':['a/vo/loubna3-12.mp3',{"menu":0.88,"collection":1.78,"démo":3.08,"carte":5.98,"Piercing":8.08,"réservez":10.08}],'Voilà, vous':['a/vo/loubna3-13.mp3',{}]};
   const au=new Audio();au.preload='auto';au.setAttribute('playsinline','');
   let ok=false;const unlock=()=>{if(ok)return;ok=true;['touchend','click','pointerup'].forEach(ev=>removeEventListener(ev,unlock,true));try{au.muted=true;au.src='a/vo/silence.mp3';const pr=au.play();if(pr&&pr.then)pr.then(()=>{au.pause();au.muted=false}).catch(()=>{au.muted=false})}catch(_){}};
   ['touchend','click','pointerup'].forEach(ev=>addEventListener(ev,unlock,true));
   function stop(){try{window.VOT&&VOT.stop()}catch(_){}try{au.pause()}catch(_){}try{window.SND&&SND.under(false)}catch(_){}}
-  function say(t){try{if(localStorage.getItem('lbx_tts')==='1')return window.VOT.say(t)}catch(_){}try{if(!t||!window.__demo||E()||(window.SND&&SND.level==='off'))return null;const k=Object.keys(VOF).find(x=>t.startsWith(x));if(!k){try{return window.VOT?VOT.say(t):null}catch(_){return null}}
-    stop();window.__voAu=au;au.muted=false;au.src=VOF[k];au.currentTime=0;try{window.SND&&SND.under(true)}catch(_){}
+  function say(t){window.__voCue=null;try{if(!t||!window.__demo||E()||(window.SND&&SND.level==='off'))return null;const k=Object.keys(VOF).find(x=>t.startsWith(x));if(!k){try{return window.VOT?VOT.say(t):null}catch(_){return null}}
+    stop();window.__voAu=au;au.muted=false;au.src=VOF[k][0];window.__voCue=VOF[k][1];try{au.currentTime=0}catch(_){}try{window.SND&&SND.under(true)}catch(_){}
     return new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;try{window.SND&&SND.under(false)}catch(_){}r()}};au.onended=f;au.onerror=f;setTimeout(f,40000);const pr=au.play();if(pr&&pr.catch)pr.catch(f)})}catch(_){return null}}
   return{say,stop,map:VOF}})();
 ['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
@@ -1859,7 +1864,7 @@ body.ent #stage{filter:blur(22px) brightness(.5)}
 <script>(function(){var e=document.getElementById('enter');if(!e)return;e.addEventListener('click',function(){if(document.body.classList.contains('ent-done'))return;document.body.classList.add('ent','ent-done');setTimeout(function(){document.body.classList.remove('ent')},1900)})})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap">
 <style id="accueil-noel">
-/* Entrée des Fêtes (17 déc 2026) : active jusqu'au 31 décembre 2026, puis l'accueil validé (photo) revient tout seul. Prévisualiser : ?noel=1 · couper : ?noel=0 */
+/* Entrée des Fêtes (17 déc 2026) : active jusqu'au 1er janvier inclus 2026, puis l'accueil validé (photo) revient tout seul. Prévisualiser : ?noel=1 · couper : ?noel=0 */
 #intro.noel{background:#0A0A0A!important}
 #intro.noel #pp{background:radial-gradient(ellipse 120% 55% at 50% 62%,#2b2927 0%,#141312 55%,#0A0A0A 100%)!important}
 #intro.noel #pp::before{content:"";position:absolute;left:4%;right:4%;top:calc(30vh + env(safe-area-inset-top,0px));bottom:calc(236px + env(safe-area-inset-bottom,0px));background:url(a/accueil-noel-decor.png?v=6) 50% 72%/contain no-repeat;z-index:1}
@@ -1909,7 +1914,7 @@ body.noel #ppsl button[aria-pressed="true"]{background:#F7F6F3!important;color:#
 body.noel #ppsl button:disabled{background:#111!important;border:1px dashed rgba(255,255,255,.22)!important;color:rgba(255,255,255,.5)!important;box-shadow:none!important}
 #catv .ntr{padding-top:30px}
 </style>
-<script>(function(){try{var q=location.search,on=/[?&]noel=1/.test(q)||(!/[?&]noel=0/.test(q)&&Date.now()<Date.UTC(2027,0,1,0));if(!on)return;var i=document.getElementById('intro');if(!i)return;i.classList.add('noel');document.body.classList.add('noel');var m=document.createElement('div');m.id='noelmsg';m.setAttribute('aria-hidden','true');i.appendChild(m);var st=document.createElement('div');st.id='nstars';st.setAttribute('aria-hidden','true');[[8,9,1.2],[22,4,.8],[8,22,1],[63,6,.9],[81,11,1.3],[84,16,.8],[14,24,.9],[88,24,1],[30,30,.7],[71,31,.8],[52,3,.7],[5,36,.8],[95,38,.9],[45,35,.6],[60,40,.7]].forEach(function(a,n){var e=document.createElement('i');e.style.left=a[0]+'%';e.style.top=a[1]+'%';e.style.setProperty('--g',Math.round(10+a[2]*14)+'px');e.style.transform='scale('+a[2]+')';e.style.animationDelay=(n*0.37%3.4).toFixed(2)+'s';e.style.animationDuration=(2.6+(n%5)*0.5)+'s';st.appendChild(e)});i.insertBefore(st,m);var sn=document.createElement('div');sn.id='nsnow';sn.setAttribute('aria-hidden','true');for(var q=0;q<22;q++){var f=document.createElement('i'),z=1.5+((q*7)%5)*0.7;f.style.width=f.style.height=z+'px';f.style.left=((q*37)%100)+'%';f.style.opacity=(0.35+((q*13)%6)*0.1).toFixed(2);f.style.setProperty('--dx',(((q*17)%5)-2)*9+'px');f.style.animationDuration=(10+(q*3)%9)+'s';f.style.animationDelay=(-((q*1.7)%14)).toFixed(1)+'s';sn.appendChild(f)}i.insertBefore(sn,m);document.querySelectorAll('.isp,#catv,#cardv').forEach(function(p){var g=document.createElement('div');g.className='ngar';g.setAttribute('aria-hidden','true');p.insertBefore(g,p.firstChild);if(p.classList.contains('isp')||p.id==='catv'){var t=document.createElement('div');t.className='ntr';t.setAttribute('aria-hidden','true');t.innerHTML='<i></i><i class="g"></i><i class="b"></i><i class="g"></i><i></i>';g.after(t)}});(function(){var ml=document.getElementById('mnl');if(ml&&!document.getElementById('nmtr')){var t=document.createElement('div');t.className='ntr';t.id='nmtr';t.setAttribute('aria-hidden','true');t.style.padding='14px 0 6px';t.innerHTML='<i></i><i class="g"></i><i class="b"></i><i class="g"></i><i></i>';ml.parentNode.insertBefore(t,ml)}})();(function(){});function t(){var en=document.documentElement.lang==='en';m.innerHTML=en?'<b>GIFT YOURSELF<br>YOUR COMBO</b><i>for the Holidays</i>':'<b>OFFRE-TOI<br>TON COMBO</b><i>des Fêtes</i>'}t();new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}})();</script>
+<script>(function(){try{var q=location.search,on=/[?&]noel=1/.test(q)||(!/[?&]noel=0/.test(q)&&Date.now()<Date.UTC(2027,0,1));if(!on)return;var i=document.getElementById('intro');if(!i)return;i.classList.add('noel');document.body.classList.add('noel');var m=document.createElement('div');m.id='noelmsg';m.setAttribute('aria-hidden','true');i.appendChild(m);var st=document.createElement('div');st.id='nstars';st.setAttribute('aria-hidden','true');[[8,9,1.2],[22,4,.8],[8,22,1],[63,6,.9],[81,11,1.3],[84,16,.8],[14,24,.9],[88,24,1],[30,30,.7],[71,31,.8],[52,3,.7],[5,36,.8],[95,38,.9],[45,35,.6],[60,40,.7]].forEach(function(a,n){var e=document.createElement('i');e.style.left=a[0]+'%';e.style.top=a[1]+'%';e.style.setProperty('--g',Math.round(10+a[2]*14)+'px');e.style.transform='scale('+a[2]+')';e.style.animationDelay=(n*0.37%3.4).toFixed(2)+'s';e.style.animationDuration=(2.6+(n%5)*0.5)+'s';st.appendChild(e)});i.insertBefore(st,m);var sn=document.createElement('div');sn.id='nsnow';sn.setAttribute('aria-hidden','true');for(var q=0;q<22;q++){var f=document.createElement('i'),z=1.5+((q*7)%5)*0.7;f.style.width=f.style.height=z+'px';f.style.left=((q*37)%100)+'%';f.style.opacity=(0.35+((q*13)%6)*0.1).toFixed(2);f.style.setProperty('--dx',(((q*17)%5)-2)*9+'px');f.style.animationDuration=(10+(q*3)%9)+'s';f.style.animationDelay=(-((q*1.7)%14)).toFixed(1)+'s';sn.appendChild(f)}i.insertBefore(sn,m);document.querySelectorAll('.isp,#catv,#cardv').forEach(function(p){var g=document.createElement('div');g.className='ngar';g.setAttribute('aria-hidden','true');p.insertBefore(g,p.firstChild);if(p.classList.contains('isp')||p.id==='catv'){var t=document.createElement('div');t.className='ntr';t.setAttribute('aria-hidden','true');t.innerHTML='<i></i><i class="g"></i><i class="b"></i><i class="g"></i><i></i>';g.after(t)}});(function(){var ml=document.getElementById('mnl');if(ml&&!document.getElementById('nmtr')){var t=document.createElement('div');t.className='ntr';t.id='nmtr';t.setAttribute('aria-hidden','true');t.style.padding='14px 0 6px';t.innerHTML='<i></i><i class="g"></i><i class="b"></i><i class="g"></i><i></i>';ml.parentNode.insertBefore(t,ml)}})();(function(){});function t(){var en=document.documentElement.lang==='en';m.innerHTML=en?'<b>GIFT YOURSELF<br>YOUR COMBO</b><i>for the Holidays</i>':'<b>OFFRE-TOI<br>TON COMBO</b><i>des Fêtes</i>'}t();new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}})();</script>
 <script>/* Fêtes : les bruns du studio passent en noir et gris (l'or des bijoux et l'ivoire restent) */
 (function(){if(!document.body.classList.contains('noel'))return;
 function g(r,G,b,a){if(r>140&&r>=G&&G>b&&r-b>45&&G>95&&!(r>200&&G<150)){var c=[247,246,243];return a==null?'rgb('+c+')':'rgba('+c+','+a+')'}if(Math.max(r,G,b)<125&&r>=b&&r-b>4){var v=Math.round((0.3*r+0.59*G+0.11*b)*0.45);return a==null?'rgb('+v+','+v+','+v+')':'rgba('+v+','+v+','+v+','+a+')'}return null}
