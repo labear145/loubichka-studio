@@ -1042,7 +1042,7 @@ const ready=(srcs,ms=900)=>Promise.race([Promise.all(srcs.map(dec)),new Promise(
 /* ---------------- état ---------------- */
 let OFF=null;try{OFF=JSON.parse(localStorage.getItem('lbx_offer')||'null')}catch(_){}
 let P=[],uid=0,sel=null,target=null,mode='lk',li=0,custom=false,metal='rose';
-window.__lb={get n(){return P.length},get sel(){return sel},selLast:function(){if(!P.length)return;sel=P[P.length-1].u;try{render()}catch(_){}try{pill()}catch(_){}},demo:function(){return demo()},offer:function(){return maybeOffer()},en:function(){return lang==='en'}};
+window.__lb={mini:{add:function(id){return addPiece(id)},last:function(){return P[P.length-1]},draw:function(p){place(p)},desel:function(){sel=null;render()},clear:function(){P=[];sel=null;target=null;render();buildZones();buildProds();ui()}},get n(){return P.length},get sel(){return sel},selLast:function(){if(!P.length)return;sel=P[P.length-1].u;try{render()}catch(_){}try{pill()}catch(_){}},demo:function(){return demo()},offer:function(){return maybeOffer()},en:function(){return lang==='en'}};
 const EL=new Map();
 
 /* ---------------- cadrage ---------------- */
@@ -1288,12 +1288,13 @@ let SAVED=[];try{SAVED=JSON.parse(localStorage.getItem('lbx_saved')||'[]')}catch
 function putItems(arr,sd){P=arr.map(o=>({u:++uid,id:o[0],x:o[1],y:o[2],s:o[3],r:o[4],c:o[5]}));sel=null;target=null;custom=true;if(sd)setSide(sd);const fr=new Map();P.forEach((p,k)=>fr.set(p.u,k*120));render(fr);markLook()}
 function closeStudio(){const v=$('#stv');v.classList.remove('on');v.setAttribute('aria-hidden','true')}
 function openStudio(){const en=E(),v=$('#stv');
-  const rows=[['demo',en?'Watch the demo':'Voir la démo',en?'40 seconds':'40 secondes'],['coll',en?'The collection':'La collection',en?'Earrings & piercings':'Boucles & piercings'],['looks',en?'Loubichka’s looks':'Les looks de Loubichka',en?'Ready to wear':'Prêts à porter'],['mine',en?'My looks':'Mes looks',SAVED.length?SAVED.length+(en?' saved':SAVED.length>1?' enregistrés':' enregistré'):(en?'Save, come back':'Enregistre, reviens')],['dl',en?'My Ear ID':'Mon Ear ID',en?'Keep & share':'À garder, à partager'],['gift',en?'Gift card':'Carte cadeau',en?'From 800 DH':'Dès 800 DH'],['pp','Piercing Party',(document.body.classList.contains('noel')&&ppFetes().length)?(en?'Every day until 31 Dec':'Tous les jours jusqu’au 31 déc'):(en?'Every Wednesday':'Tous les mercredis')],['menu',en?'The whole house':'Toute la maison',en?'Gift, story, delivery':'Cadeau, histoire, livraison']];
+  const rows=[['demo',en?'Watch the demo':'Voir la démo',en?'40 seconds':'40 secondes'],['coll',en?'The collection':'La collection',en?'Earrings & piercings':'Boucles & piercings'],['looks',en?'Loubichka’s looks':'Les looks de Loubichka',en?'Ready to wear':'Prêts à porter'],['mine',en?'My looks':'Mes looks',SAVED.length?SAVED.length+(en?' saved':SAVED.length>1?' enregistrés':' enregistré'):(en?'Save, come back':'Enregistre, reviens')],['dl',en?'My Ear ID':'Mon Ear ID',en?'Keep & share':'À garder, à partager'],['cpm',CPT().b,en?'We suggest a look':'On te propose un look'],['gift',en?'Gift card':'Carte cadeau',en?'From 800 DH':'Dès 800 DH'],['pp','Piercing Party',(document.body.classList.contains('noel')&&ppFetes().length)?(en?'Every day until 31 Dec':'Tous les jours jusqu’au 31 déc'):(en?'Every Wednesday':'Tous les mercredis')],['menu',en?'The whole house':'Toute la maison',en?'Gift, story, delivery':'Cadeau, histoire, livraison']];
   $('#stw').innerHTML=`<div class="stx" style="margin-top:6px"></div>`+rows.map(r=>`<button type="button" class="sti" data-a="${r[0]}"><b>${r[1]}</b><small>${r[2]}</small></button>`).join('');
   $$('#stw button.sti').forEach(b=>b.onclick=()=>studioAct(b.dataset.a));
   v.classList.add('on');v.setAttribute('aria-hidden','false')}
 function studioAct(a){const en=E();
   if(a==='mine'){closeStudio();setTimeout(openMine,250);return}
+  if(a==='cpm'){closeStudio();setTimeout(openCpm,250);return}
   if(a==='gift'){closeStudio();openMenu();const its=MENU();const k=its.findIndex(x=>x[0]==='Carte cadeau'||x[0]==='Gift card');if(k>=0)its[k][2]();return}
   if(a==='pp'){closeStudio();openParty();return}
   if(a==='menu'){closeStudio();openMenu();return}
@@ -1405,8 +1406,6 @@ async function demo(){if(demoOn)return;try{window.LBG&&LBG.stop(true)}catch(_){}
    async()=>{await nar(7,async()=>{for(const a of ['r','r','r','l','l','l']){const b=pb(a);if(b){await goEl(b);await tap(b)}await sleep(420)}sel=null;render();try{pill()}catch(_){}},{flash:1900})},
    /* 8 · les piercings, le combo validé : deux mini points, l'Étoile, la Couronne sur le flat avec son point, le tragus */
    async()=>{await nar(8,async()=>{await tabTo('p');await put('mn',50.9,57.4,1,0);await put('mn',54.8,61.4,1,0);const st=await put('tri3',63,53.5,.95,0);if(st)await turn(st,45);await sleep(200);await put('cr',64.85,22.72,.78,20);await put('mn',62.2,28.6,1,0);await put('fl',30.2,44.4,.55,0);sel=null;render();try{pill()}catch(_){}},{flash:2200});B.classList.remove('dfit');requestAnimationFrame(()=>{frame();render()})},
-   /* 9 · Compose pour moi */
-   async()=>{B.classList.add('cpmshow');await nar(9,async()=>{const c=$('#cpm'),say2=t=>{if(!en&&!demoStop)ch.querySelector('p').textContent=t};await cue('Touchez',0);say2('Touchez « Compose pour moi »…');if(c){await goEl(c);await hl(c,900);await tap(c,false)}await cue('propose',900);say2('et on vous propose un look de folie, by LOUBICHKA !');await sleep(300)});B.classList.remove('cpmshow')},
    /* 10 · un look prêt, puis Ear ID, total et commande WhatsApp */
    async()=>{await nar(10,async()=>{{const x=$('.sgrip button');if(x){await goEl(x);await tap(x)}}await sleep(600);await goEl($('.sshow'));await tap($('.sshow'));await sleep(300);await drag('bottom');await cue('Terminé',0);const dn=$('.sdone');if(dn){await goEl(dn);await tap(dn,false)}fg.classList.remove('on');try{openId()}catch(_){}await sleep(2600)});{const v=$('#idv');if(v){v.classList.remove('on');v.setAttribute('aria-hidden','true')}}await sleep(250)},
    /* 9 · le menu, tout doucement, jusqu'à la réservation de la Piercing Party */
@@ -2052,7 +2051,7 @@ function start(){try{if(localStorage.getItem('lbx_guide')==='1')return}catch(_){
 function stop(done){off();hide();step=-1;var was=window.__guide;window.__guide=false;document.body.classList.remove('gd');if(done){try{localStorage.setItem('lbx_guide','1')}catch(_){}}
  if(was){try{if(window.__lb.n)setTimeout(function(){window.__lb.offer()},1200)}catch(_){}}}
 addEventListener('resize',function(){if(step>=0&&bub.classList.contains('on')){var el=step===0?document.querySelector('#prods > *'):step===2?$('#pill'):step===3?document.getElementById('dmb'):null;place(el,step===1?'mid':'')}});
-window.LBG={start:start,stop:stop};
+window.LBG={start:function(){window.LBMINI.start()},stop:function(d){window.LBMINI.stop();stop(d)}};
 /* bouton Démo, sous le bouton son */
 var db=document.createElement('button');db.type='button';db.id='dmb';db.setAttribute('aria-label','Démo');
 db.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>';stage.appendChild(db);
@@ -2067,8 +2066,77 @@ sync();setInterval(sync,600);
  function upd(){try{var L=window.__lb,en=L.en();h.innerHTML='<b>−  +  ↻</b>'+(en?'Adjust':'Régler');h.classList.toggle('on',L.n>0&&!L.sel)}catch(_){}}
  setInterval(upd,400);upd()})();
 </script>
+<style id="mini-demo">
+#mfg{position:fixed;z-index:90;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;opacity:0;background:rgba(255,255,255,.16);border:1.5px solid #fff;box-shadow:0 0 0 7px rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.5);transition:left .75s cubic-bezier(.4,0,.2,1),top .75s cubic-bezier(.4,0,.2,1),opacity .3s,transform .18s}
+#mfg.on{opacity:1}#mfg.tap{transform:scale(.74);background:rgba(255,255,255,.34)}
+body.mini .gbar{opacity:0!important}
+body.mapres:not(.demo) .swh{opacity:1!important;display:flex!important}
+body.mini .swh,body.mini .pill,body.mini #adjh{opacity:0!important;pointer-events:none!important}
+body.mini #fr,body.mini #bk{transition:opacity .45s}body.mini.mout #fr,body.mini.mout #bk{opacity:0}
+/* « Compose pour moi » retiré de l'écran (24 déc 2026) */
+#cpm{display:none!important}
+</style>
+<script id="mini-demo-js">
+/* Mini démo d'ouverture : un doigt touche un bijou, il se pose, on le fait glisser, puis « À toi ». Un toucher l'arrête. */
+(function(){var run=0,busy=false,M=window.__lb.mini,q=function(x){return document.querySelector(x)};
+var fg=document.createElement('div');fg.id='mfg';document.body.appendChild(fg);
+var w=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+function to(x,y){fg.style.left=x+'px';fg.style.top=y+'px'}
+function clean(){var a=document.getElementById('adjh');if(a)a.classList.remove('on');fg.classList.remove('on','tap');M.clear();document.body.classList.remove('mini','mout');window.__demo=false;busy=false}
+function stop(){if(busy){run++;clean()}}
+async function start(){try{if(localStorage.getItem('lbx_guide')==='1')return}catch(_){}
+ if(busy||window.__demo||window.__lb.n)return;busy=true;var me=++run,ok=function(){return me===run};
+ window.__demo=true;document.body.classList.add('mini');
+ var st=q('#stage').getBoundingClientRect();fg.style.transition='none';to(st.left+st.width/2,st.top+st.height*.8);void fg.offsetWidth;fg.style.transition='';
+ await w(2000);if(!ok())return;fg.classList.add('on');await w(250);if(!ok())return;
+ var c=q('#prods .prod[data-id="sol"]')||q('#prods .prod'),r=c.getBoundingClientRect();to(r.left+r.width/2,r.top+r.height*.4);
+ await w(850);if(!ok())return;fg.classList.add('tap');await w(200);if(!ok())return;fg.classList.remove('tap');
+ await M.add(c.dataset.id);if(!ok()){if(!busy)M.clear();return}
+ M.desel();await w(650);if(!ok())return;
+ var p=M.last(),z=q('#zw').getBoundingClientRect(),x0=p.x,y0=p.y,X=function(){return z.left+p.x/100*z.width},Y=function(){return z.top+p.y/100*z.height};
+ to(X(),Y());await w(800);if(!ok())return;fg.classList.add('tap');await w(180);if(!ok())return;
+ fg.style.transition='opacity .3s,transform .18s';
+ var x1=x0+11,y1=y0-2.6,t0=performance.now(),D=900;
+ await new Promise(function(res){(function f(){if(!ok())return res();var k=Math.min(1,(performance.now()-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;p.x=x0+(x1-x0)*e;p.y=y0+(y1-y0)*e;M.draw(p);to(X(),Y());k<1?requestAnimationFrame(f):res()})()});
+ if(!ok())return;fg.classList.remove('tap');await w(450);if(!ok())return;fg.classList.remove('on');fg.style.transition='';await w(500);if(!ok())return;
+ document.body.classList.add('mout');await w(480);if(!ok())return;document.body.classList.add('mapres');clean();setTimeout(function(){var h=document.getElementById('swh');if(window.__lb.n||!h)return;h.classList.remove('go');void h.offsetWidth;h.classList.add('go')},150);setTimeout(function(){document.body.classList.remove('mapres')},8500);
+ try{localStorage.setItem('lbx_guide','1')}catch(_){}
+}
+addEventListener('pointerdown',function(e){document.body.classList.remove('mapres');if(busy&&e.isTrusted){stop();try{localStorage.setItem('lbx_guide','1')}catch(_){}}},true);
+window.LBMINI={start:start,stop:stop};window.LBMINI.ok=true})();
+</script>
+<style id="aide-pause">
+#hfg{position:fixed;z-index:79;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;opacity:0;background:rgba(255,255,255,.16);border:1.5px solid #fff;box-shadow:0 0 0 7px rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.5);transition:opacity .4s}
+#hfg.on{opacity:1;animation:hfgt 1.5s ease-in-out infinite}
+@keyframes hfgt{0%,55%,100%{transform:none}75%{transform:scale(.72)}}
+body.aide .swh{opacity:0!important}
+#hbl{pointer-events:none!important}#hbl p{text-wrap:balance}
+body.fs.shid #adjh{left:auto!important;right:12px!important}
+@media (prefers-reduced-motion:reduce){#hfg.on{animation:none}}
+</style>
+<script id="aide-pause-js">
+/* Aide douce : 8 secondes sans geste, un doigt montre la suite. Le moindre toucher l'efface. Aucune donnée n'est enregistrée ni envoyée. */
+(function(){var q=function(x){return document.querySelector(x)},last=Date.now(),shown={},open=false,tm=0;
+var f=document.createElement('div');f.id='hfg';var b=document.createElement('div');b.id='hbl';b.className='lbg mid';document.body.appendChild(f);document.body.appendChild(b);
+var T={fr:{pose:['Compose ton oreille','Mets le doigt sur un bijou, il se pose tout seul.'],taille:['Ajuste ton bijou','Le − et le + changent sa taille.'],angle:['Fais-le pivoter','Les flèches suivent la courbe de ton oreille.'],regler:['Ajuste ton bijou','Touche « Régler » pour la taille et l’angle.']},
+en:{pose:['Compose your ear','Touch a jewel, it sets itself.'],taille:['Adjust your jewel','− and + change its size.'],angle:['Turn it','The arrows follow the curve of your ear.'],regler:['Adjust your jewel','Touch “Adjust” for size and angle.']}};
+function hide(){if(!open)return;open=false;clearTimeout(tm);f.classList.remove('on');b.classList.remove('on');document.body.classList.remove('aide')}
+function touch(){last=Date.now();hide()}
+['pointerdown','keydown','wheel'].forEach(function(e){addEventListener(e,touch,{capture:true,passive:true})});
+function vis(e){if(!e)return false;var r=e.getBoundingClientRect();if(!r.width||r.left<0||r.right>innerWidth||r.top<0||r.bottom>innerHeight)return false;var h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!h&&(h===e||e.contains(h))}
+function free(){var c=document.body.classList;return c.contains('mk')&&c.contains('ent-done')&&!window.__demo&&!window.__guide&&!document.hidden&&!['demo','mini','gd','pre','cpk','holes','myear'].some(function(k){return c.contains(k)})&&!q('.drw.on,#mnu.on,#idv.on,#cardv.on,#catv.on,#stv.on,#dmv.on,#both.on,#offv.on')}
+function pick(){var L=window.__lb;if(!L.n){if((shown.pose||0)>=2)return null;var c=[].slice.call(document.querySelectorAll('#prods .prod')).find(vis);return c&&['pose',c]}
+ var pl=q('#pill.on');if(pl){if(!shown.taille){var p=q('#pill [data-a="p"]');if(vis(p))return['taille',p]}if(!shown.angle){var r=q('#pill [data-a="r"]');if(vis(r))return['angle',r]}return null}
+ var a=q('#adjh.on');return !shown.regler&&!shown.taille&&vis(a)?['regler',a]:null}
+function show(k,e){shown[k]=(shown[k]||0)+1;open=true;document.body.classList.add('aide');var t=T[window.__lb.en()?'en':'fr'][k];b.textContent='';var h=document.createElement('b'),p=document.createElement('p');h.textContent=t[0];p.textContent=t[1];b.appendChild(h);b.appendChild(p);
+ var r=e.getBoundingClientRect(),s=q('#stage').getBoundingClientRect();f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height*(k==='pose'?.4:.5))+'px';
+ b.style.left=Math.max(14,s.left+(s.width-b.offsetWidth)/2)+'px';b.style.top=(k==='pose'?s.top+(s.height-b.offsetHeight)/2:s.top+Math.min(110,s.height*.28))+'px';
+ f.classList.add('on');b.classList.add('on');tm=setTimeout(function(){hide();last=Date.now()},5500)}
+setInterval(function(){try{if(!free()){last=Date.now();hide();return}if(open||Date.now()-last<8000)return;var k=pick();if(k)show(k[0],k[1])}catch(_){}},400);
+})();
+</script>
 <script id="swh-bulle">(function(){var w=document.getElementById('swh');if(!w)return;var was=false;
-function chk(){var b=document.body,on=b.classList.contains('mk')&&b.classList.contains('ent-done')&&!b.classList.contains('demo')&&!b.classList.contains('gd')&&!document.querySelector('#fr .pc');
+function chk(){var b=document.body,on=b.classList.contains('mk')&&b.classList.contains('ent-done')&&!b.classList.contains('demo')&&!b.classList.contains('gd')&&!b.classList.contains('mini')&&!document.querySelector('#fr .pc');
  if(on&&!was){w.classList.remove('go');void w.offsetWidth;(function wt(n){var st=document.getElementById('stage'),f=st?getComputedStyle(st).filter:'none',bl=f&&f!=='none'&&/blur\((?!0px)/.test(f);if(bl&&n<40){setTimeout(function(){wt(n+1)},150);return}setTimeout(function(){w.classList.add('go')},500)})(0)}was=on}
 new MutationObserver(chk).observe(document.body,{attributes:true,attributeFilter:['class']});chk()})();</script>
 </body></html>
