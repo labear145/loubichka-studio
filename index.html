@@ -178,6 +178,8 @@ body:not(.mk) .swh,body.nh .swh{opacity:0}
 .gbar b{display:block;font:500 10.5px var(--sans);letter-spacing:.3em;text-transform:uppercase}
 .gbar small{display:block;margin-top:3px;font:400 10px var(--sans);letter-spacing:.06em;opacity:.75}
 .gbar em{font:400 21px var(--serif);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gbar em s{display:block;font:400 11.5px var(--sans);opacity:.6;line-height:1;text-align:right;margin-bottom:2px}
+.gbar:has(em s){padding-top:8px;padding-bottom:8px}.gbar em:has(s){line-height:1.05}
 .gbar.off{opacity:.35;pointer-events:none}
 .fsb{position:absolute;z-index:14;top:12px;right:max(12px,env(safe-area-inset-right,0px));width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--iv);background:rgba(70,40,19,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--hair)}
 .fsb svg{width:16px;height:16px}
@@ -1041,6 +1043,8 @@ const ready=(srcs,ms=900)=>Promise.race([Promise.all(srcs.map(dec)),new Promise(
 
 /* ---------------- état ---------------- */
 let OFF=null;try{OFF=JSON.parse(localStorage.getItem('lbx_offer')||'null')}catch(_){}
+/* Fêtes : la remise sur les boucles d'oreilles compte dès le premier bijou posé (24 déc 2026) ; les piercings restent au plein tarif */
+if(FTE&&!OFF)OFF={code:'FETES'};
 let P=[],uid=0,sel=null,target=null,mode='lk',li=0,custom=false,metal='rose';
 window.__lb={mini:{add:function(id){return addPiece(id)},last:function(){return P[P.length-1]},draw:function(p){place(p)},desel:function(){sel=null;render()},clear:function(){P=[];sel=null;target=null;render();buildZones();buildProds();ui()}},get n(){return P.length},get sel(){return sel},selLast:function(){if(!P.length)return;sel=P[P.length-1].u;try{render()}catch(_){}try{pill()}catch(_){}},demo:function(){return demo()},offer:function(){return maybeOffer()},en:function(){return lang==='en'}};
 const EL=new Map();
@@ -1230,7 +1234,7 @@ function orderLink(){const lines=groups().map(g=>`• ${pname(g.id)} · ${t('msh
   let txt=t('msgOrder')(earId(),lookName(),lines,fmt(due()),link());
   if(OFF)txt+=FTE?`\n\nCode ${CODE()} (offres spéciales Noël sur les boucles d’oreilles)`:`\n\nCode MAISON15 (−15 %)`;
 }
-function ui(){$('#cnt').textContent=cart.length||'';const gb=$('#gbar');gb.classList.toggle('off',!P.length);$('#gbs').textContent=!P.length?t('gbs0'):OFF?t('gbsOk'):(window.LBCLUB&&FTE&&P.some(p=>J[p.id].cat!=='piercing'))?(E()?'Tap here, your gift awaits':'Touche ici, ton cadeau t’attend'):t('gbs');$('#gbt').textContent=P.length?fmt(due())+' DH':'';$$('.hs').forEach(b=>{const s=SPOTS.find(x=>x.k===b.dataset.k);b.classList.toggle('used',occupied(s));b.classList.toggle('on',b.dataset.k===target);b.classList.toggle('have',HAVE.has(b.dataset.k));b.classList.toggle('new',HSET&&!HAVE.has(b.dataset.k)&&!document.body.classList.contains('holes'))});pill();if(mode==='id')buildId();$('#swh span').textContent=t('swipe')}
+function ui(){$('#cnt').textContent=cart.length||'';const gb=$('#gbar');gb.classList.toggle('off',!P.length);$('#gbs').textContent=!P.length?t('gbs0'):OFF&&due()<total()?t('gbsOk'):t('gbs');$('#gbt').innerHTML=P.length?(due()<total()?`<s>${fmt(total())} DH</s>`:'')+fmt(due())+' DH':'';$$('.hs').forEach(b=>{const s=SPOTS.find(x=>x.k===b.dataset.k);b.classList.toggle('used',occupied(s));b.classList.toggle('on',b.dataset.k===target);b.classList.toggle('have',HAVE.has(b.dataset.k));b.classList.toggle('new',HSET&&!HAVE.has(b.dataset.k)&&!document.body.classList.contains('holes'))});pill();if(mode==='id')buildId();$('#swh span').textContent=t('swipe')}
 
 /* ---------------- image Ear ID 1080 × 1920 ---------------- */
 async function card(){const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
