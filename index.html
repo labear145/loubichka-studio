@@ -1274,7 +1274,7 @@ $('#reveal').onclick=reveal;
 /* ---------------- menu Studio : oreille, looks, démo, sauvegarde, partage, aide ---------------- */
 const HELPMSG=k=>{const en=E();const m={
  studio:en?'Hello Loubichka, I am having trouble composing my ear in the Ear Studio, could you help me?':'Bonjour Loubichka, j’ai du mal à composer mon oreille sur l’Ear Studio, est-ce que vous pouvez m’aider ?',
- party:en?'Hello Loubichka, I would like to book my spot for the Piercing Party this Wednesday, could you help me?':'Bonjour Loubichka, je souhaite prendre mon rendez-vous pour la Piercing Party de mercredi, est-ce que vous pouvez m’aider ?',
+ party:(document.body.classList.contains('noel')&&ppFetes().length)?(en?'Hello Loubichka, I would like to book my spot for the Holiday Piercing Party, could you help me?':'Bonjour Loubichka, je souhaite prendre mon rendez-vous pour la Piercing Party des Fêtes, est-ce que vous pouvez m’aider ?'):en?'Hello Loubichka, I would like to book my spot for the Piercing Party this Wednesday, could you help me?':'Bonjour Loubichka, je souhaite prendre mon rendez-vous pour la Piercing Party de mercredi, est-ce que vous pouvez m’aider ?',
  rdv:en?'Hello Loubichka, I would like to book an appointment at the showroom.':'Bonjour Loubichka, j’aimerais bien prendre un rendez-vous au showroom.',
  looks:en?'Hello Loubichka, I would like help choosing a look for my ear.':'Bonjour Loubichka, j’aimerais être conseillée pour choisir un look pour mon oreille.',
  gift:en?'Hello Loubichka, I have a question about the gift card.':'Bonjour Loubichka, j’ai une question sur la carte cadeau.',
