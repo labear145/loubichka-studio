@@ -2139,4 +2139,5 @@ setInterval(function(){try{if(!free()){last=Date.now();hide();return}if(open||Da
 function chk(){var b=document.body,on=b.classList.contains('mk')&&b.classList.contains('ent-done')&&!b.classList.contains('demo')&&!b.classList.contains('gd')&&!b.classList.contains('mini')&&!document.querySelector('#fr .pc');
  if(on&&!was){w.classList.remove('go');void w.offsetWidth;(function wt(n){var st=document.getElementById('stage'),f=st?getComputedStyle(st).filter:'none',bl=f&&f!=='none'&&/blur\((?!0px)/.test(f);if(bl&&n<40){setTimeout(function(){wt(n+1)},150);return}setTimeout(function(){w.classList.add('go')},500)})(0)}was=on}
 new MutationObserver(chk).observe(document.body,{attributes:true,attributeFilter:['class']});chk()})();</script>
+<script src="/lb-compteur.js?v=1"></script>
 </body></html>
