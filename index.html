@@ -1043,7 +1043,7 @@ const ready=(srcs,ms=900)=>Promise.race([Promise.all(srcs.map(dec)),new Promise(
 
 /* ---------------- état ---------------- */
 let OFF=null;try{OFF=JSON.parse(localStorage.getItem('lbx_offer')||'null')}catch(_){}
-/* Fêtes : la remise sur les boucles d'oreilles compte dès le premier bijou posé (24 déc 2026) ; les piercings restent au plein tarif */
+/* Fêtes : remise sur les boucles d'oreilles dès 2 bijoux choisis (décision du 25 déc 2026), déduite en direct ; les piercings comptent parmi les 2 mais restent au plein tarif */
 if(FTE&&!OFF)OFF={code:'FETES'};
 let P=[],uid=0,sel=null,target=null,mode='lk',li=0,custom=false,metal='rose';
 window.__lb={mini:{add:function(id){return addPiece(id)},last:function(){return P[P.length-1]},draw:function(p){place(p)},desel:function(){sel=null;render()},clear:function(){P=[];sel=null;target=null;render();buildZones();buildProds();ui()}},get n(){return P.length},get sel(){return sel},selLast:function(){if(!P.length)return;sel=P[P.length-1].u;try{render()}catch(_){}try{pill()}catch(_){}},demo:function(){return demo()},offer:function(){return maybeOffer()},en:function(){return lang==='en'}};
@@ -1227,14 +1227,15 @@ function buildId(){const w=$('#idw');if(!P.length){w.innerHTML=`<p class="empty"
   w.innerHTML=`<ul class="lst">${groups().map(g=>`<li><img src="${srcOf(g.id,g.c,'th')}" alt=""><span><b>${pname(g.id)}</b> · ${t('mshort')[g.c]}${g.n>1?' × '+g.n:''}</span>${fmt(g.pr)} DH</li>`).join('')}</ul><div class="tot"><span>${t('total')}</span><b>${OFF&&due()<tt?`<s>${fmt(tt)} DH</s>`:''}${fmt(due())} DH</b></div><p class="dlv">${t('dlv')}</p>`+fetesBox(due(),'igf')+holesBlock(newHoles(P))+offerForm('iof');bindOffer('iof',buildId);bindGift('igf');
 }
 /* MAISON15 : −15 % calculé sur le prix à l'unité (une paire = 2 × l'unité − 15 %), jamais plus cher que le prix sans code */
-function lineDue(id,n){const j=J[id],base=linePrice(id,n);if(j.po)n=2*Math.ceil(n/2);if(!OFF)return base;if(FTE)return j.cat==='piercing'?base:Math.min(base,Math.round(n*j.p*.8));return Math.min(base,Math.round(n*j.p*.85))}
+const nArt=a=>a.filter(x=>(x.id||x[0])!=='cherry2').length;
+function lineDue(id,n,k){const j=J[id],base=linePrice(id,n);if(j.po)n=2*Math.ceil(n/2);if(!OFF)return base;if(FTE)return j.cat==='piercing'||k<2?base:Math.min(base,Math.round(n*j.p*.8));return Math.min(base,Math.round(n*j.p*.85))}
 const CODE=()=>window.LBCLUB&&FTE?'CLUB PRIVÉ':FTE?'FETES20':'MAISON15';
-const due=()=>groups().reduce((a,g)=>a+lineDue(g.id,g.n),0);
+const due=()=>groups().reduce((a,g)=>a+lineDue(g.id,g.n,nArt(P)),0);
 function orderLink(){const lines=groups().map(g=>`• ${pname(g.id)} · ${t('mshort')[g.c]}${g.n>1?' × '+g.n:''} : ${fmt(g.pr)} DH`).join('\n');
   let txt=t('msgOrder')(earId(),lookName(),lines,fmt(due()),link());
-  if(OFF)txt+=FTE?`\n\nCode ${CODE()} (offres spéciales Noël sur les boucles d’oreilles)`:`\n\nCode MAISON15 (−15 %)`;
+  if(OFF&&due()<total())txt+=FTE?`\n\nCode ${CODE()} (offres spéciales Noël sur les boucles d’oreilles)`:`\n\nCode MAISON15 (−15 %)`;
 }
-function ui(){$('#cnt').textContent=cart.length||'';const gb=$('#gbar');gb.classList.toggle('off',!P.length);$('#gbs').textContent=!P.length?t('gbs0'):OFF&&due()<total()?t('gbsOk'):t('gbs');$('#gbt').innerHTML=P.length?(due()<total()?`<s>${fmt(total())} DH</s>`:'')+fmt(due())+' DH':'';$$('.hs').forEach(b=>{const s=SPOTS.find(x=>x.k===b.dataset.k);b.classList.toggle('used',occupied(s));b.classList.toggle('on',b.dataset.k===target);b.classList.toggle('have',HAVE.has(b.dataset.k));b.classList.toggle('new',HSET&&!HAVE.has(b.dataset.k)&&!document.body.classList.contains('holes'))});pill();if(mode==='id')buildId();$('#swh span').textContent=t('swipe')}
+function ui(){$('#cnt').textContent=cart.length||'';const gb=$('#gbar');gb.classList.toggle('off',!P.length);$('#gbs').textContent=!P.length?t('gbs0'):OFF&&due()<total()?t('gbsOk'):FTE&&nArt(P)===1&&P.some(p=>J[p.id].cat!=='piercing')?(E()?'Christmas offer from 2 pieces':'Offre de Noël dès 2 bijoux'):t('gbs');$('#gbt').innerHTML=P.length?(due()<total()?`<s>${fmt(total())} DH</s>`:'')+fmt(due())+' DH':'';$$('.hs').forEach(b=>{const s=SPOTS.find(x=>x.k===b.dataset.k);b.classList.toggle('used',occupied(s));b.classList.toggle('on',b.dataset.k===target);b.classList.toggle('have',HAVE.has(b.dataset.k));b.classList.toggle('new',HSET&&!HAVE.has(b.dataset.k)&&!document.body.classList.contains('holes'))});pill();if(mode==='id')buildId();$('#swh span').textContent=t('swipe')}
 
 /* ---------------- image Ear ID 1080 × 1920 ---------------- */
 async function card(){const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
@@ -1489,9 +1490,9 @@ const itemsOf=()=>P.map(p=>[p.id,p.x,p.y,p.s,p.r,p.c]);
 const groupItems=it=>{const g=new Map();it.forEach(o=>{if(o[0]==='cherry2')return;const k=o[0]+'|'+o[5];g.set(k,(g.get(k)||0)+1)});return [...g].map(([k,n])=>{const[id,c]=k.split('|');return{id,c,n,pr:linePrice(id,n)}})};
 const itTotal=it=>groupItems(it).reduce((a,g)=>a+g.pr,0);
 const cartTotal=()=>cart.reduce((a,l)=>a+itTotal(l.it),0);
-const cartDue=()=>cart.reduce((a,l)=>a+groupItems(l.it).reduce((b,g)=>b+lineDue(g.id,g.n),0),0);
+const cartDue=()=>cart.reduce((a,l)=>a+groupItems(l.it).reduce((b,g)=>b+lineDue(g.id,g.n,nArt(cart.flatMap(x=>x.it))),0),0);
 function addToCart(){if(!P.length)return;try{window.lbTrack&&lbTrack('AddToCart',{content_ids:P.map(p=>p.id),content_type:'product',currency:'MAD'})}catch(_){}const code=lookCode();if(!cart.some(l=>l.code===code)){cart.push({code,n:lookName(),id:earId(),side,it:itemsOf()});saveCart()}ui();toast(t('added'))}
-function offerForm(id){if(window.LBCLUB&&!FTE)return'';if(CLUB())return`<div class="off ok"><p>${E()?'Your private courtesy is applied to your earrings, until 31 December.':'Ton attention privée est appliquée sur tes boucles d’oreilles, jusqu’au 31 décembre.'}</p></div>`;return OFF?`<div class="off ok"><p>${t('offOk')()}</p></div>`:`<button type="button" class="offl" id="${id}">${t('offB')}</button>`}
+function offerForm(id){if(window.LBCLUB&&!FTE)return'';if(FTE&&OFF){const its=id==='iof'?P.map(p=>p.id):cart.flatMap(l=>l.it.map(o=>o[0]));const ok=id==='iof'?due()<total():cartDue()<cartTotal();if(!ok)return its.some(i=>J[i].cat!=='piercing')?`<div class="off ok"><p>${E()?'Add a second piece: your Christmas offer applies to your earrings.':'Ajoute un deuxième bijou : ton offre de Noël s’applique à tes boucles d’oreilles.'}</p></div>`:''}if(CLUB())return`<div class="off ok"><p>${E()?'Your private courtesy is applied to your earrings, until 31 December.':'Ton attention privée est appliquée sur tes boucles d’oreilles, jusqu’au 31 décembre.'}</p></div>`;return OFF?`<div class="off ok"><p>${t('offOk')()}</p></div>`:`<button type="button" class="offl" id="${id}">${t('offB')}</button>`}
 /* Club privé : l'attention apparaît d'elle-même à la fin (Ear ID, panier), jusqu'au 1er janvier inclus, jamais gardée après */
 const CLUB=()=>!!window.LBCLUB&&FTE;
 function clubGift(){if(CLUB()&&!OFF){OFF={code:'CLUB'};buzz();ui()}}
@@ -1517,7 +1518,7 @@ function activate(done,fin){if(OFF){ui();done&&done();return}leadForm(done,fin)}
 function bindOffer(id,done){const b=$('#'+id);if(!b)return;b.onclick=()=>activate(()=>{done&&done()})}
 function cartMsg(){const blocks=cart.map((l,k)=>`${t('look')} ${k+1} · Ear ID ${l.id} « ${l.n} » (${l.side==='L'?t('earL'):t('earR')})\n`+groupItems(l.it).map(g=>`• ${pname(g.id)} · ${t('mshort')[g.c]}${g.n>1?' × '+g.n:''} : ${fmt(g.pr)} DH`).join('\n')+`\n${BASE}#L${l.code}`).join('\n\n');
   let s=`${t('hello')}\n\n${blocks}\n\n${t('total')} : ${fmt(cartTotal())} DH`+(OFF&&cartDue()<cartTotal()?`\n${E()?'With the '+CODE()+' courtesy':'Avec l’attention '+CODE()} : ${fmt(cartDue())} DH`:'');
-  if(OFF)s+=FTE?`\nCode ${CODE()} (${E()?'Christmas specials on earrings':'offres spéciales Noël sur les boucles d’oreilles'})`:`\nCode MAISON15 (${E()?'15% off the unit price':'−15 % sur le prix à l’unité'})`;
+  if(OFF&&cartDue()<cartTotal())s+=FTE?`\nCode ${CODE()} (${E()?'Christmas specials on earrings':'offres spéciales Noël sur les boucles d’oreilles'})`:`\nCode MAISON15 (${E()?'15% off the unit price':'−15 % sur le prix à l’unité'})`;
   if(GIFT)s+=`\n\n${E()?'This is a gift · black case and holiday gift wrap please':'C’est pour offrir · écrin noir et papier cadeau des Fêtes, s’il vous plaît'}`;
   if(HSET){const nw=newHoles(cart.flatMap(l=>l.it.map(o=>({id:o[0],x:o[1],y:o[2]}))));s+=`\n\n${t('hHave')} : ${HAVE.size?[...HAVE].map(k=>t('spots')[k]).join(', '):t('hNone')}`+(nw.length?`\n${t('hWant')} : ${nw.map(k=>t('spots')[k]).join(', ')}`:'')}
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(s+`\n\n${fillNote(t('payNote'))}`)}
