@@ -895,7 +895,7 @@ body.demo #cpk,body.demo #cpp,body.demo #cpq{display:none}
 <div id="idv" aria-hidden="true"><div class="ibk" id="ibk"></div><div class="isp">
   <div class="ih"><span class="cap" id="ititle"></span><button type="button" class="x2" id="ix" aria-label="Fermer">×</button></div>
   <div class="idw" id="idw"></div>
-  <div class="idb"><button type="button" class="prim" id="reveal"></button><button type="button" class="sec" id="iorder"></button><button type="button" class="kcont" id="icont"></button></div>
+  <div class="idb"><button type="button" class="prim" id="reveal"></button><a class="sec" id="iorder" target="_blank" rel="noopener"></a><button type="button" class="kcont" id="icont"></button></div>
 </div></div>
 
 <div id="crt" class="drw" aria-hidden="true"><div class="ibk" id="crb"></div><div class="isp">
@@ -1235,7 +1235,7 @@ function orderLink(){const lines=groups().map(g=>`• ${pname(g.id)} · ${t('msh
   let txt=t('msgOrder')(earId(),lookName(),lines,fmt(due()),link());
   if(OFF&&due()<total())txt+=FTE?`\n\nCode ${CODE()} (offres spéciales Noël sur les boucles d’oreilles)`:`\n\nCode MAISON15 (−15 %)`;
 }
-function ui(){$('#cnt').textContent=cart.length||'';const gb=$('#gbar');gb.classList.toggle('off',!P.length);$('#gbs').textContent=!P.length?t('gbs0'):OFF&&due()<total()?t('gbsOk'):FTE&&nArt(P)===1&&P.some(p=>J[p.id].cat!=='piercing')?(E()?'Christmas offer from 2 pieces':'Offre de Noël dès 2 bijoux'):t('gbs');$('#gbt').innerHTML=P.length?(due()<total()?`<s>${fmt(total())} DH</s>`:'')+fmt(due())+' DH':'';$$('.hs').forEach(b=>{const s=SPOTS.find(x=>x.k===b.dataset.k);b.classList.toggle('used',occupied(s));b.classList.toggle('on',b.dataset.k===target);b.classList.toggle('have',HAVE.has(b.dataset.k));b.classList.toggle('new',HSET&&!HAVE.has(b.dataset.k)&&!document.body.classList.contains('holes'))});pill();if(mode==='id')buildId();$('#swh span').textContent=t('swipe')}
+function ui(){$('#cnt').textContent=cart.length||'';const gb=$('#gbar');gb.classList.toggle('off',!P.length);/* dès 3 bijoux : la barre invite à commander */const rdy=P.length>=3&&!window.__demo;gb.classList.toggle('rdy',rdy);$('#gbl').textContent=rdy?(E()?'Order my combo':'Commander mon combo'):t('gbl');$('#gbs').textContent=!P.length?t('gbs0'):OFF&&due()<total()?t('gbsOk'):FTE&&nArt(P)===1&&P.some(p=>J[p.id].cat!=='piercing')?(E()?'Christmas offer from 2 pieces':'Offre de Noël dès 2 bijoux'):t('gbs');$('#gbt').innerHTML=P.length?(due()<total()?`<s>${fmt(total())} DH</s>`:'')+fmt(due())+' DH':'';$$('.hs').forEach(b=>{const s=SPOTS.find(x=>x.k===b.dataset.k);b.classList.toggle('used',occupied(s));b.classList.toggle('on',b.dataset.k===target);b.classList.toggle('have',HAVE.has(b.dataset.k));b.classList.toggle('new',HSET&&!HAVE.has(b.dataset.k)&&!document.body.classList.contains('holes'))});pill();if(mode==='id')buildId();$('#swh span').textContent=t('swipe')}
 
 /* ---------------- image Ear ID 1080 × 1920 ---------------- */
 async function card(){const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
@@ -1445,14 +1445,14 @@ $('#cvx').onclick=closeCatalog;$('#stx').onclick=closeStudio;$('#dmx').onclick=c
 function setMode(m){if(m==='id'){openId();return}mode='mk';document.body.classList.add('mk');document.body.classList.remove('lk');buildZones();buildProds();ui()}
 function openId(){if(!P.length)return;try{window.__guide&&window.LBG&&LBG.stop(true)}catch(_){}clubGift();buildId();const v=$('#idv');v.classList.add('on');v.setAttribute('aria-hidden','false')}
 function closeId(){const v=$('#idv');v.classList.remove('on');v.setAttribute('aria-hidden','true')}
-$('#reveal').before($('#iorder'));$('#ix').onclick=closeId;$('#ibk').onclick=closeId;$('#gbar').onclick=()=>{if(typeof LEADS_URL!=='undefined'&&LEADS_URL&&P.length&&!OFF&&!offSeen){window.__offThen=openId;maybeOffer(true,true)}else openId()};$('#bag').onclick=()=>openCart();$('#iorder').onclick=()=>{addToCart();closeAll();openCart()};$('#corder').onclick=()=>{addToCart();closeAll();openCart()};$('#cwa').onclick=()=>{try{addToCart();$('#cwa').href=cartMsg()}catch(_){}};
+$('#reveal').before($('#iorder'));$('#ix').onclick=closeId;$('#ibk').onclick=closeId;$('#gbar').onclick=()=>{if(typeof LEADS_URL!=='undefined'&&LEADS_URL&&P.length&&!OFF&&!offSeen){window.__offThen=openId;maybeOffer(true,true)}else openId()};$('#bag').onclick=()=>openCart();$('#iorder').href='https://wa.me/'+WA;$('#iorder').onclick=e=>{/* un seul look : WhatsApp directement ; plusieurs looks : le panier, pour vérifier avant d'envoyer */addToCart();if(cart.length!==1){e.preventDefault();closeAll();openCart();return}$('#iorder').href=cartMsg()};$('#corder').onclick=()=>{addToCart();closeAll();openCart()};$('#cwa').onclick=()=>{try{addToCart();$('#cwa').href=cartMsg()}catch(_){}};
 $('#fsb').onclick=()=>{document.body.classList.toggle('fs');requestAnimationFrame(()=>{frame();render()})};
 setTimeout(()=>{const pl=$('#pill');if(pl){pl.classList.add('dock');$('#metals').before(pl)}
  const fb=$('#fsb');const lab=()=>{const fs=document.body.classList.contains('fs');fb.dataset.t=E()?(fs?'Reduce':'Enlarge'):(fs?'Réduire':'Agrandir')};lab();fb.addEventListener('click',()=>setTimeout(lab,0));setInterval(lab,2000)},0);
 
 let tmo;function toast(s){if(window.__demo||window.__guide)return;const e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(tmo);tmo=setTimeout(()=>e.classList.remove('on'),2400)}
 function i18n(){document.documentElement.lang=lang;$$('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
-  $('#gbl').textContent=t('gbl');$('#ititle').textContent=t('ititle');$('#iorder').textContent=t('addCart');$('#icont').textContent=lang==='en'?'← Keep composing':'← Continuer à composer';$('#ccont').textContent=lang==='en'?'← Keep composing':'← Continuer à composer';$('#dquit').textContent=lang==='en'?'Skip the demo':'Passer la démo';$('#ctitle').textContent=t('cartTitle');$('#cpay').textContent=t('iorder');$('#cmore').textContent=t('more');$('#side button[data-s=R]').textContent=t('sideR');$('#side button[data-s=L]').textContent=t('sideL');$('#mqt').innerHTML=(t('party')).repeat(4);$('#reveal').textContent=t('reveal');
+  $('#ititle').textContent=t('ititle');$('#iorder').textContent=t('iorder');$('#icont').textContent=lang==='en'?'← Keep composing':'← Continuer à composer';$('#ccont').textContent=lang==='en'?'← Keep composing':'← Continuer à composer';$('#dquit').textContent=lang==='en'?'Skip the demo':'Passer la démo';$('#ctitle').textContent=t('cartTitle');$('#cpay').textContent=t('iorder');$('#cmore').textContent=t('more');$('#side button[data-s=R]').textContent=t('sideR');$('#side button[data-s=L]').textContent=t('sideL');$('#mqt').innerHTML=(t('party')).repeat(4);$('#reveal').textContent=t('reveal');
   $('#cshare').textContent=t('share');$('#cfriend').textContent=t('friend');$('#corder').textContent=t('addCart');$('#cwa').textContent=t('iorder');$('#cgt').textContent=t('gift');$('#cgs').textContent=t('giftS');$('#csv').textContent=t('save');
   $('#enter').textContent=sharedL?t('open'):t('enter');
   {const h=new Date().getHours(),ev=h>=18||h<5;$('#ihello').innerHTML=lang==='en'?(ev?'Good evening, welcome':'Hello, welcome')+'<br>to the Loubichka<sup>®</sup> Ear Studio':(ev?'Bonsoir, bienvenue':'Bonjour, bienvenue')+'<br>à l’Ear Studio de Loubichka<sup>®</sup>'}$('#imy').textContent=t('myIn');$('#imy').hidden=!!sharedL;$('#myrt').textContent=t('myOn');$('#myback').textContent=t('myBack');$('#ihint').textContent=t('hint');$('#ieid').textContent=sharedL?t('shared')+'« '+sharedName+' »':t('eid');
@@ -1799,7 +1799,7 @@ g.lastChild.addEventListener('click',function(e){e.stopPropagation();B.classList
 s.addEventListener('click',function(){B.classList.remove('shid')});
 new MutationObserver(function(){if(!B.classList.contains('fs')){if(B.classList.contains('shid'))B.classList.remove('shid');if(y){y=0;app.style.setProperty('--sy','0px')}}else set(y)}).observe(B,{attributes:true,attributeFilter:['class']});
 addEventListener('resize',function(){set(y)});var d=document.createElement('button');d.type='button';d.className='sdone';sh.insertBefore(d,g.nextSibling);
-var dl=function(){d.textContent=en()?'Done':'Terminé'};dl();setInterval(dl,2000);
+var dl=function(){var gb=document.getElementById('gbar'),rd=!window.__demo&&gb.classList.contains('rdy'),px='';if(rd){var em=document.getElementById('gbt').cloneNode(true),o=em.querySelector('s');if(o)o.remove();px=em.textContent.trim()}var x=rd?(en()?'Order':'Commander')+' · '+px:en()?'Done':'Terminé';if(d.textContent!==x)d.textContent=x;d.classList.toggle('rdy',rd)};dl();setInterval(dl,2000);new MutationObserver(dl).observe(document.getElementById('gbar'),{attributes:true,attributeFilter:['class'],childList:true,subtree:true});
 d.addEventListener('click',function(e){e.stopPropagation();if(window.__demo)return;document.getElementById('gbar').click()});
 var st=null,eat=false;
 var dstart=function(x,yv,tg){st=null;if(!B.classList.contains('fs')||window.__demo)return;if(tg.closest('.sdone,input,.sgrip button'))return;st={x:x,y:yv,ys:y,m:tg.closest('.sgrip')?'v':null};if(st.m==='v')B.classList.add('sdrag')};
@@ -2123,14 +2123,15 @@ body.fs.shid #adjh{left:auto!important;right:12px!important}
 /* Aide douce : 8 secondes sans geste, un doigt montre la suite. Le moindre toucher l'efface. Aucune donnée n'est enregistrée ni envoyée. */
 (function(){var q=function(x){return document.querySelector(x)},last=Date.now(),shown={},open=false,tm=0;
 var f=document.createElement('div');f.id='hfg';var b=document.createElement('div');b.id='hbl';b.className='lbg mid';document.body.appendChild(f);document.body.appendChild(b);
-var T={fr:{pose:['Compose ton oreille','Mets le doigt sur un bijou, il se pose tout seul.'],taille:['Ajuste ton bijou','Le − et le + changent sa taille.'],angle:['Fais-le pivoter','Les flèches suivent la courbe de ton oreille.'],regler:['Ajuste ton bijou','Touche « Régler » pour la taille et l’angle.']},
-en:{pose:['Compose your ear','Touch a jewel, it sets itself.'],taille:['Adjust your jewel','− and + change its size.'],angle:['Turn it','The arrows follow the curve of your ear.'],regler:['Adjust your jewel','Touch “Adjust” for size and angle.']}};
+var T={fr:{pose:['Compose ton oreille','Mets le doigt sur un bijou, il se pose tout seul.'],taille:['Ajuste ton bijou','Le − et le + changent sa taille.'],angle:['Fais-le pivoter','Les flèches suivent la courbe de ton oreille.'],regler:['Ajuste ton bijou','Touche « Régler » pour la taille et l’angle.'],commander:['Ton combo est prêt','Touche « Commander », on te répond sur WhatsApp.']},
+en:{pose:['Compose your ear','Touch a jewel, it sets itself.'],taille:['Adjust your jewel','− and + change its size.'],angle:['Turn it','The arrows follow the curve of your ear.'],regler:['Adjust your jewel','Touch “Adjust” for size and angle.'],commander:['Your combo is ready','Touch “Order”, we reply on WhatsApp.']}};
 function hide(){if(!open)return;open=false;clearTimeout(tm);f.classList.remove('on');b.classList.remove('on');document.body.classList.remove('aide')}
 function touch(){last=Date.now();hide()}
 ['pointerdown','keydown','wheel'].forEach(function(e){addEventListener(e,touch,{capture:true,passive:true})});
 function vis(e){if(!e)return false;var r=e.getBoundingClientRect();if(!r.width||r.left<0||r.right>innerWidth||r.top<0||r.bottom>innerHeight)return false;var h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!h&&(h===e||e.contains(h))}
 function free(){var c=document.body.classList;return c.contains('mk')&&c.contains('ent-done')&&!window.__demo&&!window.__guide&&!document.hidden&&!['demo','mini','gd','pre','cpk','holes','myear'].some(function(k){return c.contains(k)})&&!q('.drw.on,#mnu.on,#idv.on,#cardv.on,#catv.on,#stv.on,#dmv.on,#both.on,#offv.on')}
 function pick(){var L=window.__lb;if(!L.n){if((shown.pose||0)>=2)return null;var c=[].slice.call(document.querySelectorAll('#prods .prod')).find(vis);return c&&['pose',c]}
+ if(L.n>=3&&!shown.commander){var o=q(document.body.classList.contains('fs')?'.sdone.rdy':'#gbar.rdy');if(vis(o))return['commander',o]}
  var pl=q('#pill.on');if(pl){if(!shown.taille){var p=q('#pill [data-a="p"]');if(vis(p))return['taille',p]}if(!shown.angle){var r=q('#pill [data-a="r"]');if(vis(r))return['angle',r]}return null}
  var a=q('#adjh.on');return !shown.regler&&!shown.taille&&vis(a)?['regler',a]:null}
 function show(k,e){shown[k]=(shown[k]||0)+1;open=true;document.body.classList.add('aide');var t=T[window.__lb.en()?'en':'fr'][k];b.textContent='';var h=document.createElement('b'),p=document.createElement('p');h.textContent=t[0];p.textContent=t[1];b.appendChild(h);b.appendChild(p);
@@ -2144,5 +2145,19 @@ setInterval(function(){try{if(!free()){last=Date.now();hide();return}if(open||Da
 function chk(){var b=document.body,on=b.classList.contains('mk')&&b.classList.contains('ent-done')&&!b.classList.contains('demo')&&!b.classList.contains('gd')&&!b.classList.contains('mini')&&!document.querySelector('#fr .pc');
  if(on&&!was){w.classList.remove('go');void w.offsetWidth;(function wt(n){var st=document.getElementById('stage'),f=st?getComputedStyle(st).filter:'none',bl=f&&f!=='none'&&/blur\((?!0px)/.test(f);if(bl&&n<40){setTimeout(function(){wt(n+1)},150);return}setTimeout(function(){w.classList.add('go')},500)})(0)}was=on}
 new MutationObserver(chk).observe(document.body,{attributes:true,attributeFilter:['class']});chk()})();</script>
-<script src="/lb-compteur.js?v=1"></script>
+<style id="commander-combo">
+/* Dès 3 bijoux, « Commander mon combo » passe en rouge 3D (Fêtes) ou en or (le reste de l'année) */
+.gbar.rdy{background:linear-gradient(180deg,#f6e1ad 0%,#d3a24f 55%,#b07f33 100%)!important;color:#3a2010!important;animation:rdyp 2.6s ease-in-out infinite}
+.gbar.rdy b{letter-spacing:.16em;font-weight:600;font-size:11.5px;white-space:nowrap}
+.gbar.rdy small{opacity:.9;letter-spacing:0}.gbar.rdy em s{opacity:.8}
+body.noel .gbar.rdy{background:linear-gradient(180deg,#F0505A 0%,#D01C28 38%,#A8101B 70%,#7A0812 100%)!important;color:#fff!important;border:1px solid #E8434D!important;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+@keyframes rdyp{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0),0 8px 20px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 4px rgba(255,255,255,.2),0 8px 26px rgba(0,0,0,.45)}}
+body.fs .sdone.rdy{background:linear-gradient(180deg,#f6e1ad,#b07f33);color:#3a2010;border-color:transparent;height:30px;top:4px;border-radius:15px;font-weight:600;font-size:10px;letter-spacing:.08em;white-space:nowrap}
+body.noel.fs .sdone.rdy{background:linear-gradient(180deg,#E8434D,#A8101B);color:#fff}
+/* hors Fêtes : l'or va à la commande, l'Ear ID passe en contour */
+body:not(.noel) #iorder{background:linear-gradient(180deg,#f6e1ad 0%,#d3a24f 55%,#b07f33 100%)!important;color:#3a2010!important;border-color:transparent!important;font-weight:600}
+body:not(.noel) #reveal{background:none!important;color:var(--iv)!important;border:1px solid var(--iv3)!important;box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){.gbar.rdy{animation:none}}
+</style>
+<script src="/lb-compteur.js?v=2"></script>
 </body></html>
