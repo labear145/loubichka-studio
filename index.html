@@ -1025,7 +1025,7 @@ function snap(p){const j=J[p.id],s=p.s||1;
   if(WRAP[p.id]){const e=edgeAt(p.x);if(e!=null&&p.y>e-28&&p.y<e+10)p.y=e-wp(j,s)*j.h/j.w/ASP*WRAP[p.id]}}
 
 /* ---------------- prix ---------------- */
-function linePrice(id,n){const j=J[id];if(j.po)n=2*Math.ceil(n/2);return j.pp&&j.pp<2*j.p?Math.floor(n/2)*j.pp+(n%2)*j.p:n*j.p}
+function linePrice(id,n){const j=J[id];/* 2 janv 2027 : une seule Mini Izza posée = le prix d'une seule */return j.pp&&j.pp<2*j.p?Math.floor(n/2)*j.pp+(n%2)*j.p:n*j.p}
 function groups(){const g=new Map();P.forEach(p=>{if(p.id==='cherry2')return;const k=p.id+'|'+p.c;g.set(k,(g.get(k)||0)+1)});return [...g].map(([k,n])=>{const[id,c]=k.split('|');return{id,c,n,pr:linePrice(id,n)}})}
 const total=()=>groups().reduce((a,g)=>a+g.pr,0);
 const lookTotal=L=>{const g={};L.it.forEach(o=>{const k=o[0]+'|'+o[5];g[k]=(g[k]||0)+1});return Object.keys(g).reduce((a,k)=>a+linePrice(k.split('|')[0],g[k]),0)};
@@ -1050,9 +1050,9 @@ if(!FTE&&!OFF)OFF={code:'MAISON20'};
 let P=[],uid=0,sel=null,target=null,mode='lk',li=0,custom=false,metal='rose';
 window.__lb={mini:{add:function(id){return addPiece(id)},last:function(){return P[P.length-1]},draw:function(p){place(p)},desel:function(){sel=null;render()},clear:function(){P=[];sel=null;target=null;render();buildZones();buildProds();ui()}},get n(){return P.length},get sel(){return sel},selLast:function(){if(!P.length)return;sel=P[P.length-1].u;try{render()}catch(_){}try{pill()}catch(_){}},demo:function(){return demo()},offer:function(){return maybeOffer()},en:function(){return lang==='en'},
 /* accès réservé à la conseillère (lb-conseillere.js) */
-adv:{wa:x=>waLink(x),free:()=>FREE,fetes:()=>FTE,spot:k=>t('spots')[k],has:(id,c)=>!!J[id].on[c],ok:(id,k)=>allowed(id).includes(k)&&fits(J[id],k),info:id=>({n:pname(id),p:J[id].p,pp:J[id].pp,po:J[id].po}),
+adv:{wa:x=>waLink(x),free:()=>FREE,fetes:()=>FTE,spot:k=>t('spots')[k],has:(id,c)=>!!J[id].on[c],ok:(id,k)=>allowed(id).includes(k)&&fits(J[id],k),info:id=>({n:pname(id),p:J[id].p,pp:J[id].pp,po:0}),
  col:(id,c)=>J[id].on[c]?c:Object.keys(J[id].on)[0],
- lines(pl,c){const g=new Map();pl.forEach(([id,k])=>{if(!g.has(id))g.set(id,{id,q:0,at:[]});const o=g.get(id);o.q++;o.at.push(t('spots')[k])});return[...g.values()].map(o=>{const c2=this.col(o.id,c);return{n:pname(o.id),g:t('mshort')[c2],q:o.q,at:o.at,pair:!!J[o.id].po,img:srcOf(o.id,c2,'th'),p:linePrice(o.id,o.q),d:this.net(o.id,o.q,pl.length)}})},
+ lines(pl,c){const g=new Map();pl.forEach(([id,k])=>{if(!g.has(id))g.set(id,{id,q:0,at:[]});const o=g.get(id);o.q++;o.at.push(t('spots')[k])});return[...g.values()].map(o=>{const c2=this.col(o.id,c);return{n:pname(o.id),g:t('mshort')[c2],q:o.q,at:o.at,pair:false,img:srcOf(o.id,c2,'th'),p:linePrice(o.id,o.q),d:this.net(o.id,o.q,pl.length)}})},
  /* la conseillère annonce toujours les prix avec l'attention de la maison déjà déduite (boucles d'oreilles, jamais les piercings) */
  net(id,n,k){const keep=OFF;if(!OFF)OFF={code:'MAISON20'};try{return lineDue(id,n,k)}finally{OFF=keep}},full(pl,c){return this.lines(pl,c).reduce((a,x)=>a+x.p,0)},price(pl,c){return this.lines(pl,c).reduce((a,x)=>a+x.d,0)},tot:()=>total(),due:()=>due(),order:()=>openId(),party:()=>openParty(),gift:()=>studioAct('gift'),
  put:async(pl,c)=>{window.__cons=true;grant();try{metal=c;buildMetals();P=[];sel=null;target=null;custom=true;render();buildProds();ui();await new Promise(r=>setTimeout(r,450));for(const[id,k]of pl){target=k;await addPiece(id);$('#toast').classList.remove('on');sel=null;target=null;render();await new Promise(r=>setTimeout(r,380))}render();ui()}finally{window.__cons=false}}}};
@@ -1237,7 +1237,7 @@ function buildId(){const w=$('#idw');if(!P.length){w.innerHTML=`<p class="empty"
 }
 /* MAISON20 : −20 % calculé sur le prix à l'unité (une paire = 2 × l'unité − 20 %), jamais plus cher que le prix sans code */
 const nArt=a=>a.filter(x=>(x.id||x[0])!=='cherry2').length;
-function lineDue(id,n,k){const j=J[id],base=linePrice(id,n);if(j.po)n=2*Math.ceil(n/2);if(!OFF)return base;if(FTE)return j.cat==='piercing'||k<2?base:Math.min(base,Math.round(n*j.p*.8));/* 2 janv 2027 : −20 % sur les boucles d'oreilles seulement, jamais sur les piercings */return j.cat==='piercing'?base:Math.min(base,Math.round(n*j.p*.8))}
+function lineDue(id,n,k){const j=J[id],base=linePrice(id,n);if(!OFF)return base;if(FTE)return j.cat==='piercing'||k<2?base:Math.min(base,Math.round(n*j.p*.8));/* 2 janv 2027 : −20 % sur les boucles d'oreilles seulement, jamais sur les piercings */return j.cat==='piercing'?base:Math.min(base,Math.round(n*j.p*.8))}
 const CODE=()=>window.LBCLUB&&FTE?'CLUB PRIVÉ':FTE?'FETES20':'MAISON20';
 const due=()=>groups().reduce((a,g)=>a+lineDue(g.id,g.n,nArt(P)),0);
 function orderLink(){const lines=groups().map(g=>`• ${pname(g.id)} · ${t('mshort')[g.c]}${g.n>1?' × '+g.n:''} : ${fmt(g.pr)} DH`).join('\n');
