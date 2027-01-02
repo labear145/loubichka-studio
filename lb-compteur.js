@@ -22,5 +22,7 @@ addEventListener('click',function(e){try{if(!e.isTrusted||window.__demo)return;v
  if(c('#cpay,#cwa,#iorder')){setTimeout(function(){if(e.defaultPrevented)return;hit('6 · A commandé sur WhatsApp');step='après la commande WhatsApp'},0)}
  else if(c('a[href*="wa.me/"]'))hit('WhatsApp ouvert');
 }catch(x){}},true);
+/* la conseillère : seulement l'étape ou le thème, jamais ce que la cliente écrit */
+addEventListener('lbcons',function(e){hit('Conseillère · '+e.detail)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden||left)return;left=true;try{q.splice(0).concat(['Partie · '+step]).forEach(function(k){navigator.sendBeacon(url(k))})}catch(e){}});
 })();

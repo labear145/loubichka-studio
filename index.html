@@ -1046,7 +1046,14 @@ let OFF=null;try{OFF=JSON.parse(localStorage.getItem('lbx_offer')||'null')}catch
 /* Fêtes : remise sur les boucles d'oreilles dès 2 bijoux choisis (décision du 25 déc 2026), déduite en direct ; les piercings comptent parmi les 2 mais restent au plein tarif */
 if(FTE&&!OFF)OFF={code:'FETES'};
 let P=[],uid=0,sel=null,target=null,mode='lk',li=0,custom=false,metal='rose';
-window.__lb={mini:{add:function(id){return addPiece(id)},last:function(){return P[P.length-1]},draw:function(p){place(p)},desel:function(){sel=null;render()},clear:function(){P=[];sel=null;target=null;render();buildZones();buildProds();ui()}},get n(){return P.length},get sel(){return sel},selLast:function(){if(!P.length)return;sel=P[P.length-1].u;try{render()}catch(_){}try{pill()}catch(_){}},demo:function(){return demo()},offer:function(){return maybeOffer()},en:function(){return lang==='en'}};
+window.__lb={mini:{add:function(id){return addPiece(id)},last:function(){return P[P.length-1]},draw:function(p){place(p)},desel:function(){sel=null;render()},clear:function(){P=[];sel=null;target=null;render();buildZones();buildProds();ui()}},get n(){return P.length},get sel(){return sel},selLast:function(){if(!P.length)return;sel=P[P.length-1].u;try{render()}catch(_){}try{pill()}catch(_){}},demo:function(){return demo()},offer:function(){return maybeOffer()},en:function(){return lang==='en'},
+/* accès réservé à la conseillère (lb-conseillere.js) */
+adv:{wa:x=>waLink(x),free:()=>FREE,fetes:()=>FTE,spot:k=>t('spots')[k],has:(id,c)=>!!J[id].on[c],ok:(id,k)=>allowed(id).includes(k)&&fits(J[id],k),info:id=>({n:pname(id),p:J[id].p,pp:J[id].pp,po:J[id].po}),
+ col:(id,c)=>J[id].on[c]?c:Object.keys(J[id].on)[0],
+ lines(pl,c){const g=new Map();pl.forEach(([id,k])=>{if(!g.has(id))g.set(id,{id,q:0,at:[]});const o=g.get(id);o.q++;o.at.push(t('spots')[k])});return[...g.values()].map(o=>{const c2=this.col(o.id,c);return{n:pname(o.id),g:t('mshort')[c2],q:o.q,at:o.at,pair:!!J[o.id].po,img:srcOf(o.id,c2,'th'),p:linePrice(o.id,o.q),d:this.net(o.id,o.q,pl.length)}})},
+ /* la conseillère annonce toujours les prix avec l'attention de la maison déjà déduite (boucles d'oreilles, jamais les piercings) */
+ net(id,n,k){const keep=OFF;if(!OFF)OFF={code:'MAISON15'};try{return lineDue(id,n,k)}finally{OFF=keep}},full(pl,c){return this.lines(pl,c).reduce((a,x)=>a+x.p,0)},price(pl,c){return this.lines(pl,c).reduce((a,x)=>a+x.d,0)},tot:()=>total(),due:()=>due(),order:()=>openId(),party:()=>openParty(),gift:()=>studioAct('gift'),
+ put:async(pl,c)=>{window.__cons=true;grant();try{metal=c;buildMetals();P=[];sel=null;target=null;custom=true;render();buildProds();ui();await new Promise(r=>setTimeout(r,450));for(const[id,k]of pl){target=k;await addPiece(id);$('#toast').classList.remove('on');sel=null;target=null;render();await new Promise(r=>setTimeout(r,380))}render();ui()}finally{window.__cons=false}}}};
 const EL=new Map();
 
 /* ---------------- cadrage ---------------- */
@@ -1172,7 +1179,7 @@ function buildProds(){const list=CAT.filter(j=>!j.hide&&fits(j,target)&&((j.cat=
   $('#prods').scrollLeft=0;$('#prods').scrollTop=0;$$('#prods .prod').forEach(b=>b.onclick=()=>addPiece(b.dataset.id))}
 /* boucles pendantes : taille de départ réduite (la cliente peut toujours agrandir avec +) */
 const S0={izza:.84,mizza:.84,triple:.84,chain:.84,hc:.84,stars:1.16};
-async function addPiece(id){try{window.lbTrack&&!window.__demo&&lbTrack('CustomizeProduct',{content_ids:[id],content_type:'product'})}catch(_){}const j=J[id],c=j.on[metal]?metal:Object.keys(j.on)[0],lobe=LOBE.has(j.cat);let s=null;
+async function addPiece(id){try{window.lbTrack&&!window.__demo&&!window.__cons&&lbTrack('CustomizeProduct',{content_ids:[id],content_type:'product'})}catch(_){}const j=J[id],c=j.on[metal]?metal:Object.keys(j.on)[0],lobe=LOBE.has(j.cat);let s=null;
   if(target&&fits(j,target))s=SPOTS.find(x=>x.k===target);
   if(!s||!allowed(id).includes(s.k)){const ord=j.cat==='piercing'?(ARCS.has(id)?['CQ','HX','FL','MH','TR','L4','LS','L3','L2','L1']:['HX','FL','MH','TR','CQ','L4','LS','L3','L2','L1']).filter(k=>SPOTS.some(x=>x.k===k)):allowed(id);const k0=ord.find(k=>!occupied(SPOTS.find(x=>x.k===k)))||ord[0];s=SPOTS.find(x=>x.k===k0)}
   const p={u:++uid,id,c,s:(window.__S0||S0)[id]||1,r:(ARCS.has(id)&&s.k==='CQ')?120:0,x:s.x,y:s.y};p._k=s.k;if(id==='sun')snap(p);
@@ -1539,7 +1546,7 @@ $('#crx').onclick=closeAll;$('#crb').onclick=closeAll;
 
 /* ---------------- offre de bienvenue (une fois, après la première pièce) ---------------- */
 let holesAsked=false;let offSeen=false;try{offSeen=!!sessionStorage.getItem('lbx_offseen')}catch(_){}
-function maybeOffer(force,fast){if(window.LBCLUB||window.__demo||window.__guide||OFF||offSeen||(!force&&P.length<1)||document.body.classList.contains('myear-tips'))return;offSeen=true;try{sessionStorage.setItem('lbx_offseen','1')}catch(_){}
+function maybeOffer(force,fast){if(window.LBCLUB||window.__demo||window.__guide||OFF||offSeen||(!force&&P.length<1)||document.body.classList.contains('myear-tips')||document.body.classList.contains('cons'))return;offSeen=true;try{sessionStorage.setItem('lbx_offseen','1')}catch(_){}
   setTimeout(()=>{if(window.__demo||document.querySelector('.drw.on,#mnu.on,#idv.on,#cardv.on,#catv.on')){offSeen=false;return}const v=$('#offv');$('#ofw').innerHTML=`<div class="wel"><figure class="wph"><img src="a/popup-look.jpg" alt="Composition Loubichka"><button type="button" class="wx" id="ofl" aria-label="×">×</button></figure><p class="wlg">LOUBICHKA<sup class="r">®</sup></p><p class="wsig">The Art of Ear Styling</p><p class="wt">${t('wT')}</p><p class="wa">${t('wA')}</p><p class="wd">${t('wD')}</p><button type="button" class="wbtn" id="ofk">${E()?'Receive my courtesy':'Recevoir mon attention'}</button></div>`;
     
     const then=()=>{const f=window.__offThen;window.__offThen=null;if(f)setTimeout(f,450)};
@@ -1556,6 +1563,7 @@ function goRail(group){closeAll();target=null;ctab=group==='p'?'p':'b';buildZone
 function setTab(g){if(ctab===g)return;ctab=g;buildProds()}
 const MENU=()=>{const en=E();return[
  ['g',en?'The Studio':'Le Studio'],
+ ...(window.LBCONS?[[en?'Your Loubichka stylist':'Ta conseillère Loubichka',en?'She composes, she answers':'Elle compose, elle te répond',()=>{closeAll();setTimeout(LBCONS.open,350)}]]:[]),
  [en?'Watch the demo':'Voir la démo',en?'Master the studio in 40 seconds':'Maîtriser le studio en 40 secondes',()=>{closeAll();setTimeout(demo,450)}],
  [en?'The collection':'La collection',en?'Earrings and piercings':'Boucles d’oreilles et piercings',()=>{closeAll();setTimeout(()=>openCatalog('b'),300)}],
  [en?'Loubichka’s looks':'Les looks de Loubichka',en?'Ready to wear, in one touch':'Prêts à porter, en un geste',()=>page(en?'Loubichka’s looks':'Les looks de Loubichka',`<p class="tx">${en?'One touch and the look is on your ear. You can then change everything.':'Un geste et le look se pose sur ton oreille. Tu peux ensuite tout changer.'}</p>`+LOOKS.map((L,k)=>{const ids=[...new Set(L.it.map(o=>o[0]+'|'+o[5]))].slice(0,6);return `<button type="button" class="lkc" data-k="${k}"><div class="lth">${ids.map(x=>{const[id,c]=x.split('|');return `<img src="${srcOf(id,c,'th')}" alt="" loading="lazy">`}).join('')}</div><span><b>${lkName(L)}</b><small>${L.d[en?1:0]}</small></span><em>${fmt(lookTotal(L))} DH</em></button>`}).join(''))||$$('.lkc').forEach(b=>b.onclick=()=>{closeAll();setSide('R');applyLook(+b.dataset.k);custom=false})],
@@ -2129,7 +2137,7 @@ function hide(){if(!open)return;open=false;clearTimeout(tm);f.classList.remove('
 function touch(){last=Date.now();hide()}
 ['pointerdown','keydown','wheel'].forEach(function(e){addEventListener(e,touch,{capture:true,passive:true})});
 function vis(e){if(!e)return false;var r=e.getBoundingClientRect();if(!r.width||r.left<0||r.right>innerWidth||r.top<0||r.bottom>innerHeight)return false;var h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!h&&(h===e||e.contains(h))}
-function free(){var c=document.body.classList;return c.contains('mk')&&c.contains('ent-done')&&!window.__demo&&!window.__guide&&!document.hidden&&!['demo','mini','gd','pre','cpk','holes','myear'].some(function(k){return c.contains(k)})&&!q('.drw.on,#mnu.on,#idv.on,#cardv.on,#catv.on,#stv.on,#dmv.on,#both.on,#offv.on')}
+function free(){var c=document.body.classList;return c.contains('mk')&&c.contains('ent-done')&&!window.__demo&&!window.__guide&&!document.hidden&&!['demo','mini','gd','pre','cpk','holes','myear','cons'].some(function(k){return c.contains(k)})&&!q('.drw.on,#mnu.on,#idv.on,#cardv.on,#catv.on,#stv.on,#dmv.on,#both.on,#offv.on')}
 function pick(){var L=window.__lb;if(!L.n){if((shown.pose||0)>=2)return null;var c=[].slice.call(document.querySelectorAll('#prods .prod')).find(vis);return c&&['pose',c]}
  if(L.n>=3&&!shown.commander){var o=q(document.body.classList.contains('fs')?'.sdone.rdy':'#gbar.rdy');if(vis(o))return['commander',o]}
  var pl=q('#pill.on');if(pl){if(!shown.taille){var p=q('#pill [data-a="p"]');if(vis(p))return['taille',p]}if(!shown.angle){var r=q('#pill [data-a="r"]');if(vis(r))return['angle',r]}return null}
@@ -2159,5 +2167,6 @@ body:not(.noel) #iorder{background:linear-gradient(180deg,#f6e1ad 0%,#d3a24f 55%
 body:not(.noel) #reveal{background:none!important;color:var(--iv)!important;border:1px solid var(--iv3)!important;box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.gbar.rdy{animation:none}}
 </style>
-<script src="/lb-compteur.js?v=2"></script>
+<script src="/lb-conseillere.js?v=1"></script>
+<script src="/lb-compteur.js?v=3"></script>
 </body></html>
