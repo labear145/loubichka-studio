@@ -1715,7 +1715,10 @@ window.VO=(()=>{window.__voAu=null;/* voix off enregistrée par Loubna (fichiers
   function say(t){window.__voCue=null;try{if(!t||!window.__demo||E()||(window.SND&&SND.level==='off'))return null;const k=Object.keys(VOF).find(x=>t.startsWith(x));if(!k){try{return window.VOT?VOT.say(t):null}catch(_){return null}}
     stop();window.__voAu=au;au.muted=false;au.src=VOF[k][0];window.__voCue=VOF[k][1];try{au.currentTime=0}catch(_){}try{window.SND&&SND.under(true)}catch(_){}
     return new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;try{window.SND&&SND.under(false)}catch(_){}r()}};au.onended=f;au.onerror=f;setTimeout(f,40000);const pr=au.play();if(pr&&pr.catch)pr.catch(f)})}catch(_){return null}}
-  return{say,stop,map:VOF}})();
+  /* entrée du studio (2 janv 2027) : la voix de Loubna dit « Touchez un bijou… et hop, il se pose sur votre oreille », sauf si la cliente a coupé le son */
+  function hello(){try{if(E()||localStorage.getItem('lbx_snd')==='off')return Promise.resolve(false);stop();window.__voAu=au;au.muted=false;au.onended=au.onerror=()=>{try{window.SND&&SND.under(false)}catch(_){}};au.src='a/vo/loubna3-05.mp3';try{window.SND&&SND.under(true)}catch(_){}
+    return Promise.race([au.play().then(()=>true).catch(()=>{try{window.SND&&SND.under(false)}catch(_){}return false}),new Promise(r=>setTimeout(()=>r(false),1500))])}catch(_){return Promise.resolve(false)}}
+  return{say,stop,hello,map:VOF}})();
 ['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 try{if(sessionStorage.getItem('lbx_in')&&!location.hash&&!window.__home){const I=$('#intro');if(I){I.style.transition='none';I.style.opacity='0';I.style.pointerEvents='none'}
   setTimeout(()=>{$('#enter').click();const cur=JSON.parse(sessionStorage.getItem('lbx_cur')||'null');if(cur){const a=fromCode(cur.c);if(a){metal=cur.m||metal;buildMetals();buildProds();setTimeout(()=>putItems(a,cur.s),1700)}}},30)}}catch(_){}
@@ -2090,7 +2093,8 @@ sync();setInterval(sync,600);
 #mfg{position:fixed;z-index:90;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;opacity:0;background:rgba(255,255,255,.16);border:1.5px solid #fff;box-shadow:0 0 0 7px rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.5);transition:left .75s cubic-bezier(.4,0,.2,1),top .75s cubic-bezier(.4,0,.2,1),opacity .3s,transform .18s}
 #mfg.on{opacity:1}#mfg.tap{transform:scale(.74);background:rgba(255,255,255,.34)}
 body.mini .gbar{opacity:0!important}
-body.mapres:not(.demo) .swh{opacity:1!important;display:flex!important}
+/* plus de consigne écrite sur l'oreille (2 janv 2027) : le cercle et la voix suffisent */
+body #swh.swh{display:none!important}#hbl:empty{display:none!important}
 body.mini .swh,body.mini .pill,body.mini #adjh{opacity:0!important;pointer-events:none!important}
 body.mini #fr,body.mini #bk{transition:opacity .45s}body.mini.mout #fr,body.mini.mout #bk{opacity:0}
 /* « Compose pour moi » retiré de l'écran (24 déc 2026) */
@@ -2103,14 +2107,14 @@ var fg=document.createElement('div');fg.id='mfg';document.body.appendChild(fg);
 var w=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
 function to(x,y){fg.style.left=x+'px';fg.style.top=y+'px'}
 function clean(){var a=document.getElementById('adjh');if(a)a.classList.remove('on');fg.classList.remove('on','tap');M.clear();document.body.classList.remove('mini','mout');window.__demo=false;busy=false}
-function stop(){if(busy){run++;clean()}}
-async function start(){try{if(localStorage.getItem('lbx_guide')==='1')return}catch(_){}
+function stop(){if(busy){run++;clean();try{VO.stop()}catch(_){}}}
+async function start(){/* 2 janv 2027 : à chaque entrée, le cercle pose une boucle, sans texte */try{if(localStorage.getItem('lbx_nomini')==='1')return}catch(_){}
  if(busy||window.__demo||window.__lb.n)return;busy=true;var me=++run,ok=function(){return me===run};
  window.__demo=true;document.body.classList.add('mini');
  var st=q('#stage').getBoundingClientRect();fg.style.transition='none';to(st.left+st.width/2,st.top+st.height*.8);void fg.offsetWidth;fg.style.transition='';
- await w(2000);if(!ok())return;fg.classList.add('on');await w(250);if(!ok())return;
+ await w(1600);if(!ok())return;fg.classList.add('on');await w(250);if(!ok())return;var v=false;try{v=await VO.hello()}catch(_){}if(!ok()){try{VO.stop()}catch(_){}return}
  var c=q('#prods .prod[data-id="sol"]')||q('#prods .prod'),r=c.getBoundingClientRect();to(r.left+r.width/2,r.top+r.height*.4);
- await w(850);if(!ok())return;fg.classList.add('tap');await w(200);if(!ok())return;fg.classList.remove('tap');
+ await w(v?1700:850);if(!ok())return;fg.classList.add('tap');await w(200);if(!ok())return;fg.classList.remove('tap');
  await M.add(c.dataset.id);if(!ok()){if(!busy)M.clear();return}
  M.desel();await w(650);if(!ok())return;
  var p=M.last(),z=q('#zw').getBoundingClientRect(),x0=p.x,y0=p.y,X=function(){return z.left+p.x/100*z.width},Y=function(){return z.top+p.y/100*z.height};
@@ -2119,7 +2123,7 @@ async function start(){try{if(localStorage.getItem('lbx_guide')==='1')return}cat
  var x1=x0+11,y1=y0-2.6,t0=performance.now(),D=900;
  await new Promise(function(res){(function f(){if(!ok())return res();var k=Math.min(1,(performance.now()-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;p.x=x0+(x1-x0)*e;p.y=y0+(y1-y0)*e;M.draw(p);to(X(),Y());k<1?requestAnimationFrame(f):res()})()});
  if(!ok())return;fg.classList.remove('tap');await w(450);if(!ok())return;fg.classList.remove('on');fg.style.transition='';await w(500);if(!ok())return;
- document.body.classList.add('mout');await w(480);if(!ok())return;document.body.classList.add('mapres');clean();setTimeout(function(){var h=document.getElementById('swh');if(window.__lb.n||!h)return;h.classList.remove('go');void h.offsetWidth;h.classList.add('go')},150);setTimeout(function(){document.body.classList.remove('mapres')},8500);
+ document.body.classList.add('mout');await w(480);if(!ok())return;clean();
  try{localStorage.setItem('lbx_guide','1')}catch(_){}
 }
 addEventListener('pointerdown',function(e){document.body.classList.remove('mapres');if(busy&&e.isTrusted){stop();try{localStorage.setItem('lbx_guide','1')}catch(_){}}},true);
@@ -2149,7 +2153,7 @@ function pick(){var L=window.__lb;if(!L.n){if((shown.pose||0)>=2)return null;var
  if(L.n>=3&&!shown.commander){var o=q(document.body.classList.contains('fs')?'.sdone.rdy':'#gbar.rdy');if(vis(o))return['commander',o]}
  var pl=q('#pill.on');if(pl){if(!shown.taille){var p=q('#pill [data-a="p"]');if(vis(p))return['taille',p]}if(!shown.angle){var r=q('#pill [data-a="r"]');if(vis(r))return['angle',r]}return null}
  var a=q('#adjh.on');return !shown.regler&&!shown.taille&&vis(a)?['regler',a]:null}
-function show(k,e){shown[k]=(shown[k]||0)+1;open=true;document.body.classList.add('aide');var t=T[window.__lb.en()?'en':'fr'][k];b.textContent='';var h=document.createElement('b'),p=document.createElement('p');h.textContent=t[0];p.textContent=t[1];b.appendChild(h);b.appendChild(p);
+function show(k,e){shown[k]=(shown[k]||0)+1;open=true;document.body.classList.add('aide');var t=T[window.__lb.en()?'en':'fr'][k];b.textContent='';if(k!=='pose'){var h=document.createElement('b'),p=document.createElement('p');h.textContent=t[0];p.textContent=t[1];b.appendChild(h);b.appendChild(p)}
  var r=e.getBoundingClientRect(),s=q('#stage').getBoundingClientRect();f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height*(k==='pose'?.4:.5))+'px';
  b.style.left=Math.max(14,s.left+(s.width-b.offsetWidth)/2)+'px';b.style.top=(k==='pose'?s.top+(s.height-b.offsetHeight)/2:s.top+Math.min(110,s.height*.28))+'px';
  f.classList.add('on');b.classList.add('on');tm=setTimeout(function(){hide();last=Date.now()},5500)}
