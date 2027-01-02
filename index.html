@@ -1692,7 +1692,7 @@ window.SND=(()=>{const mu=$('#dmus');const G={on:.85,low:.35,off:0},LV=()=>windo
   return{play,set,duck,demo,under,get level(){return lvl}}})();
 /* voix de l'iPhone pour essai : ?voix=iphone l'active, ?voix=loubna revient à la voix enregistrée */
 try{const q=location.search;if(/[?&]voix=iphone/.test(q))localStorage.setItem('lbx_tts','1');if(/[?&]voix=loubna/.test(q))localStorage.removeItem('lbx_tts')}catch(_){}
-window.VOT=(()=>{const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtterance)return{say:()=>null,stop(){}};let V=null;
+window.VOT=(()=>{const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtterance)return{say:()=>null,stop(){},hello:()=>Promise.resolve(false)};let V=null;
   const FEM=/audrey|am[ée]lie|aur[ée]lie|marie|virginie|julie|denise|hortense|c[ée]line|eloise|[ée]lo[iï]se|vivienne|samantha|karen|serena|moira|tessa|ava|allison|susan|zira|jenny|aria|google fran|google us|google uk english female/i,MAL=/thomas|daniel|nicolas|paul|henri|jacques|claude|antoine|alex|fred|male|homme|rocko|eddy|grandpa|reed|jean/i;
   const pick=()=>{const L=E()?'en':'fr';const vs=(S.getVoices()||[]).filter(v=>(v.lang||'').toLowerCase().startsWith(L));if(!vs.length)return null;
     const sc=v=>{let n=0;const nm=v.name||'';if(FEM.test(nm))n+=10;if(MAL.test(nm))n-=20;if(/premium|enhanced|am[ée]lior|natural|neural|siri/i.test(nm))n+=8;if(/audrey/i.test(nm))n+=3;if(/fr-fr|en-gb|en-us/i.test(v.lang))n+=4;if(/fr-ca|fr-be|fr-ch/i.test(v.lang))n-=6;if(v.localService)n+=1;return n};
@@ -1704,7 +1704,12 @@ window.VOT=(()=>{const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUt
     if(S.speaking||S.pending)stop();V=V&&V.lang&&V.lang.toLowerCase().startsWith(E()?'en':'fr')?V:pick();const u=new SpeechSynthesisUtterance(t);if(V){u.voice=V;u.lang=V.lang}else u.lang=E()?'en-GB':'fr-FR';
     u.rate=.94;u.pitch=1.0;u.volume=1;
     return new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;r()}};u.onend=f;u.onerror=f;setTimeout(f,Math.min(30000,1500+t.length*80));S.speak(u)})}catch(_){return null}}
-  return{say,stop}})();
+  /* entrée du studio (2 janv 2027) : voix automatique du téléphone, sauf si la cliente a coupé le son */
+  function hello(){try{if(localStorage.getItem('lbx_snd')==='off')return Promise.resolve(false);if(S.speaking||S.pending)stop();V=pick();if(!V)return Promise.resolve(false);
+    const u=window.__hu=new SpeechSynthesisUtterance(E()?'Choose your earring, and place it on your ear. Now, create your combo!':'Choisis ta boucle d’oreille, et pose-la sur ton oreille. À toi de composer ton combo !');u.voice=V;u.lang=V.lang;u.rate=.96;u.pitch=1.04;u.volume=1;
+    const end=()=>{try{window.SND&&SND.under(false)}catch(_){}};u.onend=u.onerror=end;
+    return new Promise(r=>{u.onstart=()=>{try{window.SND&&SND.under(true)}catch(_){}r(true)};setTimeout(()=>r(false),1200);S.speak(u)})}catch(_){return Promise.resolve(false)}}
+  return{say,stop,hello}})();
 window.VO=(()=>{window.__voAu=null;/* voix off enregistrée par Loubna (fichiers a/vo/), plus aucune voix de synthèse.
   VOF : début de la phrase française -> fichier audio. Une phrase sans fichier reste muette (le sous-titre s'affiche). */
   const VOF={'Bonjour, et':['a/vo/loubna3-01.mp3',{}],'Voici la barre':['a/vo/loubna3-02.mp3',{"monter":3.72,"descendre":4.67,"masquer":5.77,"clin":6.87}],'Vous composez votre oreille droite':['a/vo/loubna3-03.mp3',{"droite":1.23,"gauche":2.73}],'Ici, les boucles':['a/vo/loubna3-04.mp3',{"boucles":0.68,"piercings":2.38}],'Touchez un bijou':['a/vo/loubna3-05.mp3',{}],'Le même bijou':['a/vo/loubna3-06.mp3',{"or rose":1.5,"or blanc":2.4,"or jaune":3.4,"choisir":4.8}],'Avec le moins':['a/vo/loubna3-07.mp3',{}],'Et avec cette petite':['a/vo/loubna3-08.mp3',{}],'Les piercings, vous':['a/vo/loubna3-09.mp3',{}],'Vous ne savez pas':['a/vo/loubna3-10.mp3',{"Touchez":2.42,"propose":4.72}],'Votre look est':['a/vo/loubna3-11.mp3',{"Touchez":2.75,"Terminé":3.35,"apparaît":5.95}],'Et voici le menu':['a/vo/loubna3-12.mp3',{"menu":0.88,"collection":1.78,"démo":3.08,"carte":5.98,"Piercing":8.08,"réservez":10.08}],'Voilà, vous':['a/vo/loubna4-13.mp3',{}]};
@@ -1715,10 +1720,7 @@ window.VO=(()=>{window.__voAu=null;/* voix off enregistrée par Loubna (fichiers
   function say(t){window.__voCue=null;try{if(!t||!window.__demo||E()||(window.SND&&SND.level==='off'))return null;const k=Object.keys(VOF).find(x=>t.startsWith(x));if(!k){try{return window.VOT?VOT.say(t):null}catch(_){return null}}
     stop();window.__voAu=au;au.muted=false;au.src=VOF[k][0];window.__voCue=VOF[k][1];try{au.currentTime=0}catch(_){}try{window.SND&&SND.under(true)}catch(_){}
     return new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;try{window.SND&&SND.under(false)}catch(_){}r()}};au.onended=f;au.onerror=f;setTimeout(f,40000);const pr=au.play();if(pr&&pr.catch)pr.catch(f)})}catch(_){return null}}
-  /* entrée du studio (2 janv 2027) : la voix de Loubna dit « Touchez un bijou… et hop, il se pose sur votre oreille », sauf si la cliente a coupé le son */
-  function hello(){try{if(E()||localStorage.getItem('lbx_snd')==='off')return Promise.resolve(false);stop();window.__voAu=au;au.muted=false;au.onended=au.onerror=()=>{try{window.SND&&SND.under(false)}catch(_){}};au.src='a/vo/loubna3-05.mp3';try{window.SND&&SND.under(true)}catch(_){}
-    return Promise.race([au.play().then(()=>true).catch(()=>{try{window.SND&&SND.under(false)}catch(_){}return false}),new Promise(r=>setTimeout(()=>r(false),1500))])}catch(_){return Promise.resolve(false)}}
-  return{say,stop,hello,map:VOF}})();
+  return{say,stop,map:VOF}})();
 ['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 try{if(sessionStorage.getItem('lbx_in')&&!location.hash&&!window.__home){const I=$('#intro');if(I){I.style.transition='none';I.style.opacity='0';I.style.pointerEvents='none'}
   setTimeout(()=>{$('#enter').click();const cur=JSON.parse(sessionStorage.getItem('lbx_cur')||'null');if(cur){const a=fromCode(cur.c);if(a){metal=cur.m||metal;buildMetals();buildProds();setTimeout(()=>putItems(a,cur.s),1700)}}},30)}}catch(_){}
@@ -2112,9 +2114,9 @@ async function start(){/* 2 janv 2027 : à chaque entrée, le cercle pose une bo
  if(busy||window.__demo||window.__lb.n)return;busy=true;var me=++run,ok=function(){return me===run};
  window.__demo=true;document.body.classList.add('mini');
  var st=q('#stage').getBoundingClientRect();fg.style.transition='none';to(st.left+st.width/2,st.top+st.height*.8);void fg.offsetWidth;fg.style.transition='';
- await w(1600);if(!ok())return;fg.classList.add('on');await w(250);if(!ok())return;var v=false;try{v=await VO.hello()}catch(_){}if(!ok()){try{VO.stop()}catch(_){}return}
+ await w(1600);if(!ok())return;fg.classList.add('on');await w(250);if(!ok())return;var v=false;try{v=await VOT.hello()}catch(_){}if(!ok()){try{VO.stop()}catch(_){}return}
  var c=q('#prods .prod[data-id="sol"]')||q('#prods .prod'),r=c.getBoundingClientRect();to(r.left+r.width/2,r.top+r.height*.4);
- await w(v?1700:850);if(!ok())return;fg.classList.add('tap');await w(200);if(!ok())return;fg.classList.remove('tap');
+ await w(v?1250:850);if(!ok())return;fg.classList.add('tap');await w(200);if(!ok())return;fg.classList.remove('tap');
  await M.add(c.dataset.id);if(!ok()){if(!busy)M.clear();return}
  M.desel();await w(650);if(!ok())return;
  var p=M.last(),z=q('#zw').getBoundingClientRect(),x0=p.x,y0=p.y,X=function(){return z.left+p.x/100*z.width},Y=function(){return z.top+p.y/100*z.height};
